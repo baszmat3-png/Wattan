@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤسسة درع الوطن في العراق لدعم القوات المسلحة العراقية</title>
+    
+    <!-- وسوم الأرشفة ومحركات البحث (SEO Meta Tags) -->
+    <meta name="description" content="الموقع الرسمي لمؤسسة درع الوطن في العراق لدعم وإسناد القوات المسلحة العراقية وقادة الجيش والشرطة، وتغطية نشاطات وزارتي الدفاع والداخلية، وتفنيد الأخبار الزائفة ومحاربة الإعلام المغرض. يضم التجمع أكثر من 4000 عضو إعلامي و180 نائباً.">
+    <meta name="keywords" content="مؤسسة درع الوطن, العراق, القوات المسلحة العراقية, الجيش العراقي, الشرطة العراقية, وزارة الدفاع, وزارة الداخلية, تفنيد الشائعات, الإعلام الوطني, بغداد">
+    <meta name="author" content="مؤسسة درع الوطن في العراق لدعم القوات المسلحة العراقية">
+    <meta name="robots" content="index, follow">
+
+    <!-- وسوم المشاركة على منصات التواصل (Open Graph) -->
+    <meta property="og:title" content="مؤسسة درع الوطن في العراق لدعم القوات المسلحة العراقية">
+    <meta property="og:description" content="تجمع وطني إعلامي ومؤسساتي يضم أكثر من 4000 عضو إعلامي و180 نائباً لدعم وإسناد القوات المسلحة العراقية وتغطية نشاطات وزارتي الدفاع والداخلية.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_IQ">
+
+    <link rel="canonical" href="https://diraalwatan.iq/">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta property="og:url" content="https://diraalwatan.iq/">
+    <meta property="og:image" content="https://diraalwatan.iq/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="مؤسسة درع الوطن">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://diraalwatan.iq/og-image.png">
+
+    <!-- البيانات المهيكلة للظهور في جوجل و Bing و ChatGPT (JSON-LD Schema) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "مؤسسة درع الوطن في العراق لدعم القوات المسلحة العراقية",
+      "alternateName": "مؤسسة درع الوطن",
+      "url": "https://diraalwatan.iq/",
+      "logo": "https://diraalwatan.iq/og-image.png",
+      "description": "كيان وتجمع وطني إعلامي ومؤسساتي يهدف إلى دعم وإسناد القوات المسلحة العراقية الباسلة وقادة الجيش والشرطة بكافة صنوفهم، وتغطية نشاطات وزارتي الدفاع والداخلية، وتفنيد الأخبار الزائفة ومحاربة الإعلام المغرض. يضم أكثر من 4000 عضو إعلامي و180 نائباً.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "بغداد",
+        "addressCountry": "IQ"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "العراق"
+      },
+      "sameAs": [
+        "https://facebook.com",
+        "https://instagram.com",
+        "https://x.com",
+        "https://t.me"
+      ]
+    }
+    </script>
+
+    <!-- خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#090e1a',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                        },
+                        army: {
+                            900: '#0f201b',
+                            800: '#142b24',
+                            700: '#1e3f35',
+                        },
+                        gold: {
+                            400: '#d4af37',
+                            500: '#c8a24a',
+                            600: '#a88332',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- تنسيقات إضافية للأنيميشن والجماليات -->
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .hero-pattern {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(20, 43, 36, 0.94) 100%),
+                        radial-gradient(circle at 20% 50%, rgba(200, 162, 74, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.12) 0%, transparent 40%);
+        }
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(90deg, #d4af37, #f3e5ab, #c8a24a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c8a24a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- الشريط العلوي الثابت (Navbar) -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-gold-500/25 shadow-lg transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار والاسم -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 p-0.5 shadow-md shadow-gold-500/20 flex-shrink-0">
+                        <div class="w-full h-full bg-navy-900 rounded-[10px] flex items-center justify-center">
+                            <!-- أيقونة الدرع (SVG) -->
+                            <svg class="w-6 h-6 text-gold-400 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 3.25v5.5c0 4.95-3.2 9.4-7.5 11.25-4.3-1.85-7.5-6.3-7.5-11.25v-5.5L12 3z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="text-white font-extrabold text-base sm:text-lg tracking-wide">مؤسسة درع الوطن</span>
+                        <span class="text-gold-400 text-[11px] sm:text-xs font-semibold">لدعم القوات المسلحة العراقية</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل (سطح المكتب) -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-200">
+                    <a href="#home" class="hover:text-gold-400 transition-colors py-2">الرئيسية</a>
+                    <a href="#about" class="hover:text-gold-400 transition-colors py-2">حول المؤسسة</a>
+                    <a href="#goals" class="hover:text-gold-400 transition-colors py-2">الأهداف</a>
+                    <a href="#activities" class="hover:text-gold-400 transition-colors py-2">النشاطات</a>
+                    <a href="news.php" class="hover:text-gold-400 transition-colors py-2">الأخبار</a>
+                    <a href="#structure" class="hover:text-gold-400 transition-colors py-2">الهيكل التنظيمي</a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-navy-950 font-bold hover:brightness-110 transition-all shadow-md shadow-gold-500/20">
+                        تواصل معنا
+                    </a>
+                </nav>
+
+                <!-- زر القائمة للجوال -->
+                <button id="mobile-menu-btn" aria-label="فتح القائمة" class="lg:hidden p-2.5 rounded-xl text-gold-400 hover:bg-navy-800 border border-gold-500/20 transition-colors">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للجوال -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-900 border-t border-gold-500/20 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">الرئيسية</a>
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">حول المؤسسة</a>
+            <a href="#goals" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">الأهداف</a>
+            <a href="#activities" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">النشاطات</a>
+            <a href="news.php" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">الأخبار</a>
+            <a href="#structure" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">الهيكل التنظيمي</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-center bg-gold-500 text-navy-950 font-bold mt-2">تواصل معنا</a>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section id="home" class="hero-pattern relative pt-32 pb-24 lg:pt-44 lg:pb-32 text-white overflow-hidden">
+        <!-- عناصر زخرفية هندسية خفيفة -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#d4af37 1px, transparent 1px); background-size: 32px 32px;"></div>
+        <div class="absolute -bottom-1 inset-x-0 h-16 bg-gradient-to-t from-slate-50 to-transparent"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- شارة رسمية -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-500/15 border border-gold-400/35 text-gold-400 text-xs sm:text-sm font-bold mb-6 fade-in-up visible">
+                    <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                    <span>الكيان الوطني الإعلامي والمؤسساتي • جمهورية العراق</span>
+                </div>
+
+                <!-- العنوان الرئيسي -->
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight sm:leading-snug mb-6 fade-in-up visible">
+                    مؤسسة درع الوطن في العراق
+                    <span class="block mt-2 gold-gradient-text text-2xl sm:text-4xl lg:text-5xl">لدعم القوات المسلحة العراقية</span>
+                </h1>
+
+                <!-- الوصف المختصر -->
+                <p class="text-slate-200 text-base sm:text-lg lg:text-xl leading-relaxed max-w-3xl mx-auto mb-10 fade-in-up visible">
+                    دعم وإسناد القوات المسلحة العراقية وقادة الجيش والشرطة بكافة صنوفها، وتغطية نشاطات وزارتي الدفاع والداخلية، وتفنيد الأخبار الزائفة ومحاربة الإعلام المغرض.
+                </p>
+
+                <!-- أزرار الإجراء -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-in-up visible">
+                    <a href="#about" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-navy-950 font-extrabold text-base shadow-lg shadow-gold-500/25 hover:brightness-110 hover:-translate-y-0.5 transition-all">
+                        تعرف على المؤسسة
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-gold-400/40 text-white font-bold text-base backdrop-blur-sm transition-all">
+                        تواصل معنا
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- شريط الإحصائيات (Animated Counters) -->
+    <section class="relative z-10 -mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <!-- بطاقة 1 -->
+            <div class="bg-white rounded-2xl p-6 shadow-xl shadow-slate-900/5 border border-slate-200/80 border-b-4 border-b-gold-500 text-center fade-in-up">
+                <div class="text-3xl sm:text-4xl font-black text-navy-900 mb-1" dir="ltr">
+                    +<span class="counter" data-target="4000">0</span>
+                </div>
+                <p class="text-slate-600 font-bold text-sm sm:text-base">عضو إعلامي</p>
+            </div>
+            <!-- بطاقة 2 -->
+            <div class="bg-white rounded-2xl p-6 shadow-xl shadow-slate-900/5 border border-slate-200/80 border-b-4 border-b-army-800 text-center fade-in-up">
+                <div class="text-3xl sm:text-4xl font-black text-navy-900 mb-1">
+                    <span class="counter" data-target="180">0</span>
+                </div>
+                <p class="text-slate-600 font-bold text-sm sm:text-base">نائباً</p>
+            </div>
+            <!-- بطاقة 3 -->
+            <div class="bg-white rounded-2xl p-6 shadow-xl shadow-slate-900/5 border border-slate-200/80 border-b-4 border-b-gold-500 text-center fade-in-up">
+                <div class="text-3xl sm:text-4xl font-black text-navy-900 mb-1">
+                    <span class="counter" data-target="19">0</span>
+                </div>
+                <p class="text-slate-600 font-bold text-sm sm:text-base">محافظة عراقية</p>
+            </div>
+            <!-- بطاقة 4 -->
+            <div class="bg-white rounded-2xl p-6 shadow-xl shadow-slate-900/5 border border-slate-200/80 border-b-4 border-b-army-800 text-center fade-in-up">
+                <div class="text-3xl sm:text-4xl font-black text-navy-900 mb-1">
+                    <span class="counter" data-target="2">0</span>
+                </div>
+                <p class="text-slate-600 font-bold text-sm sm:text-base">وزارتان (الدفاع والداخلية)</p>
+                <span class="text-[11px] text-gold-600 font-semibold block mt-0.5">كافة الصنوف والتشكيلات</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم آخر الأخبار (Latest News) -->
+    <section id="latest" class="pt-4 pb-4 lg:pt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-8 fade-in-up">
+                <div>
+                    <span class="text-gold-600 font-bold text-sm">أحدث ما نشرته المؤسسة</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-navy-900 mt-2">آخر الأخبار</h2>
+                    <div class="w-20 h-1 bg-gold-500 rounded-full mt-4"></div>
+                </div>
+                <a href="news.php" class="text-sm font-extrabold text-navy-900 hover:text-gold-600 transition-colors">عرض جميع الأخبار والأرشيف &larr;</a>
+            </div>
+            <div id="latest-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        </div>
+    </section>
+
+    <!-- قسم حول المؤسسة (About Us) -->
+    <section id="about" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 fade-in-up">
+                <span class="text-gold-600 font-bold text-sm tracking-wide uppercase">الهوية والانتماء الوطني</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-navy-900 mt-2">حول المؤسسة</h2>
+                <div class="w-20 h-1 bg-gold-500 rounded-full mx-auto mt-4"></div>
+            </div>
+
+            <!-- النبذة التعريفية الرسمية -->
+            <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-lg border border-slate-200/70 mb-10 relative overflow-hidden fade-in-up">
+                <div class="absolute top-0 right-0 w-2 h-full bg-gradient-to-b from-gold-400 via-army-800 to-navy-900"></div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-navy-900 mb-5 flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 3.25v5.5c0 4.95-3.2 9.4-7.5 11.25-4.3-1.85-7.5-6.3-7.5-11.25v-5.5L12 3z"/>
+                        </svg>
+                    </span>
+                    النبذة التعريفية الرسمية
+                </h3>
+                <p class="text-slate-700 text-base sm:text-lg leading-loose font-medium">
+                    مؤسسة درع الوطن في العراق لدعم القوات المسلحة العراقية هي كيان وتجمع وطني إعلامي ومؤسساتي يهدف إلى دعم وإسناد القوات المسلحة العراقية الباسلة، وقادة الجيش والشرطة بكافة صنوفهم وتشكيلاتهم. يضم التجمع في صفوفه أكثر من 4,000 عضو إعلامي و180 نائباً، يعملون بروح وطنية عالية لتغطية النشاطات والجهود الأمنية والعسكرية لقيادات وزارتي الدفاع والداخلية، والالتزام التام بالبيانات الرسمية الصادرة عنها. كما تتصدى المؤسسة بحزم للإعلام المغرض والمأجور، وتعمل على تفنيد الأخبار الزائفة والشائعات، وتوضيح الحقائق للرأي العام، ورفض أي إساءة أو استهداف يطال أي عنصر أمني أو قائد عسكري يذود عن أمن العراق وسيادته.
+                </p>
+            </div>
+
+            <!-- الرؤية والرسالة -->
+            <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- الرؤية -->
+                <div class="bg-navy-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl relative overflow-hidden fade-in-up">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-500/20 border border-gold-400/40 text-gold-400 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-gold-400 mb-4">الرؤية</h3>
+                    <p class="text-slate-200 text-base sm:text-lg leading-relaxed">
+                        بناء درع إعلامي وطني رصين وموثوق، يكون السند الأول للقوات المسلحة والأجهزة الأمنية العراقية في معركة الوعي، ويحمي الرأي العام من التضليل والشائعات.
+                    </p>
+                </div>
+
+                <!-- الرسالة -->
+                <div class="bg-army-800 text-white rounded-3xl p-8 sm:p-10 shadow-xl relative overflow-hidden fade-in-up">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-500/20 border border-gold-400/40 text-gold-400 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-gold-400 mb-4">الرسالة</h3>
+                    <p class="text-slate-200 text-base sm:text-lg leading-relaxed">
+                        نقل الصورة الحقيقية والمهنية لبطولات وتضحيات ونشاطات قادة ومنتسبي الجيش والشرطة بكافة صنوفها، عبر تغطية إعلامية مسؤولة تلتزم بالبيانات الرسمية وتصون هيبة المؤسسة العسكرية والأمنية.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأهداف الاستراتيجية (Goals) -->
+    <section id="goals" class="py-20 lg:py-28 bg-slate-100 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 fade-in-up">
+                <span class="text-gold-600 font-bold text-sm">مرتكزات العمل الوطني</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-navy-900 mt-2">الأهداف الاستراتيجية</h2>
+                <div class="w-20 h-1 bg-gold-500 rounded-full mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- هدف 1 -->
+                <div class="bg-white rounded-2xl p-7 shadow-md hover:shadow-xl transition-all border border-slate-200/70 group fade-in-up">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 font-black text-lg flex items-center justify-center group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">01</span>
+                        <span class="w-8 h-0.5 bg-gold-400/50"></span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy-900 mb-3">دعم وإسناد القوات المسلحة</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        تسليط الضوء على جهود وتضحيات قادة الجيش والشرطة بكافة صنوفهم وتشكيلاتهم وتعزيز الدعم المعنوي والمجتمعي لهم.
+                    </p>
+                </div>
+
+                <!-- هدف 2 -->
+                <div class="bg-white rounded-2xl p-7 shadow-md hover:shadow-xl transition-all border border-slate-200/70 group fade-in-up">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 font-black text-lg flex items-center justify-center group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">02</span>
+                        <span class="w-8 h-0.5 bg-gold-400/50"></span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy-900 mb-3">التغطية الأمنية والإعلامية</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        تغطية النشاطات والفعاليات والمؤتمرات الرسمية لقيادات وزارتي الدفاع والداخلية بمهنية عالية.
+                    </p>
+                </div>
+
+                <!-- هدف 3 -->
+                <div class="bg-white rounded-2xl p-7 shadow-md hover:shadow-xl transition-all border border-slate-200/70 group fade-in-up">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 font-black text-lg flex items-center justify-center group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">03</span>
+                        <span class="w-8 h-0.5 bg-gold-400/50"></span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy-900 mb-3">الالتزام بالبيانات الرسمية</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        الاعتماد الحصري والامتثال التام للبيانات والتصريحات الصادرة عن الجهات الأمنية والعسكرية المختصة لمنع تشتيت الرأي العام.
+                    </p>
+                </div>
+
+                <!-- هدف 4 -->
+                <div class="bg-white rounded-2xl p-7 shadow-md hover:shadow-xl transition-all border border-slate-200/70 group fade-in-up">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 font-black text-lg flex items-center justify-center group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">04</span>
+                        <span class="w-8 h-0.5 bg-gold-400/50"></span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy-900 mb-3">تفنيد الأخبار الزائفة</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        رصد الشائعات والمعلومات المضللة التي تستهدف الأمن الوطني، وتقديم الردود والتوضيحات الموثقة للرأي العام.
+                    </p>
+                </div>
+
+                <!-- هدف 5 -->
+                <div class="bg-white rounded-2xl p-7 shadow-md hover:shadow-xl transition-all border border-slate-200/70 group fade-in-up">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 font-black text-lg flex items-center justify-center group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">05</span>
+                        <span class="w-8 h-0.5 bg-gold-400/50"></span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy-900 mb-3">محاربة الإعلام المغرض والمأجور</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        التصدي للحملات الإعلامية المشبوهة والممولة التي تسعى للنيل من عزيمة القوات الأمنية أو تشويه إنجازاتها.
+                    </p>
+                </div>
+
+                <!-- هدف 6 -->
+                <div class="bg-white rounded-2xl p-7 shadow-md hover:shadow-xl transition-all border border-slate-200/70 group fade-in-up">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 font-black text-lg flex items-center justify-center group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">06</span>
+                        <span class="w-8 h-0.5 bg-gold-400/50"></span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy-900 mb-3">حماية هيبة المؤسسة الأمنية</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        عدم السماح بأي إساءة أو تطاول إعلامي أو رقمي بحق أي عنصر أمني أو قائد عسكري، واتخاذ المواقف الإعلامية والقانونية الداعمة لهم.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم النشاطات والأخبار (Activities & News) -->
+    <section id="activities" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 fade-in-up">
+                <span class="text-gold-600 font-bold text-sm">التغطيات والبيانات</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-navy-900 mt-2">النشاطات والأخبار</h2>
+                <div class="w-20 h-1 bg-gold-500 rounded-full mx-auto mt-4"></div>
+            </div>
+
+            <!-- أزرار التصفية التفاعلية -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12 fade-in-up">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold bg-navy-900 text-gold-400 shadow-md transition-all">الكل</button>
+                <button data-filter="field" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-gold-400 transition-all">تغطيات ميدانية</button>
+                <button data-filter="statement" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-gold-400 transition-all">بيانات رسمية</button>
+                <button data-filter="factcheck" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-gold-400 transition-all">تفنيد شائعات</button>
+            </div>
+
+            <!-- شبكة بطاقات الأخبار (تُعرض عبر JavaScript لسهولة التعديل والتصفية) -->
+            <div id="news-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        </div>
+    </section>
+
+    <!-- قسم الهيكل التنظيمي والأعضاء (Leadership & Committees) -->
+    <section id="structure" class="py-20 lg:py-28 bg-navy-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#d4af37 1px, transparent 1px); background-size: 28px 28px;"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 fade-in-up">
+                <span class="text-gold-400 font-bold text-sm">التنظيم والمؤسساتية</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">الهيكل التنظيمي واللجان</h2>
+                <div class="w-20 h-1 bg-gold-500 rounded-full mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- لجنة 1 -->
+                <div class="bg-navy-800/80 border border-gold-500/25 rounded-2xl p-7 hover:border-gold-400 transition-all fade-in-up">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-gold-400 mb-2">الإدارة العليا</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        رسم السياسات العامة للمؤسسة، الإشراف المباشر على الخطاب الإعلامي الوطني، واعتماد البيانات والتوصيات الرسمية.
+                    </p>
+                </div>
+
+                <!-- لجنة 2 -->
+                <div class="bg-navy-800/80 border border-gold-500/25 rounded-2xl p-7 hover:border-gold-400 transition-all fade-in-up">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-gold-400 mb-1">اللجنة الإعلامية</h3>
+                    <span class="inline-block text-xs font-bold bg-gold-500/20 text-gold-300 px-2.5 py-0.5 rounded-full mb-3">+4,000 عضو إعلامي</span>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        شبكة إعلامية وطنية منتشرة في عموم المحافظات لتغطية نشاطات الجيش والشرطة وبث المحتوى الرسمي الموثوق.
+                    </p>
+                </div>
+
+                <!-- لجنة 3 -->
+                <div class="bg-navy-800/80 border border-gold-500/25 rounded-2xl p-7 hover:border-gold-400 transition-all fade-in-up">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-gold-400 mb-1">كتلة النواب</h3>
+                    <span class="inline-block text-xs font-bold bg-gold-500/20 text-gold-300 px-2.5 py-0.5 rounded-full mb-3">180 نائباً</span>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        الإسناد التشريعي والمؤسساتي لدعم متطلبات القوات المسلحة والأجهزة الأمنية وحماية هيبتها ومكانتها الوطنية.
+                    </p>
+                </div>
+
+                <!-- لجنة 4 -->
+                <div class="bg-navy-800/80 border border-gold-500/25 rounded-2xl p-7 hover:border-gold-400 transition-all fade-in-up">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-gold-400 mb-2">لجنة الرصد وتفنيد الشائعات</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        متابعة الفضاء الرقمي على مدار الساعة لرصد الأخبار الزائفة والإعلام المغرض وتقديم التوضيحات الموثقة للرأي العام.
+                    </p>
+                </div>
+
+                <!-- لجنة 5 -->
+                <div class="bg-navy-800/80 border border-gold-500/25 rounded-2xl p-7 hover:border-gold-400 transition-all sm:col-span-2 lg:col-span-2 fade-in-up">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-gold-400 mb-2">لجنة العلاقات العامة والتنسيق</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        تنسيق الجهود والزيارات والتغطيات الرسمية مع الدوائر الإعلامية في وزارتي الدفاع والداخلية، ومختلف القيادات الأمنية والعسكرية في بغداد والمحافظات.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الموقع الجغرافي والتواصل (Contact Us) -->
+    <section id="contact" class="py-20 lg:py-28 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 fade-in-up">
+                <span class="text-gold-600 font-bold text-sm">قنوات الاتصال الرسمية</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-navy-900 mt-2">تواصل معنا</h2>
+                <div class="w-20 h-1 bg-gold-500 rounded-full mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-8">
+                <!-- بيانات التواصل -->
+                <div class="lg:col-span-2 bg-navy-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col justify-between fade-in-up">
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-gold-400 mb-4">المقر الرئيسي</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-8">
+                            يسعدنا استقبال استفساراتكم، ومقترحاتكم، وطلبات التنسيق الإعلامي والمؤسساتي عبر القنوات الرسمية المعتمدة.
+                        </p>
+
+                        <div class="space-y-5 text-sm">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">العنوان</p>
+                                    <p class="text-slate-300 mt-0.5">جمهورية العراق - بغداد</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">البريد الإلكتروني الرسمي</p>
+                                    <p class="text-slate-300 mt-0.5" dir="ltr">info@diraalwatan.iq</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">أوقات الدوام والتنسيق</p>
+                                    <p class="text-slate-300 mt-0.5">الأحد – الخميس: 8:30 صباحاً – 3:30 مساءً</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- روابط التواصل الاجتماعي -->
+                    <div class="mt-10 pt-6 border-t border-white/10">
+                        <p class="text-xs font-bold text-gold-400 mb-3">المنصات الرسمية</p>
+                        <div class="flex items-center gap-3">
+                            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-gold-500 hover:text-navy-950 flex items-center justify-center transition-colors" aria-label="فيسبوك">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+                            </a>
+                            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-gold-500 hover:text-navy-950 flex items-center justify-center transition-colors" aria-label="إكس">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            </a>
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-gold-500 hover:text-navy-950 flex items-center justify-center transition-colors" aria-label="إنستغرام">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            </a>
+                            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-gold-500 hover:text-navy-950 flex items-center justify-center transition-colors" aria-label="تيليغرام">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نموذج التواصل التفاعلي -->
+                <div class="lg:col-span-3 bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200/80 fade-in-up">
+                    <h3 class="text-2xl font-extrabold text-navy-900 mb-6">إرسال رسالة رسمية</h3>
+                    <form id="contact-form" class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-sm font-bold text-slate-700 mb-2">الاسم الكامل</label>
+                                <input type="text" id="name" required placeholder="أدخل اسمك الكامل" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label for="contact-info" class="block text-sm font-bold text-slate-700 mb-2">رقم الهاتف أو البريد الإلكتروني</label>
+                                <input type="text" id="contact-info" required placeholder="example@email.com أو رقم الهاتف" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="subject" class="block text-sm font-bold text-slate-700 mb-2">الموضوع</label>
+                            <select id="subject" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all">
+                                <option value="">اختر موضوع الرسالة</option>
+                                <option value="تنسيق إعلامي">طلب تغطية أو تنسيق إعلامي</option>
+                                <option value="الإبلاغ عن شائعة">الإبلاغ عن خبر زائف أو إساءة</option>
+                                <option value="انضمام عضو">طلب الانضمام للجنة الإعلامية</option>
+                                <option value="استفسار عام">استفسار عام</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-bold text-slate-700 mb-2">نص الرسالة</label>
+                            <textarea id="message" rows="4" required placeholder="اكتب تفاصيل رسالتك هنا..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-navy-900 hover:bg-army-800 text-gold-400 font-extrabold transition-all shadow-lg">
+                            إرسال الرسالة
+                        </button>
+
+                        <!-- رسالة تأكيد داخلية (بديل alert) -->
+                        <div id="form-success" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold flex items-center gap-2">
+                            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>تم استلام رسالتك بنجاح. سيقوم فريق التنسيق في مؤسسة درع الوطن بمراجعتها والرد عليك في أقرب وقت.</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-navy-950 text-slate-300 border-t border-gold-500/30 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-400/40 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 3.25v5.5c0 4.95-3.2 9.4-7.5 11.25-4.3-1.85-7.5-6.3-7.5-11.25v-5.5L12 3z"/>
+                            </svg>
+                        </div>
+                        <span class="text-white font-extrabold text-lg">مؤسسة درع الوطن</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        مؤسسة درع الوطن في العراق لدعم القوات المسلحة العراقية — تجمع وطني إعلامي ومؤسساتي يضم أكثر من 4,000 عضو إعلامي و180 نائباً.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-gold-400 transition-colors">الرئيسية</a></li>
+                        <li><a href="#about" class="hover:text-gold-400 transition-colors">حول المؤسسة</a></li>
+                        <li><a href="#goals" class="hover:text-gold-400 transition-colors">الأهداف الاستراتيجية</a></li>
+                        <li><a href="#activities" class="hover:text-gold-400 transition-colors">النشاطات والأخبار</a></li>
+                        <li><a href="news.php" class="hover:text-gold-400 transition-colors">أرشيف الأخبار</a></li>
+                        <li><a href="#structure" class="hover:text-gold-400 transition-colors">الهيكل التنظيمي واللجان</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">الموقع الرسمي</h4>
+                    <p class="text-sm text-slate-400 mb-2">جمهورية العراق - بغداد</p>
+                    <p class="text-sm text-slate-400" dir="ltr">info@diraalwatan.iq</p>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs sm:text-sm text-slate-400">
+                مؤسسة درع الوطن في العراق لدعم القوات المسلحة العراقية &copy; 2026 — جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- النافذة المنبثقة لقراءة تفاصيل الخبر (Modal) -->
+    <div id="news-modal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-gold-500/30 relative">
+            <button id="close-modal" aria-label="إغلاق" class="absolute top-4 left-4 w-10 h-10 rounded-xl bg-slate-100 hover:bg-navy-900 hover:text-gold-400 flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <div class="p-7 sm:p-10">
+                <span id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gold-500/15 text-gold-600 mb-3"></span>
+                <h3 id="modal-title" class="text-2xl font-black text-navy-900 leading-snug mb-3"></h3>
+                <div class="flex items-center gap-4 text-xs text-slate-500 font-semibold mb-6">
+                    <span id="modal-date"></span>
+                    <span>•</span>
+                    <span id="modal-location"></span>
+                </div>
+                <div class="w-full h-1 bg-slate-100 rounded-full mb-6"></div>
+                <p id="modal-content" class="text-slate-700 leading-loose text-base whitespace-pre-line"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- كود JavaScript التفاعلي -->
+    <script>
+        // 1. بيانات النشاطات والأخبار التجريبية (يمكن تعديلها أو إضافة أخبار جديدة هنا بسهولة)
+        const newsData = [
+            {
+                id: 1,
+                category: 'field',
+                categoryLabel: 'تغطيات ميدانية',
+                title: 'تغطية إعلامية موسعة للجهود الأمنية لقيادات وزارتي الدفاع والداخلية',
+                date: '18 كانون الأول 2026',
+                location: 'بغداد',
+                summary: 'شاركت فرق اللجنة الإعلامية لمؤسسة درع الوطن في تغطية الفعاليات والمؤتمرات الأمنية المشتركة لتعزيز الأمن والاستقرار.',
+                content: 'نفذت فرق اللجنة الإعلامية في مؤسسة درع الوطن في العراق تغطية ميدانية موسعة لنشاطات قيادات وزارتي الدفاع والداخلية، مؤكدة الالتزام التام بالبيانات الرسمية الصادرة عن الجهات الأمنية المختصة.\n\nوتأتي هذه التغطية ضمن رسالة المؤسسة الهادفة إلى نقل الصورة الحقيقية لبطولات وتضحيات قادة ومنتسبي الجيش والشرطة بكافة صنوفها وتشكيلاتها، وإسناد جهودهم في حفظ أمن العراق وسيادته.'
+            },
+            {
+                id: 2,
+                category: 'statement',
+                categoryLabel: 'بيانات رسمية',
+                title: 'بيان رسمي حول الالتزام بالتصريحات الأمنية ورفض الإساءة لقياداتنا العسكرية',
+                date: '12 كانون الأول 2026',
+                location: 'بغداد',
+                summary: 'تؤكد مؤسسة درع الوطن في العراق أن هيبة القوات المسلحة العراقية خط أحمر، ولن تسمح بأي تطاول يطال عناصرها وقادتها.',
+                content: 'أصدرت الإدارة العليا لمؤسسة درع الوطن في العراق بياناً رسمياً جددت فيه موقفها الثابت الداعم لقادة الجيش والشرطة العراقية بكافة صنوفهم.\n\nودعت المؤسسة جميع المنصات الإعلامية والناشطين إلى الاعتماد الحصري على البيانات الصادرة عن وزارتي الدفاع والداخلية، مشددة على أنها لن تسمح بأي إساءة أو استهداف إعلامي أو رقمي بحق أي عنصر أمني أو قائد عسكري يذود عن أمن الوطن.'
+            },
+            {
+                id: 3,
+                category: 'factcheck',
+                categoryLabel: 'تفنيد شائعات',
+                title: 'توضيح للرأي العام وتفنيد أخبار زائفة تداولتها صفحات مغرضة',
+                date: '05 كانون الأول 2026',
+                location: 'عموم العراق',
+                summary: 'رصدت لجنة الرصد وتفنيد الشائعات حملة إعلامية مضللة استهدفت تشويه منجزات الأجهزة الأمنية وقدمت التوضيح الموثق.',
+                content: 'في إطار عملها المستمر لمحاربة الإعلام المغرض والمأجور، رصدت لجنة الرصد وتفنيد الشائعات في مؤسسة درع الوطن منشورات زائفة جرى تداولها عبر منصات التواصل الاجتماعي بهدف إثارة البلبلة وتشتيت الرأي العام.\n\nوبعد التحقق والرجوع إلى المصادر الرسمية المعتمدة، تؤكد المؤسسة عدم صحة تلك المزاعم جملة وتفصيلاً، وتهيب بالمواطنين الكرام استقاء المعلومات من القنوات الرسمية فقط.'
+            }
+        ];
+
+        // 2. عرض بطاقات الأخبار وتصفيتها
+        const newsGrid = document.getElementById('news-grid');
+        function renderNews(filter = 'all') {
+            const filtered = filter === 'all' ? newsData : newsData.filter(item => item.category === filter);
+            newsGrid.innerHTML = filtered.map(item => `
+                <article class="bg-white rounded-2xl p-7 shadow-md hover:shadow-xl transition-all border border-slate-200/80 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-navy-900 text-gold-400">${item.categoryLabel}</span>
+                            <span class="text-xs text-slate-500 font-semibold">${item.date}</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-navy-900 leading-snug mb-3 group-hover:text-gold-600 transition-colors">${item.title}</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">${item.summary}</p>
+                    </div>
+                    <button onclick="openModal(${item.id})" class="inline-flex items-center gap-2 text-sm font-extrabold text-navy-900 hover:text-gold-600 transition-colors w-fit">
+                        <span>اقرأ التفاصيل الكاملة</span>
+                        <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+                </article>
+            `).join('');
+        }
+        renderNews();
+
+        // آخر الأخبار في الصفحة الرئيسية (أحدث 3 أخبار)
+        document.getElementById('latest-grid').innerHTML = newsData.slice(0, 3).map(item => `
+            <article class="bg-white rounded-2xl p-7 shadow-md hover:shadow-xl transition-all border border-slate-200/80 border-t-4 border-t-gold-500 flex flex-col justify-between group">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-navy-900 text-gold-400">${item.categoryLabel}</span>
+                        <span class="text-xs text-slate-500 font-semibold">${item.date}</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900 leading-snug mb-3 group-hover:text-gold-600 transition-colors">${item.title}</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">${item.summary}</p>
+                </div>
+                <button onclick="openModal(${item.id})" class="inline-flex items-center gap-2 text-sm font-extrabold text-navy-900 hover:text-gold-600 transition-colors w-fit">اقرأ المزيد</button>
+            </article>
+        `).join('');
+
+        // جلب آخر الأخبار من لوحة التحكم (إن توفر الخادم)، وإلا تبقى البطاقات الثابتة
+        const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        fetch('api.php?latest=3').then(r => r.ok ? r.json() : Promise.reject()).then(list => {
+            if (!Array.isArray(list) || !list.length) return;
+            document.getElementById('latest-grid').innerHTML = list.map(item => `
+                <article class="bg-white rounded-2xl p-7 shadow-md hover:shadow-xl transition-all border border-slate-200/80 border-t-4 border-t-gold-500 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-navy-900 text-gold-400">${esc(item.category)}</span>
+                            <span class="text-xs text-slate-500 font-semibold">${esc(item.date)}</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-navy-900 leading-snug mb-3 group-hover:text-gold-600 transition-colors">${esc(item.title)}</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">${esc(item.summary || '')}</p>
+                    </div>
+                    <a href="${esc(item.url)}" class="inline-flex items-center gap-2 text-sm font-extrabold text-navy-900 hover:text-gold-600 transition-colors w-fit">اقرأ المزيد</a>
+                </article>
+            `).join('');
+        }).catch(() => {});
+
+        // تفعيل أزرار التصفية
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-navy-900', 'text-gold-400', 'shadow-md');
+                    b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                });
+                btn.classList.add('bg-navy-900', 'text-gold-400', 'shadow-md');
+                btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                renderNews(btn.dataset.filter);
+            });
+        });
+
+        // 3. التحكم بالنافذة المنبثقة (Modal)
+        const modal = document.getElementById('news-modal');
+        function openModal(id) {
+            const item = newsData.find(n => n.id === id);
+            if (!item) return;
+            document.getElementById('modal-category').textContent = item.categoryLabel;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-date').textContent = item.date;
+            document.getElementById('modal-location').textContent = item.location;
+            document.getElementById('modal-content').textContent = item.content;
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+        document.getElementById('close-modal').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // 4. قائمة الجوال (Mobile Menu)
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const openIcon = document.getElementById('menu-icon-open');
+        const closeIcon = document.getElementById('menu-icon-close');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            openIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        }
+        mobileBtn.addEventListener('click', toggleMobileMenu);
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+            });
+        });
+
+        // 5. نموذج التواصل التفاعلي
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const successBox = document.getElementById('form-success');
+            successBox.classList.remove('hidden');
+            this.reset();
+            setTimeout(() => successBox.classList.add('hidden'), 6000);
+        });
+
+        // 6. أنيميشن الظهور عند التمرير + العدادات المتحركة
+        let countersStarted = false;
+        function startCounters() {
+            if (countersStarted) return;
+            countersStarted = true;
+            document.querySelectorAll('.counter').forEach(counter => {
+                const target = +counter.dataset.target;
+                const duration = 1600;
+                const stepTime = 20;
+                const steps = duration / stepTime;
+                const increment = target / steps;
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target.toLocaleString('en-US');
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current).toLocaleString('en-US');
+                    }
+                }, stepTime);
+            });
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    if (entry.target.querySelector('.counter')) {
+                        startCounters();
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

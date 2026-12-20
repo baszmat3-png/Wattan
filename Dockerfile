@@ -1,0 +1,13 @@
+FROM php:8.3-apache
+RUN a2enmod rewrite headers \
+ && printf '<Directory /var/www/html>\n  AllowOverride All\n  Options -Indexes +FollowSymLinks\n</Directory>\n' > /etc/apache2/conf-available/site.conf \
+ && a2enconf site \
+ && printf 'ServerName localhost\n' > /etc/apache2/conf-available/servername.conf && a2enconf servername
+WORKDIR /var/www/html
+COPY . /var/www/html
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh \
+ && mkdir -p /var/www/html/data /var/www/html/uploads \
+ && chown -R www-data:www-data /var/www/html
+ENTRYPOINT ["docker-entrypoint.sh"]
+CMD ["apache2-foreground"]

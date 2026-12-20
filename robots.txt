@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /data/
+Disallow: /inc/
+
+Sitemap: https://diraalwatan.iq/sitemap.xml

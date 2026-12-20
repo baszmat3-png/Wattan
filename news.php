@@ -1,0 +1,62 @@
+<?php
+require __DIR__ . '/inc/lib.php';
+$pdo=db(); $cats=cfg('cats'); $today=date('Y-m-d');
+
+if(isset($_GET['id'])){
+  $s=$pdo->prepare('SELECT * FROM news WHERE id=? AND status=1 AND published_at<=?');
+  $s->execute([(int)$_GET['id'],$today]); $n=$s->fetch();
+  if(!$n){
+    http_response_code(404);
+    pub_head('الخبر غير موجود | مؤسسة درع الوطن','','/news.php');
+    echo '<main class="w"><h1>الخبر غير موجود</h1><p><a class="more" href="news.php">← العودة إلى الأخبار</a></p></main>';
+    pub_foot(); exit;
+  }
+  $pdo->prepare('UPDATE news SET views=views+1 WHERE id=?')->execute([$n['id']]);
+  $u=cfg('site_url'); $path='/news.php?id='.(int)$n['id'];
+  $img=$n['image']?'/uploads/'.$n['image']:'/og-image.png';
+  $desc=$n['summary']?$n['summary']:cut(strip_tags($n['content']),160);
+  $ld=['@context'=>'https://schema.org','@type'=>'NewsArticle','headline'=>$n['title'],'datePublished'=>$n['published_at'],'inLanguage'=>'ar','mainEntityOfPage'=>$u.$path,'image'=>[$u.$img],
+    'author'=>['@type'=>'Organization','name'=>'مؤسسة درع الوطن'],
+    'publisher'=>['@type'=>'Organization','name'=>'مؤسسة درع الوطن في العراق لدعم القوات المسلحة العراقية','logo'=>['@type'=>'ImageObject','url'=>$u.'/og-image.png']]];
+  $extra='<script type="application/ld+json">'.json_encode($ld,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG).'</script>';
+  pub_head($n['title'].' | مؤسسة درع الوطن',$desc,$path,$img,$extra,'article');
+  $lbl=isset($cats[$n['category']])?$cats[$n['category']]:$n['category'];
+  pub_hero('أرشيف الأخبار والنشاطات','تغطيات وبيانات وتوضيحات مؤسسة درع الوطن',false);
+  echo '<main class="w"><article><div class="t"><span class="tag">'.e($lbl).'</span><span>'.ar_date($n['published_at']).($n['location']?' • '.e($n['location']):'').'</span></div><h1>'.e($n['title']).'</h1>';
+  if($n['image']) echo '<img class="hero" src="uploads/'.e($n['image']).'" alt="'.e($n['title']).'">';
+  echo '<div class="ct">'.nl2br(e($n['content'])).'</div></article>';
+  $r=$pdo->prepare('SELECT * FROM news WHERE status=1 AND published_at<=? AND category=? AND id<>? ORDER BY published_at DESC,id DESC LIMIT 3');
+  $r->execute([$today,$n['category'],$n['id']]); $rel=$r->fetchAll();
+  if($rel){ echo '<div class="rel"><h2>أخبار ذات صلة</h2><div class="g">'; foreach($rel as $x) echo news_card($x); echo '</div></div>'; }
+  echo '<p><a class="more" href="news.php">← جميع الأخبار</a></p></main>';
+  pub_foot(); exit;
+}
+
+// قائمة الأخبار مع بحث وتصفية وترقيم
+$q=trim((string)(isset($_GET['q'])?$_GET['q']:'')); $cat=isset($_GET['cat'])?(string)$_GET['cat']:'';
+$page=max(1,(int)(isset($_GET['page'])?$_GET['page']:1)); $pp=(int)cfg('per_page');
+$w='status=1 AND published_at<=?'; $p=[$today];
+if($cat!=='' && isset($cats[$cat])){ $w.=' AND category=?'; $p[]=$cat; } else { $cat=''; }
+if($q!==''){ $w.=' AND (title LIKE ? OR summary LIKE ? OR content LIKE ?)'; $like='%'.$q.'%'; array_push($p,$like,$like,$like); }
+$c=$pdo->prepare("SELECT COUNT(*) AS c FROM news WHERE $w"); $c->execute($p); $total=(int)$c->fetch()['c'];
+$pages=max(1,(int)ceil($total/$pp)); if($page>$pages) $page=$pages;
+$s=$pdo->prepare("SELECT * FROM news WHERE $w ORDER BY published_at DESC,id DESC LIMIT $pp OFFSET ".(($page-1)*$pp)); $s->execute($p); $rows=$s->fetchAll();
+$base=array_filter(['q'=>$q,'cat'=>$cat]);
+$path='/news.php'.($page>1?'?page='.$page:'');
+pub_head('الأخبار والنشاطات'.($page>1?' - صفحة '.$page:'').' | مؤسسة درع الوطن','آخر أخبار ونشاطات وبيانات مؤسسة درع الوطن في العراق لدعم القوات المسلحة العراقية.',$path);
+pub_hero('الأخبار والنشاطات','آخر التغطيات والبيانات الرسمية وتفنيد الشائعات');
+echo '<main class="w">';
+echo '<form class="f" method="get"><input name="q" value="'.e($q).'" placeholder="ابحث في الأخبار..."><select name="cat"><option value="">كل الأقسام</option>';
+foreach($cats as $k=>$v) echo '<option value="'.e($k).'"'.($cat===$k?' selected':'').'>'.e($v).'</option>';
+echo '</select><button>بحث</button></form>';
+if(!$rows) echo '<div class="empty">لا توجد أخبار مطابقة.</div>';
+else { echo '<div class="g">'; foreach($rows as $n) echo news_card($n); echo '</div>'; }
+if($pages>1){
+  echo '<div class="pg">';
+  $lk=function($i,$t) use($base){ return '<a href="?'.e(http_build_query(array_merge($base,['page'=>$i]))).'">'.$t.'</a>'; };
+  if($page>1) echo $lk($page-1,'السابق');
+  for($i=max(1,$page-2);$i<=min($pages,$page+2);$i++) echo $i==$page?'<span>'.$i.'</span>':$lk($i,$i);
+  if($page<$pages) echo $lk($page+1,'التالي');
+  echo '</div>';
+}
+echo '</main>'; pub_foot();
