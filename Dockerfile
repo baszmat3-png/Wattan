@@ -1,5 +1,6 @@
 FROM php:8.3-apache
-RUN a2enmod rewrite headers \
+RUN a2dismod -f mpm_event mpm_worker || true \
+ && a2enmod mpm_prefork rewrite headers \
  && printf '<Directory /var/www/html>\n  AllowOverride All\n  Options -Indexes +FollowSymLinks\n</Directory>\n' > /etc/apache2/conf-available/site.conf \
  && a2enconf site \
  && printf 'ServerName localhost\n' > /etc/apache2/conf-available/servername.conf && a2enconf servername
