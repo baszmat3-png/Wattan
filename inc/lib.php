@@ -11,7 +11,10 @@ function ar_date($d){
 function db(){
   static $pdo=null; if($pdo) return $pdo;
   $path=cfg('db'); $new=!file_exists($path);
-  if(!is_dir(dirname($path))) mkdir(dirname($path),0755,true);
+  $dd=dirname($path);
+  if(!is_dir($dd) && !@mkdir($dd,0755,true) && !is_dir($dd)){
+    error_log('wattan: data dir problem '.$dd.' link='.var_export(@readlink($dd),true).' exists='.var_export(file_exists($dd),true));
+  }
   $pdo=new PDO('sqlite:'.$path);
   $pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
   $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE,PDO::FETCH_ASSOC);
