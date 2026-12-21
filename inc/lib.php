@@ -18,6 +18,10 @@ function db(){
   $pdo->exec("CREATE TABLE IF NOT EXISTS news(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT NOT NULL,category TEXT NOT NULL,summary TEXT,content TEXT,image TEXT,location TEXT,published_at TEXT NOT NULL,status INTEGER NOT NULL DEFAULT 1,views INTEGER NOT NULL DEFAULT 0)");
   $pdo->exec("CREATE INDEX IF NOT EXISTS i_news ON news(status,published_at,id)");
   $pdo->exec("CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY,v TEXT)");
+  $pdo->exec("CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL,contact TEXT NOT NULL,subject TEXT,body TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'new',created_at INTEGER NOT NULL)");
+  $pdo->exec("CREATE TABLE IF NOT EXISTS likes(nid INTEGER NOT NULL,vid TEXT NOT NULL,PRIMARY KEY(nid,vid))");
+  $pdo->exec("CREATE TABLE IF NOT EXISTS seen(nid INTEGER NOT NULL,vid TEXT NOT NULL,at INTEGER NOT NULL,PRIMARY KEY(nid,vid))");
+  $pdo->exec("CREATE TABLE IF NOT EXISTS rl(k TEXT PRIMARY KEY,n INTEGER NOT NULL,t INTEGER NOT NULL)");
   if($new){
     $st=$pdo->prepare("INSERT INTO news(title,category,summary,content,location,published_at,status) VALUES(?,?,?,?,?,?,1)");
     $st->execute(['تغطية إعلامية موسعة للجهود الأمنية لقيادات وزارتي الدفاع والداخلية','field','شاركت فرق اللجنة الإعلامية لمؤسسة درع الوطن في تغطية الفعاليات والمؤتمرات الأمنية المشتركة لتعزيز الأمن والاستقرار.',"نفذت فرق اللجنة الإعلامية في مؤسسة درع الوطن في العراق تغطية ميدانية موسعة لنشاطات قيادات وزارتي الدفاع والداخلية، مؤكدة الالتزام التام بالبيانات الرسمية الصادرة عن الجهات الأمنية المختصة.\n\nوتأتي هذه التغطية ضمن رسالة المؤسسة الهادفة إلى نقل الصورة الحقيقية لبطولات وتضحيات قادة ومنتسبي الجيش والشرطة بكافة صنوفها وتشكيلاتها.",'بغداد','2026-12-18']);
@@ -28,6 +32,32 @@ function db(){
 }
 function getset($k){ $s=db()->prepare('SELECT v FROM settings WHERE k=?'); $s->execute([$k]); $r=$s->fetch(); return $r?$r['v']:null; }
 function setset($k,$v){ db()->prepare('REPLACE INTO settings(k,v) VALUES(?,?)')->execute([$k,(string)$v]); }
+// ---- زوار الموقع: معرّف مجهول في كوكي، مشاهدة واحدة لكل زائر كل 6 ساعات، إعجاب واحد لكل زائر ----
+function voter(){
+  if(!empty($_COOKIE['vid']) && preg_match('/^[a-f0-9]{32}$/',$_COOKIE['vid'])) return $_COOKIE['vid'];
+  $v=bin2hex(random_bytes(16));
+  if(!headers_sent()) setcookie('vid',$v,['expires'=>time()+31536000,'path'=>'/','httponly'=>true,'samesite'=>'Lax','secure'=>!empty($_SERVER['HTTPS'])||(isset($_SERVER['HTTP_X_FORWARDED_PROTO'])&&$_SERVER['HTTP_X_FORWARDED_PROTO']==='https')]);
+  $_COOKIE['vid']=$v; return $v;
+}
+function client_ip(){ $f=isset($_SERVER['HTTP_X_FORWARDED_FOR'])?trim(explode(',',$_SERVER['HTTP_X_FORWARDED_FOR'])[0]):''; return $f!==''?$f:(isset($_SERVER['REMOTE_ADDR'])?$_SERVER['REMOTE_ADDR']:'0'); }
+function rate_ok($key,$max,$secs){
+  $pdo=db(); $now=time(); $k=hash('sha256',$key.'|'.client_ip());
+  $r=$pdo->prepare('SELECT n,t FROM rl WHERE k=?'); $r->execute([$k]); $x=$r->fetch();
+  if(!$x || $now-(int)$x['t']>$secs){ $pdo->prepare('REPLACE INTO rl(k,n,t) VALUES(?,1,?)')->execute([$k,$now]); return true; }
+  if((int)$x['n']>=$max) return false;
+  $pdo->prepare('UPDATE rl SET n=n+1 WHERE k=?')->execute([$k]); return true;
+}
+function count_view($id){
+  $pdo=db(); $v=voter(); $now=time();
+  $r=$pdo->prepare('SELECT at FROM seen WHERE nid=? AND vid=?'); $r->execute([$id,$v]); $x=$r->fetch();
+  if($x && $now-(int)$x['at']<21600) return false;
+  $pdo->prepare('REPLACE INTO seen(nid,vid,at) VALUES(?,?,?)')->execute([$id,$v,$now]);
+  $pdo->prepare('UPDATE news SET views=views+1 WHERE id=?')->execute([$id]); return true;
+}
+// ---- إعدادات التواصل والروابط (تُعدَّل من لوحة التحكم) ----
+function contact_keys(){ return ['addr'=>'العنوان','email'=>'البريد الإلكتروني','phone'=>'الهاتف','hours'=>'أوقات الدوام','fb'=>'فيسبوك','x'=>'إكس (تويتر)','ig'=>'إنستغرام','tg'=>'تيليغرام']; }
+function safe_url($u){ $u=trim((string)$u); return preg_match('~^https?://[^\s<>"\']+$~i',$u)?$u:''; }
+function official_links(){ $j=json_decode((string)getset('links'),true); return is_array($j)?$j:[]; }
 function start(){
   if(session_status()===PHP_SESSION_NONE){
     session_set_cookie_params(['lifetime'=>0,'path'=>'/','httponly'=>true,'samesite'=>'Lax','secure'=>!empty($_SERVER['HTTPS'])]);

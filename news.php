@@ -11,7 +11,7 @@ if(isset($_GET['id'])){
     echo '<main class="w"><h1>الخبر غير موجود</h1><p><a class="more" href="news.php">← العودة إلى الأخبار</a></p></main>';
     pub_foot(); exit;
   }
-  $pdo->prepare('UPDATE news SET views=views+1 WHERE id=?')->execute([$n['id']]);
+  count_view((int)$n['id']);
   $u=cfg('site_url'); $path='/news.php?id='.(int)$n['id'];
   $img=$n['image']?'/uploads/'.$n['image']:'/og-image.png';
   $desc=$n['summary']?$n['summary']:cut(strip_tags($n['content']),160);

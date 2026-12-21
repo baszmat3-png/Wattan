@@ -93,6 +93,41 @@
 
     <!-- تنسيقات إضافية للأنيميشن والجماليات -->
     <style>
+        /* بطاقات الأخبار بتصميم موقع الوزارة */
+        .mn{--surface:#fff;--surface-2:#f1f5f9;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--primary:#0f172a;--gold:#c8a24a;--info-soft:#e2e8f0;--blue:#0f172a;--shadow:0 1px 2px rgba(15,23,42,.06),0 10px 28px rgba(15,23,42,.1)}
+        .mn-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+        .mn-grid>.ncard{grid-column:span 2}
+        .mn-grid>.ncard.feat,.mn-grid>.mn-empty{grid-column:1/-1}
+        .mn-grid>.ncard.w3{grid-column:span 3}
+        .mn-grid>.ncard.w6{grid-column:1/-1}
+        .ncard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0;text-align:start;padding:0;cursor:pointer;transition:transform .2s,box-shadow .2s;color:var(--ink)}
+        .ncard:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+        .ncard .im{aspect-ratio:16/10;overflow:hidden;background:var(--surface-2);position:relative}
+        .ncard .im img{width:100%;height:100%;object-fit:cover;transition:transform .4s;display:block}
+        .ncard:hover .im img{transform:scale(1.04)}
+        .ncard .im .ph{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#0f172a,#1e293b);color:var(--gold)}
+        .ncard .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+        .ncard h3{font-size:19px;font-weight:800;line-height:1.5;margin:0}
+        .ncard p{color:var(--muted);font-size:14.5px;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+        .ncard .meta{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted);flex-wrap:wrap}
+        .ncard .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--primary);color:#d4af37}
+        .ncard .more{color:var(--primary);font-weight:800;font-size:14.5px}
+        .ncard .foot2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:6px}
+        .ncard.feat{flex-direction:row}
+        .ncard.feat .im{aspect-ratio:auto;flex:1.25;min-height:320px}
+        .ncard.feat .tx{flex:1;justify-content:center;padding:32px}
+        .ncard.feat h3{font-size:clamp(24px,2.8vw,32px)}
+        .ncard.feat p{-webkit-line-clamp:5;font-size:16px}
+        .mn-empty{border:2px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+        .eng{display:inline-flex;gap:14px;align-items:center;font-size:13px;color:var(--muted)}
+        .eng .ev,.eng .el{display:inline-flex;gap:5px;align-items:center}
+        .eng svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+        .eng .el{cursor:pointer;padding:4px 8px;border-radius:999px;transition:background .15s,color .15s}
+        .eng .el:hover{background:var(--surface-2)}
+        .eng .el.on{color:#d6336c}.eng .el.on svg{fill:#d6336c;stroke:#d6336c}
+        @media (max-width:1020px){.mn-grid{grid-template-columns:repeat(2,1fr)}.mn-grid>.ncard,.mn-grid>.ncard.w3{grid-column:span 1}.mn-grid>.ncard.w6{grid-column:1/-1}}
+        @media (max-width:800px){.ncard.feat{flex-direction:column}.ncard.feat .im{min-height:0;aspect-ratio:16/10;flex:none}.ncard.feat .tx{padding:20px}}
+        @media (max-width:600px){.mn-grid{grid-template-columns:1fr}.mn-grid>.ncard,.mn-grid>.ncard.w3,.mn-grid>.ncard.w6{grid-column:1/-1}}
         body {
             font-family: 'Cairo', sans-serif;
             background-color: #f8fafc;
@@ -277,7 +312,7 @@
                 </div>
                 <a href="news.php" class="text-sm font-extrabold text-navy-900 hover:text-gold-600 transition-colors">عرض جميع الأخبار والأرشيف &larr;</a>
             </div>
-            <div id="latest-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+            <div id="latest-grid" class="mn mn-grid"></div>
         </div>
     </section>
 
@@ -441,7 +476,7 @@
             </div>
 
             <!-- شبكة بطاقات الأخبار (تُعرض عبر JavaScript لسهولة التعديل والتصفية) -->
-            <div id="news-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+            <div id="news-grid" class="mn mn-grid"></div>
         </div>
     </section>
 
@@ -554,7 +589,7 @@
                                 </div>
                                 <div>
                                     <p class="font-bold text-white">العنوان</p>
-                                    <p class="text-slate-300 mt-0.5">جمهورية العراق - بغداد</p>
+                                    <p id="c-addr" class="text-slate-300 mt-0.5">جمهورية العراق - بغداد</p>
                                 </div>
                             </div>
 
@@ -566,7 +601,7 @@
                                 </div>
                                 <div>
                                     <p class="font-bold text-white">البريد الإلكتروني الرسمي</p>
-                                    <p class="text-slate-300 mt-0.5" dir="ltr">info@diraalwatan.iq</p>
+                                    <p id="c-email" class="text-slate-300 mt-0.5" dir="ltr">info@diraalwatan.iq</p>
                                 </div>
                             </div>
 
@@ -578,7 +613,7 @@
                                 </div>
                                 <div>
                                     <p class="font-bold text-white">أوقات الدوام والتنسيق</p>
-                                    <p class="text-slate-300 mt-0.5">الأحد – الخميس: 8:30 صباحاً – 3:30 مساءً</p>
+                                    <p id="c-hours" class="text-slate-300 mt-0.5">الأحد – الخميس: 8:30 صباحاً – 3:30 مساءً</p>
                                 </div>
                             </div>
                         </div>
@@ -587,6 +622,7 @@
                     <!-- روابط التواصل الاجتماعي -->
                     <div class="mt-10 pt-6 border-t border-white/10">
                         <p class="text-xs font-bold text-gold-400 mb-3">المنصات الرسمية</p>
+                        <div id="c-links" class="hidden flex-wrap gap-x-4 gap-y-2 text-xs mb-4"></div>
                         <div class="flex items-center gap-3">
                             <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-gold-500 hover:text-navy-950 flex items-center justify-center transition-colors" aria-label="فيسبوك">
                                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
@@ -608,6 +644,7 @@
                 <div class="lg:col-span-3 bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200/80 fade-in-up">
                     <h3 class="text-2xl font-extrabold text-navy-900 mb-6">إرسال رسالة رسمية</h3>
                     <form id="contact-form" class="space-y-5">
+                        <input type="text" name="website" id="c-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
                         <div class="grid sm:grid-cols-2 gap-5">
                             <div>
                                 <label for="name" class="block text-sm font-bold text-slate-700 mb-2">الاسم الكامل</label>
@@ -640,6 +677,7 @@
                         </button>
 
                         <!-- رسالة تأكيد داخلية (بديل alert) -->
+                        <div id="form-error" class="hidden p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm font-bold">تعذر إرسال الرسالة. تأكد من تعبئة الحقول وحاول لاحقاً.</div>
                         <div id="form-success" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold flex items-center gap-2">
                             <svg class="w-5 h-5 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -684,8 +722,8 @@
 
                 <div>
                     <h4 class="text-white font-bold text-base mb-4">الموقع الرسمي</h4>
-                    <p class="text-sm text-slate-400 mb-2">جمهورية العراق - بغداد</p>
-                    <p class="text-sm text-slate-400" dir="ltr">info@diraalwatan.iq</p>
+                    <p id="f-addr" class="text-sm text-slate-400 mb-2">جمهورية العراق - بغداد</p>
+                    <p id="f-email" class="text-sm text-slate-400" dir="ltr">info@diraalwatan.iq</p>
                 </div>
             </div>
 
@@ -704,6 +742,7 @@
                 </svg>
             </button>
             <div class="p-7 sm:p-10">
+                <img id="modal-image" alt="" class="hidden w-full rounded-2xl mb-5 aspect-video object-cover bg-slate-100">
                 <span id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gold-500/15 text-gold-600 mb-3"></span>
                 <h3 id="modal-title" class="text-2xl font-black text-navy-900 leading-snug mb-3"></h3>
                 <div class="flex items-center gap-4 text-xs text-slate-500 font-semibold mb-6">
@@ -713,6 +752,7 @@
                 </div>
                 <div class="w-full h-1 bg-slate-100 rounded-full mb-6"></div>
                 <p id="modal-content" class="text-slate-700 leading-loose text-base whitespace-pre-line"></p>
+                <div id="modal-eng" class="mn mt-6 pt-4 border-t border-slate-100"></div>
             </div>
         </div>
     </div>
@@ -753,64 +793,82 @@
             }
         ];
 
-        // 2. عرض بطاقات الأخبار وتصفيتها
+        // 2. الأخبار: بطاقات بتصميم موقع الوزارة (بطاقة رئيسية ثم شبكة) مع المشاهدات والإعجابات
+        const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const fmt = n => Number(n || 0).toLocaleString('en-US');
+        let NEWS = newsData.map(n => ({ id: n.id, cat: n.category, catLabel: n.categoryLabel, title: n.title, summary: n.summary, content: n.content, image: '', location: n.location, date: n.date, views: 0, likes: 0, live: false }));
+        let LIKED = new Set();
+        let curFilter = 'all';
+        const I_EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+        const I_HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg>';
+        const I_SHIELD = '<svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 3.25v5.5c0 4.95-3.2 9.4-7.5 11.25-4.3-1.85-7.5-6.3-7.5-11.25v-5.5L12 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>';
+        const engHTML = n => {
+            if (!n.live) return '';
+            const on = LIKED.has(n.id);
+            return `<span class="eng" data-eng="${n.id}"><span class="ev" title="المشاهدات">${I_EYE}<b>${fmt(n.views)}</b></span><span class="el${on ? ' on' : ''}" role="button" tabindex="0" data-like="${n.id}" aria-pressed="${on}" aria-label="إعجاب">${I_HEART}<b>${fmt(n.likes)}</b></span></span>`;
+        };
+        const paintEng = id => { const n = NEWS.find(x => x.id === id); if (!n) return; document.querySelectorAll('[data-eng="' + id + '"]').forEach(e => e.outerHTML = engHTML(n)); };
+        function newsCard(n, i, list, filt) {
+            const all = filt === 'all';
+            const feat = i === 0 && all;
+            const off = all ? 1 : 0, rest = list.length - off, j = i - off;
+            const w = !feat && rest % 3 === 2 && j < 2 ? ' w3' : (!feat && rest % 3 === 1 && j === 0 ? ' w6' : '');
+            const media = n.image ? `<img src="${esc(n.image)}" alt="" loading="lazy">` : `<div class="ph">${I_SHIELD}</div>`;
+            return `<article class="ncard${feat ? ' feat' : ''}${w}" tabindex="0" role="button" data-open="${n.id}">
+                <div class="im">${media}</div>
+                <div class="tx"><div class="meta"><span class="tag">${esc(n.catLabel)}</span><span>${esc(n.date)}</span></div><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p><div class="foot2"><span class="more">اقرأ الخبر كاملاً ←</span>${engHTML(n)}</div></div></article>`;
+        }
+        const latestGrid = document.getElementById('latest-grid');
         const newsGrid = document.getElementById('news-grid');
         function renderNews(filter = 'all') {
-            const filtered = filter === 'all' ? newsData : newsData.filter(item => item.category === filter);
-            newsGrid.innerHTML = filtered.map(item => `
-                <article class="bg-white rounded-2xl p-7 shadow-md hover:shadow-xl transition-all border border-slate-200/80 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-navy-900 text-gold-400">${item.categoryLabel}</span>
-                            <span class="text-xs text-slate-500 font-semibold">${item.date}</span>
-                        </div>
-                        <h3 class="text-lg font-extrabold text-navy-900 leading-snug mb-3 group-hover:text-gold-600 transition-colors">${item.title}</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed mb-6">${item.summary}</p>
-                    </div>
-                    <button onclick="openModal(${item.id})" class="inline-flex items-center gap-2 text-sm font-extrabold text-navy-900 hover:text-gold-600 transition-colors w-fit">
-                        <span>اقرأ التفاصيل الكاملة</span>
-                        <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                        </svg>
-                    </button>
-                </article>
-            `).join('');
+            curFilter = filter;
+            const list = filter === 'all' ? NEWS : NEWS.filter(n => n.cat === filter);
+            newsGrid.innerHTML = list.length ? list.map((n, i) => newsCard(n, i, list, filter)).join('') : '<div class="mn-empty">لا توجد أخبار في هذا التصنيف.</div>';
         }
-        renderNews();
+        function renderLatest() {
+            const list = NEWS.slice(0, 4);
+            latestGrid.innerHTML = list.length ? list.map((n, i) => newsCard(n, i, list, 'all')).join('') : '';
+        }
+        function renderAll() { renderLatest(); renderNews(curFilter); }
+        renderAll();
 
-        // آخر الأخبار في الصفحة الرئيسية (أحدث 3 أخبار)
-        document.getElementById('latest-grid').innerHTML = newsData.slice(0, 3).map(item => `
-            <article class="bg-white rounded-2xl p-7 shadow-md hover:shadow-xl transition-all border border-slate-200/80 border-t-4 border-t-gold-500 flex flex-col justify-between group">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-4">
-                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-navy-900 text-gold-400">${item.categoryLabel}</span>
-                        <span class="text-xs text-slate-500 font-semibold">${item.date}</span>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-navy-900 leading-snug mb-3 group-hover:text-gold-600 transition-colors">${item.title}</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed mb-6">${item.summary}</p>
-                </div>
-                <button onclick="openModal(${item.id})" class="inline-flex items-center gap-2 text-sm font-extrabold text-navy-900 hover:text-gold-600 transition-colors w-fit">اقرأ المزيد</button>
-            </article>
-        `).join('');
-
-        // جلب آخر الأخبار من لوحة التحكم (إن توفر الخادم)، وإلا تبقى البطاقات الثابتة
-        const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-        fetch('api.php?latest=3').then(r => r.ok ? r.json() : Promise.reject()).then(list => {
-            if (!Array.isArray(list) || !list.length) return;
-            document.getElementById('latest-grid').innerHTML = list.map(item => `
-                <article class="bg-white rounded-2xl p-7 shadow-md hover:shadow-xl transition-all border border-slate-200/80 border-t-4 border-t-gold-500 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-navy-900 text-gold-400">${esc(item.category)}</span>
-                            <span class="text-xs text-slate-500 font-semibold">${esc(item.date)}</span>
-                        </div>
-                        <h3 class="text-lg font-extrabold text-navy-900 leading-snug mb-3 group-hover:text-gold-600 transition-colors">${esc(item.title)}</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed mb-6">${esc(item.summary || '')}</p>
-                    </div>
-                    <a href="${esc(item.url)}" class="inline-flex items-center gap-2 text-sm font-extrabold text-navy-900 hover:text-gold-600 transition-colors w-fit">اقرأ المزيد</a>
-                </article>
-            `).join('');
+        // جلب الأخبار الحقيقية (مع المشاهدات والإعجابات) من لوحة التحكم، وإلا تبقى البطاقات الثابتة
+        fetch('api.php?a=list').then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+            if (!d || !Array.isArray(d.items) || !d.items.length) return;
+            NEWS = d.items.map(n => Object.assign({}, n, { live: true }));
+            LIKED = new Set(d.mine || []);
+            renderAll();
         }).catch(() => {});
+
+        async function engage(id, kind) {
+            try {
+                const r = await fetch('api.php?a=' + kind + '&id=' + id, { method: 'POST' });
+                if (!r.ok) return null;
+                return await r.json();
+            } catch (e) { return null; }
+        }
+        async function toggleLike(id) {
+            const n = NEWS.find(x => x.id === id); if (!n || !n.live) return;
+            const was = LIKED.has(id);
+            was ? (LIKED.delete(id), n.likes--) : (LIKED.add(id), n.likes++); paintEng(id);
+            const r = await engage(id, 'like');
+            if (r) { n.likes = r.likes; n.views = r.views; r.liked ? LIKED.add(id) : LIKED.delete(id); }
+            else { was ? (LIKED.add(id), n.likes++) : (LIKED.delete(id), n.likes--); }
+            paintEng(id);
+        }
+        document.addEventListener('click', e => {
+            const lk = e.target.closest('[data-like]');
+            if (lk) { e.stopPropagation(); toggleLike(+lk.dataset.like); return; }
+            const op = e.target.closest('[data-open]');
+            if (op) openModal(+op.dataset.open);
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            const lk = e.target.closest && e.target.closest('[data-like]');
+            if (lk) { e.preventDefault(); toggleLike(+lk.dataset.like); return; }
+            const op = e.target.closest && e.target.closest('[data-open]');
+            if (op && e.target === op) { e.preventDefault(); openModal(+op.dataset.open); }
+        });
 
         // تفعيل أزرار التصفية
         document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -825,18 +883,22 @@
             });
         });
 
-        // 3. التحكم بالنافذة المنبثقة (Modal)
+        // 3. النافذة المنبثقة لقراءة الخبر (تسجّل مشاهدة واحدة لكل زائر كل 6 ساعات)
         const modal = document.getElementById('news-modal');
         function openModal(id) {
-            const item = newsData.find(n => n.id === id);
+            const item = NEWS.find(n => n.id === id);
             if (!item) return;
-            document.getElementById('modal-category').textContent = item.categoryLabel;
+            document.getElementById('modal-category').textContent = item.catLabel;
             document.getElementById('modal-title').textContent = item.title;
             document.getElementById('modal-date').textContent = item.date;
-            document.getElementById('modal-location').textContent = item.location;
-            document.getElementById('modal-content').textContent = item.content;
+            document.getElementById('modal-location').textContent = item.location || '';
+            document.getElementById('modal-content').textContent = item.content || item.summary || '';
+            const im = document.getElementById('modal-image');
+            if (item.image) { im.src = item.image; im.classList.remove('hidden'); } else { im.classList.add('hidden'); im.removeAttribute('src'); }
+            document.getElementById('modal-eng').innerHTML = engHTML(item);
             modal.classList.remove('hidden');
             document.body.classList.add('overflow-hidden');
+            if (item.live) engage(id, 'view').then(r => { if (r) { item.views = r.views; item.likes = r.likes; r.liked ? LIKED.add(id) : LIKED.delete(id); paintEng(id); } });
         }
         function closeModal() {
             modal.classList.add('hidden');
@@ -846,6 +908,7 @@
         modal.addEventListener('click', (e) => {
             if (e.target === modal) closeModal();
         });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
         // 4. قائمة الجوال (Mobile Menu)
         const mobileBtn = document.getElementById('mobile-menu-btn');
@@ -866,13 +929,44 @@
         });
 
         // 5. نموذج التواصل التفاعلي
-        document.getElementById('contact-form').addEventListener('submit', function(e) {
+        document.getElementById('contact-form').addEventListener('submit', async function(e) {
             e.preventDefault();
-            const successBox = document.getElementById('form-success');
-            successBox.classList.remove('hidden');
-            this.reset();
-            setTimeout(() => successBox.classList.add('hidden'), 6000);
+            const ok = document.getElementById('form-success'), bad = document.getElementById('form-error');
+            ok.classList.add('hidden'); bad.classList.add('hidden');
+            const body = {
+                name: document.getElementById('name').value,
+                contact: document.getElementById('contact-info').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value,
+                website: document.getElementById('c-hp').value
+            };
+            try {
+                const r = await fetch('api.php?a=submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+                if (!r.ok) throw new Error('x');
+                this.reset(); ok.classList.remove('hidden'); setTimeout(() => ok.classList.add('hidden'), 6000);
+            } catch (err) { bad.classList.remove('hidden'); setTimeout(() => bad.classList.add('hidden'), 6000); }
         });
+
+        // بيانات التواصل والروابط من لوحة التحكم (الحقل الفارغ يبقى على قيمته الافتراضية)
+        fetch('api.php?a=settings').then(r => r.ok ? r.json() : Promise.reject()).then(c => {
+            const setTxt = (ids, v) => { if (v) ids.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = v; }); };
+            setTxt(['c-addr', 'f-addr'], c.addr); setTxt(['c-email', 'f-email'], c.email); setTxt(['c-hours'], c.hours);
+            if (c.phone) {
+                const em = document.getElementById('c-email');
+                if (em && !document.getElementById('c-phone')) { const p = document.createElement('p'); p.id = 'c-phone'; p.dir = 'ltr'; p.className = 'text-slate-300 mt-1'; p.textContent = c.phone; em.after(p); }
+            }
+            const soc = { 'فيسبوك': c.fb, 'إكس': c.x, 'إنستغرام': c.ig, 'تيليغرام': c.tg };
+            document.querySelectorAll('#contact a[aria-label]').forEach(a => {
+                const k = a.getAttribute('aria-label');
+                if (!(k in soc)) return;
+                if (soc[k]) a.href = soc[k]; else if (Object.values(soc).some(Boolean)) a.style.display = 'none';
+            });
+            if (Array.isArray(c.links) && c.links.length) {
+                const box = document.getElementById('c-links');
+                box.innerHTML = c.links.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-gold-400 underline underline-offset-4">${esc(l.t)}</a>`).join('');
+                box.classList.remove('hidden'); box.classList.add('flex');
+            }
+        }).catch(() => {});
 
         // 6. أنيميشن الظهور عند التمرير + العدادات المتحركة
         let countersStarted = false;
