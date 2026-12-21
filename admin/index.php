@@ -95,6 +95,9 @@ function del_image($n){ if($n && preg_match('/^[a-f0-9]{16}\.(jpg|png|webp)$/',$
 function newmsgs(){ return (int)db()->query("SELECT COUNT(*) AS c FROM messages WHERE status='new'")->fetch()['c']; }
 
 // ---------- الإعداد الأول وتسجيل الدخول ----------
+// تعيين كلمة المرور الأولى من متغير البيئة ADMIN_PASSWORD (يُستعمل فقط إذا لم تُعيَّن كلمة مرور بعد)
+$envpw=getenv('ADMIN_PASSWORD');
+if(!getset('pw') && $envpw!==false && strlen($envpw)>=10) setset('pw',password_hash($envpw,PASSWORD_DEFAULT));
 $hash=getset('pw');
 if(!$hash){
   if($_SERVER['REQUEST_METHOD']==='POST' && csrf_ok()){
