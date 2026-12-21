@@ -4,6 +4,7 @@ RUN a2dismod -f mpm_event mpm_worker || true \
  && printf '<Directory /var/www/html>\n  AllowOverride All\n  Options -Indexes +FollowSymLinks\n</Directory>\n' > /etc/apache2/conf-available/site.conf \
  && a2enconf site \
  && printf 'ServerName localhost\n' > /etc/apache2/conf-available/servername.conf && a2enconf servername
+RUN printf 'upload_max_filesize=26M\npost_max_size=30M\nmemory_limit=128M\nmax_execution_time=120\n' > /usr/local/etc/php/conf.d/uploads.ini
 WORKDIR /var/www/html
 COPY . /var/www/html
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh

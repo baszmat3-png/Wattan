@@ -91,7 +91,18 @@ function save_image($f,&$er){
   if(!move_uploaded_file($f['tmp_name'],$dir.'/'.$n)){ $er='تعذر حفظ الصورة على الخادم'; return false; }
   return $n;
 }
-function del_image($n){ if($n && preg_match('/^[a-f0-9]{16}\.(jpg|png|webp)$/',$n)){ $p=dirname(__DIR__).'/uploads/'.$n; if(is_file($p)) @unlink($p); } }
+function save_video($f,&$er){
+  if(empty($f)||$f['error']===UPLOAD_ERR_NO_FILE) return null;
+  if($f['error']!==UPLOAD_ERR_OK||$f['size']>25*1024*1024){ $er='تعذر رفع الفيديو أو حجمه أكبر من 25MB'; return false; }
+  $mime=function_exists('finfo_open')?finfo_file(finfo_open(FILEINFO_MIME_TYPE),$f['tmp_name']):'';
+  $map=['video/mp4'=>'mp4','video/webm'=>'webm'];
+  if(!isset($map[$mime])){ $er='صيغة الفيديو غير مدعومة (MP4 أو WebM فقط)'; return false; }
+  $dir=dirname(__DIR__).'/uploads'; if(!is_dir($dir)) mkdir($dir,0755,true);
+  $n=bin2hex(random_bytes(8)).'.'.$map[$mime];
+  if(!move_uploaded_file($f['tmp_name'],$dir.'/'.$n)){ $er='تعذر حفظ الفيديو على الخادم'; return false; }
+  return $n;
+}
+function del_image($n){ if($n && preg_match('/^[a-f0-9]{16}\.(jpg|png|webp|mp4|webm)$/',$n)){ $p=dirname(__DIR__).'/uploads/'.$n; if(is_file($p)) @unlink($p); } }
 function newmsgs(){ return (int)db()->query("SELECT COUNT(*) AS c FROM messages WHERE status='new'")->fetch()['c']; }
 
 // ---------- الإعداد الأول وتسجيل الدخول ----------
@@ -133,24 +144,27 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   if(!csrf_ok()){ http_response_code(400); exit('طلب غير صالح'); }
   if($a==='logout'){ $_SESSION=[]; session_destroy(); header('Location: index.php'); exit; }
   if($a==='delete'){
-    $id=(int)$_POST['id']; $r=$pdo->prepare('SELECT image FROM news WHERE id=?'); $r->execute([$id]); $row=$r->fetch();
-    if($row) del_image($row['image']);
+    $id=(int)$_POST['id']; $r=$pdo->prepare('SELECT image,video FROM news WHERE id=?'); $r->execute([$id]); $row=$r->fetch();
+    if($row){ del_image($row['image']); del_image($row['video']); }
     $pdo->prepare('DELETE FROM news WHERE id=?')->execute([$id]); $pdo->prepare('DELETE FROM likes WHERE nid=?')->execute([$id]); $pdo->prepare('DELETE FROM seen WHERE nid=?')->execute([$id]);
     header('Location: index.php?a=news&m=deleted'); exit;
   }
   if($a==='save'){
     $id=(int)$_POST['id']; $title=trim($_POST['title']); $cat=$_POST['category']; $date=$_POST['published_at'];
     $sum=trim($_POST['summary']); $con=trim($_POST['content']); $loc=trim($_POST['location']); $st=(int)(!empty($_POST['status']));
-    $old=null; if($id){ $r=$pdo->prepare('SELECT image FROM news WHERE id=?'); $r->execute([$id]); $o=$r->fetch(); $old=$o?$o['image']:null; }
+    $old=null; $oldv=null; if($id){ $r=$pdo->prepare('SELECT image,video FROM news WHERE id=?'); $r->execute([$id]); $o=$r->fetch(); $old=$o?$o['image']:null; $oldv=$o?$o['video']:null; }
     if($title===''||$con==='') $err='العنوان والنص مطلوبان';
     elseif(!isset($cats[$cat])) $err='القسم غير صحيح';
     elseif(!preg_match('/^\d{4}-\d{2}-\d{2}$/',$date)) $err='التاريخ غير صحيح';
     else {
       $img=save_image(isset($_FILES['image'])?$_FILES['image']:null,$err);
-      if($img!==false){
+      $vid=($img!==false)?save_video(isset($_FILES['video'])?$_FILES['video']:null,$err):false;
+      if($img!==false && $vid===false) del_image($img);
+      if($img!==false && $vid!==false){
         $keep=$old; if($img){ del_image($old); $keep=$img; } elseif(!empty($_POST['rm_img'])){ del_image($old); $keep=null; }
-        if($id) $pdo->prepare('UPDATE news SET title=?,category=?,summary=?,content=?,image=?,location=?,published_at=?,status=? WHERE id=?')->execute([$title,$cat,$sum,$con,$keep,$loc,$date,$st,$id]);
-        else $pdo->prepare('INSERT INTO news(title,category,summary,content,image,location,published_at,status) VALUES(?,?,?,?,?,?,?,?)')->execute([$title,$cat,$sum,$con,$keep,$loc,$date,$st]);
+        $keepv=$oldv; if($vid){ del_image($oldv); $keepv=$vid; } elseif(!empty($_POST['rm_vid'])){ del_image($oldv); $keepv=null; }
+        if($id) $pdo->prepare('UPDATE news SET title=?,category=?,summary=?,content=?,image=?,video=?,location=?,published_at=?,status=? WHERE id=?')->execute([$title,$cat,$sum,$con,$keep,$keepv,$loc,$date,$st,$id]);
+        else $pdo->prepare('INSERT INTO news(title,category,summary,content,image,video,location,published_at,status) VALUES(?,?,?,?,?,?,?,?,?)')->execute([$title,$cat,$sum,$con,$keep,$keepv,$loc,$date,$st]);
         header('Location: index.php?a=news&m=saved'); exit;
       }
     }
@@ -221,7 +235,10 @@ if($a==='edit'){
   echo '<div class="fld w2"><label for="co">نص الخبر</label><textarea id="co" name="content" style="min-height:220px" required>'.e($n['content']).'</textarea></div>';
   echo '<div class="fld w2"><label for="im">صورة الخبر (JPG/PNG/WEBP حتى 3MB)</label>';
   if(!empty($n['image'])) echo '<div><img src="../uploads/'.e($n['image']).'" alt="" style="max-width:220px;border-radius:10px"><br><label style="font-weight:400"><input type="checkbox" name="rm_img" value="1" style="width:auto;min-height:0"> حذف الصورة الحالية</label></div>';
-  echo '<input id="im" type="file" name="image" accept="image/jpeg,image/png,image/webp"></div></div><div class="acts" style="margin-top:16px"><button class="btn">حفظ</button><a class="btn ghost" href="index.php?a=news">إلغاء</a></div></form></div>';
+  echo '<input id="im" type="file" name="image" accept="image/jpeg,image/png,image/webp"></div>';
+  echo '<div class="fld w2"><label for="vd">فيديو الخبر (اختياري، MP4 أو WebM حتى 25MB)</label>';
+  if(!empty($n['video'])) echo '<div><video src="../uploads/'.e($n['video']).'" controls preload="metadata" style="max-width:260px;border-radius:10px"></video><br><label style="font-weight:400"><input type="checkbox" name="rm_vid" value="1" style="width:auto;min-height:0"> حذف الفيديو الحالي</label></div>';
+  echo '<input id="vd" type="file" name="video" accept="video/mp4,video/webm"><div class="note">يعمل الفيديو تلقائياً وبلا صوت عند الوقوف على بطاقة الخبر، ويتوقف عند الابتعاد.</div></div></div><div class="acts" style="margin-top:16px"><button class="btn">حفظ</button><a class="btn ghost" href="index.php?a=news">إلغاء</a></div></form></div>';
   a_foot(); exit;
 }
 if($a==='import'){

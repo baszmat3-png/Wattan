@@ -16,6 +16,8 @@ function db(){
   $pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
   $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE,PDO::FETCH_ASSOC);
   $pdo->exec("CREATE TABLE IF NOT EXISTS news(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT NOT NULL,category TEXT NOT NULL,summary TEXT,content TEXT,image TEXT,location TEXT,published_at TEXT NOT NULL,status INTEGER NOT NULL DEFAULT 1,views INTEGER NOT NULL DEFAULT 0)");
+  $cols=array_column($pdo->query('PRAGMA table_info(news)')->fetchAll(),'name');
+  if(!in_array('video',$cols)) $pdo->exec('ALTER TABLE news ADD COLUMN video TEXT');
   $pdo->exec("CREATE INDEX IF NOT EXISTS i_news ON news(status,published_at,id)");
   $pdo->exec("CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY,v TEXT)");
   $pdo->exec("CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL,contact TEXT NOT NULL,subject TEXT,body TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'new',created_at INTEGER NOT NULL)");

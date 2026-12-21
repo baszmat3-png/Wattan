@@ -12,10 +12,10 @@ $pdo=db(); $cats=cfg('cats');
 // قائمة الأخبار المنشورة مع المشاهدات والإعجابات
 if($a==='list'){
   $n=max(1,min(100,(int)(isset($_GET['limit'])?$_GET['limit']:50)));
-  $s=$pdo->prepare('SELECT n.id,n.title,n.category,n.summary,n.content,n.image,n.location,n.published_at,n.views,(SELECT COUNT(*) FROM likes l WHERE l.nid=n.id) AS likes FROM news n WHERE n.status=1 AND n.published_at<=? ORDER BY n.published_at DESC,n.id DESC LIMIT '.$n);
+  $s=$pdo->prepare('SELECT n.id,n.title,n.category,n.summary,n.content,n.image,n.video,n.location,n.published_at,n.views,(SELECT COUNT(*) FROM likes l WHERE l.nid=n.id) AS likes FROM news n WHERE n.status=1 AND n.published_at<=? ORDER BY n.published_at DESC,n.id DESC LIMIT '.$n);
   $s->execute([date('Y-m-d')]); $items=[];
   foreach($s->fetchAll() as $r){
-    $items[]=['id'=>(int)$r['id'],'cat'=>$r['category'],'catLabel'=>isset($cats[$r['category']])?$cats[$r['category']]:$r['category'],'title'=>$r['title'],'summary'=>$r['summary'],'content'=>$r['content'],'image'=>$r['image']?'uploads/'.$r['image']:'','location'=>$r['location'],'date'=>ar_date($r['published_at']),'views'=>(int)$r['views'],'likes'=>(int)$r['likes'],'url'=>'news.php?id='.(int)$r['id']];
+    $items[]=['id'=>(int)$r['id'],'cat'=>$r['category'],'catLabel'=>isset($cats[$r['category']])?$cats[$r['category']]:$r['category'],'title'=>$r['title'],'summary'=>$r['summary'],'content'=>$r['content'],'image'=>$r['image']?'uploads/'.$r['image']:'','video'=>$r['video']?'uploads/'.$r['video']:'','location'=>$r['location'],'date'=>ar_date($r['published_at']),'views'=>(int)$r['views'],'likes'=>(int)$r['likes'],'url'=>'news.php?id='.(int)$r['id']];
   }
   out(['items'=>$items,'mine'=>mine_likes($pdo)]);
 }

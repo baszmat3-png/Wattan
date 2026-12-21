@@ -23,7 +23,8 @@ if(isset($_GET['id'])){
   $lbl=isset($cats[$n['category']])?$cats[$n['category']]:$n['category'];
   pub_hero('أرشيف الأخبار والنشاطات','تغطيات وبيانات وتوضيحات مؤسسة درع الوطن',false);
   echo '<main class="w"><article><div class="t"><span class="tag">'.e($lbl).'</span><span>'.ar_date($n['published_at']).($n['location']?' • '.e($n['location']):'').'</span></div><h1>'.e($n['title']).'</h1>';
-  if($n['image']) echo '<img class="hero" src="uploads/'.e($n['image']).'" alt="'.e($n['title']).'">';
+  if(!empty($n['video'])) echo '<video class="hero" src="uploads/'.e($n['video']).'"'.($n['image']?' poster="uploads/'.e($n['image']).'"':'').' controls playsinline preload="metadata" style="background:#000;object-fit:contain"></video>';
+  elseif($n['image']) echo '<img class="hero" src="uploads/'.e($n['image']).'" alt="'.e($n['title']).'">';
   echo '<div class="ct">'.nl2br(e($n['content'])).'</div></article>';
   $r=$pdo->prepare('SELECT * FROM news WHERE status=1 AND published_at<=? AND category=? AND id<>? ORDER BY published_at DESC,id DESC LIMIT 3');
   $r->execute([$today,$n['category'],$n['id']]); $rel=$r->fetchAll();
