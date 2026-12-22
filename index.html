@@ -195,6 +195,7 @@
         .sl-nav:hover{background:rgba(8,15,29,.85)}
         .sl-prev{right:10px}.sl-next{left:10px}
         .sl-dots{position:absolute;bottom:12px;inset-inline:0;z-index:3;display:flex;justify-content:center;gap:8px}
+        .sl-count{font-size:12.5px;font-weight:700;color:#0d172b;background:#d4af37;border-radius:999px;padding:1px 12px}
         .sl-dots button{width:9px;height:9px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.45);cursor:pointer;transition:all .3s}
         .sl-dots button[aria-current="true"]{width:26px;background:#d4af37}
         .bgc{position:relative;overflow:hidden;isolation:isolate}
@@ -977,17 +978,21 @@
             latestGrid.innerHTML = list.length ? list.map((n, i) => newsCard(n, i, list, 'all')).join('') : '';
         }
         let slI = 0, slT = null, slN = 0;
+        const SL_MAX = 20;
         const slEl = document.getElementById('sl'), slSec = document.getElementById('slider');
         function slGo(i) {
             if (!slN) return; slI = (i + slN) % slN;
-            slEl.querySelectorAll('.sl-s').forEach((e, k) => e.classList.toggle('on', k === slI));
+            const ss = slEl.querySelectorAll('.sl-s');
+            ss.forEach((e, k) => e.classList.toggle('on', k === slI));
+            [slI - 1, slI, slI + 1].forEach(k => { const im = ss[(k + slN) % slN].querySelector('img[data-src]'); if (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); } });
             slEl.querySelectorAll('.sl-dots button').forEach((e, k) => e.setAttribute('aria-current', k === slI ? 'true' : 'false'));
+            const ct = document.getElementById('sl-count'); if (ct) ct.textContent = (slI + 1) + ' / ' + slN;
         }
         function slPlay() { clearInterval(slT); if (slN > 1 && !matchMedia('(prefers-reduced-motion:reduce)').matches) slT = setInterval(() => { if (!document.hidden) slGo(slI + 1); }, 5000); }
         function renderSlider() {
-            const list = NEWS.slice(0, 5); slN = list.length; slSec.hidden = !slN; if (!slN) return;
-            document.getElementById('sl-track').innerHTML = list.map((n, k) => `<div class="sl-s" data-open="${n.id}" role="group" aria-roledescription="slide" aria-label="${k + 1} / ${slN}"><img src="${esc(n.image || CATIMG[n.cat] || 'og-image.png')}" alt="" ${k ? 'loading="lazy"' : ''}><div class="sl-ov"><span class="tg">${esc(n.catLabel)}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p></div></div>`).join('');
-            document.getElementById('sl-dots').innerHTML = list.map((n, k) => `<button type="button" aria-label="${k + 1}"></button>`).join('');
+            const list = NEWS.slice(0, SL_MAX); slN = list.length; slSec.hidden = !slN; if (!slN) return;
+            document.getElementById('sl-track').innerHTML = list.map((n, k) => `<div class="sl-s" data-open="${n.id}" role="group" aria-roledescription="slide" aria-label="${k + 1} / ${slN}"><img data-src="${esc(n.image || CATIMG[n.cat] || 'og-image.png')}" alt=""><div class="sl-ov"><span class="tg">${esc(n.catLabel)}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p></div></div>`).join('');
+            document.getElementById('sl-dots').innerHTML = slN > 10 ? '<span id="sl-count" class="sl-count"></span>' : list.map((n, k) => `<button type="button" aria-label="${k + 1}"></button>`).join('');
             slEl.querySelector('.sl-nav.sl-prev').style.display = slEl.querySelector('.sl-nav.sl-next').style.display = slN > 1 ? '' : 'none';
             slGo(0); slPlay();
         }
