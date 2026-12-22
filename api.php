@@ -12,10 +12,10 @@ $pdo=db(); $cats=cfg('cats');
 // قائمة الأخبار المنشورة مع المشاهدات والإعجابات
 if($a==='list'){
   $n=max(1,min(5000,(int)(isset($_GET['limit'])?$_GET['limit']:5000)));
-  $s=$pdo->prepare('SELECT n.id,n.title,n.category,n.summary,n.content,n.image,n.video,n.location,n.published_at,n.views,GREATEST(0,(SELECT COUNT(*) FROM wattan_likes l WHERE l.nid=n.id)+n.likes_extra) AS likes FROM wattan_news n WHERE n.status=1 AND n.published_at<=? ORDER BY n.published_at DESC,n.id DESC LIMIT '.$n);
+  $s=$pdo->prepare('SELECT n.id,n.num,n.shares,n.title,n.category,n.summary,n.content,n.image,n.video,n.location,n.published_at,n.views,GREATEST(0,(SELECT COUNT(*) FROM wattan_likes l WHERE l.nid=n.id)+n.likes_extra) AS likes FROM wattan_news n WHERE n.status=1 AND n.published_at<=? ORDER BY n.published_at DESC,n.id DESC LIMIT '.$n);
   $s->execute([date('Y-m-d')]); $items=[];
   foreach($s->fetchAll() as $r){
-    $items[]=['id'=>(int)$r['id'],'cat'=>$r['category'],'catLabel'=>isset($cats[$r['category']])?$cats[$r['category']]:$r['category'],'title'=>$r['title'],'summary'=>$r['summary'],'content'=>$r['content'],'image'=>media_url($r['image']),'video'=>media_url($r['video']),'location'=>$r['location'],'date'=>ar_date($r['published_at']),'views'=>(int)$r['views'],'likes'=>(int)$r['likes'],'url'=>'news.php?id='.(int)$r['id']];
+    $items[]=['id'=>(int)$r['id'],'num'=>(int)$r['num'],'shares'=>(int)$r['shares'],'cat'=>$r['category'],'catLabel'=>isset($cats[$r['category']])?$cats[$r['category']]:$r['category'],'title'=>$r['title'],'summary'=>$r['summary'],'content'=>$r['content'],'image'=>media_url($r['image']),'video'=>media_url($r['video']),'location'=>$r['location'],'date'=>ar_date($r['published_at']),'views'=>(int)$r['views'],'likes'=>(int)$r['likes'],'url'=>'news.php?id='.(int)$r['id']];
   }
   out(['items'=>$items,'mine'=>mine_likes($pdo)]);
 }
@@ -32,6 +32,15 @@ if(($a==='view'||$a==='like') && $_SERVER['REQUEST_METHOD']==='POST'){
   }
   $q=$pdo->prepare('SELECT views,GREATEST(0,(SELECT COUNT(*) FROM wattan_likes WHERE nid=?)+likes_extra) AS likes,(SELECT COUNT(*) FROM wattan_likes WHERE nid=? AND vid=?) AS liked FROM wattan_news WHERE id=?'); $q->execute([$id,$id,$v,$id]); $x=$q->fetch();
   out(['views'=>(int)$x['views'],'likes'=>(int)$x['likes'],'liked'=>(bool)$x['liked']]);
+}
+// تسجيل مشاركة (نسخ الرابط أو واتساب): مرة واحدة لكل زائر لكل خبر كل 6 ساعات
+if($a==='share' && $_SERVER['REQUEST_METHOD']==='POST'){
+  $id=(int)(isset($_GET['id'])?$_GET['id']:0);
+  if(!rate_ok('shr',60,600)) out(['error'=>'too_many'],429);
+  $r=$pdo->prepare('SELECT id FROM wattan_news WHERE id=? AND status=1'); $r->execute([$id]); if(!$r->fetch()) out(['error'=>'not_found'],404);
+  if(!is_bot() && rate_ok('shr'.$id.'-'.voter(),1,21600)) $pdo->prepare('UPDATE wattan_news SET shares=shares+1 WHERE id=?')->execute([$id]);
+  $q=$pdo->prepare('SELECT shares FROM wattan_news WHERE id=?'); $q->execute([$id]);
+  out(['shares'=>(int)$q->fetch()['shares']]);
 }
 // بيانات التواصل والروابط الرسمية (عامة)
 if($a==='settings'){

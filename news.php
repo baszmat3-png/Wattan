@@ -2,17 +2,19 @@
 require __DIR__ . '/inc/lib.php';
 $pdo=db(); $cats=cfg('cats'); $today=date('Y-m-d');
 
-if(isset($_GET['id'])){
-  $s=$pdo->prepare('SELECT * FROM wattan_news WHERE id=? AND status=1 AND published_at<=?');
-  $s->execute([(int)$_GET['id'],$today]); $n=$s->fetch();
+if(isset($_GET['id'])||isset($_GET['num'])){
+  $byNum=isset($_GET['num']);
+  $s=$pdo->prepare('SELECT * FROM wattan_news WHERE '.($byNum?'num':'id').'=? AND status=1 AND published_at<=?');
+  $s->execute([(int)($byNum?$_GET['num']:$_GET['id']),$today]); $n=$s->fetch();
   if(!$n){
     http_response_code(404);
     pub_head('الخبر غير موجود | مؤسسة درع الوطن','','/news.php');
     echo '<main class="w"><h1>الخبر غير موجود</h1><p><a class="more" href="news.php">← العودة إلى الأخبار</a></p></main>';
     pub_foot(); exit;
   }
-  count_view((int)$n['id']);
-  $u=cfg('site_url'); $path='/news.php?id='.(int)$n['id'];
+  if(!$byNum){ header('Location: /'.(int)$n['num'],true,301); exit; }   // الرابط القديم يتحول إلى الرابط الرقمي
+  if(!is_bot()) count_view((int)$n['id']);
+  $u=cfg('site_url'); $path='/'.(int)$n['num'];
   $catimg=['field'=>'/img/news-field.jpg','statement'=>'/img/news-statement.jpg','factcheck'=>'/img/news-factcheck.jpg'];
   $dimg=isset($catimg[$n['category']])?$catimg[$n['category']]:'/og-image.png';
   $img=$n['image']?media_url($n['image'],'/'):$dimg;
@@ -24,11 +26,14 @@ if(isset($_GET['id'])){
   pub_head($n['title'].' | مؤسسة درع الوطن',$desc,$path,$img,$extra,'article');
   $lbl=isset($cats[$n['category']])?$cats[$n['category']]:$n['category'];
   pub_hero('أرشيف الأخبار والنشاطات','تغطيات وبيانات وتوضيحات مؤسسة درع الوطن',false);
-  echo '<main class="w"><article><div class="t"><span class="tag">'.e($lbl).'</span><span>'.ar_date($n['published_at']).($n['location']?' • '.e($n['location']):'').'</span></div><h1>'.e($n['title']).'</h1>';
+  echo '<main class="w"><article><div class="t"><span class="tag">'.e($lbl).'</span><span>'.ar_date($n['published_at']).($n['location']?' • '.e($n['location']):'').'</span><span>• خبر رقم '.(int)$n['num'].'</span></div><h1>'.e($n['title']).'</h1>';
   if(!empty($n['video'])) echo '<video class="hero" src="'.e(media_url($n['video'])).'"'.($n['image']?' poster="'.e(media_url($n['image'])).'"':'').' controls playsinline preload="metadata" style="background:#000;object-fit:contain"></video>';
   elseif($n['image']) echo '<img class="hero" src="'.e(media_url($n['image'])).'" alt="'.e($n['title']).'">';
   elseif($dimg!=='/og-image.png') echo '<img class="hero" src="'.e($dimg).'" alt="">';
-  echo '<div class="ct">'.nl2br(e($n['content'])).'</div></article>';
+  echo '<div class="ct">'.nl2br(e($n['content'])).'</div>';
+  $shareUrl=$u.$path; $waUrl='https://wa.me/?text='.rawurlencode($n['title']."\n".$shareUrl);
+  echo '<div class="shr"><b>مشاركة الخبر رقم '.(int)$n['num'].'</b><input id="shu" readonly dir="ltr" value="'.e($shareUrl).'"><div><button type="button" id="shc">نسخ الرابط</button><a id="shw" href="'.e($waUrl).'" target="_blank" rel="noopener">واتساب</a></div></div></article>';
+  echo '<script>(function(){var id='.(int)$n['id'].',u=document.getElementById("shu"),c=document.getElementById("shc");function cnt(){try{fetch("/api.php?a=share&id="+id,{method:"POST"})}catch(e){}}c.onclick=function(){u.select();var ok=false;try{ok=navigator.clipboard?(navigator.clipboard.writeText(u.value),true):document.execCommand("copy")}catch(e){try{ok=document.execCommand("copy")}catch(_){}}c.textContent=ok?"تم النسخ ✓":"انسخه يدوياً";setTimeout(function(){c.textContent="نسخ الرابط"},2000);cnt()};document.getElementById("shw").onclick=cnt})()</script>';
   $r=$pdo->prepare('SELECT * FROM wattan_news WHERE status=1 AND published_at<=? AND category=? AND id<>? ORDER BY published_at DESC,id DESC LIMIT 3');
   $r->execute([$today,$n['category'],$n['id']]); $rel=$r->fetchAll();
   if($rel){ echo '<div class="rel"><h2>أخبار ذات صلة</h2><div class="g">'; foreach($rel as $x) echo news_card($x); echo '</div></div>'; }

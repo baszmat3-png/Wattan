@@ -250,6 +250,7 @@ if($a==='edit'){
   a_head($id?'تعديل خبر':'خبر جديد'); a_top('edit',newmsgs()); flash('',$err);
   echo '<div class="formp"><h3>'.($id?'تعديل الخبر':'خبر جديد').'</h3><form method="post" action="index.php?a=save" enctype="multipart/form-data">'.csrf_field().'<input type="hidden" name="id" value="'.$id.'"><div class="fgrid">';
   echo '<div class="fld w2"><label for="t">العنوان</label><input id="t" name="title" value="'.e($n['title']).'" required></div>';
+  if($id && !empty($n['num'])) echo '<div class="fld w2"><label>رابط الخبر (رقم '.(int)$n['num'].' · المشاركات '.(int)$n['shares'].')</label><input readonly dir="ltr" value="'.e(cfg('site_url').'/'.(int)$n['num']).'" onfocus="this.select()"></div>';
   echo '<div class="fld"><label for="c">القسم</label><select id="c" name="category">'; foreach($cats as $k=>$v) echo '<option value="'.e($k).'"'.($n['category']===$k?' selected':'').'>'.e($v).'</option>';
   echo '</select></div><div class="fld"><label for="d">تاريخ النشر</label><input id="d" type="date" name="published_at" value="'.e($n['published_at']).'" required></div>';
   echo '<div class="fld"><label for="l">المكان</label><input id="l" name="location" value="'.e($n['location']).'"></div>';
@@ -365,7 +366,7 @@ if($a==='news'){
   if($fs==='1'||$fs==='0'){ $w.=' AND status=?'; $p[]=(int)$fs; } else { $fs=''; }
   if($q!==''){ $w.=' AND title ILIKE ?'; $p[]='%'.$q.'%'; }
   $c=$pdo->prepare("SELECT COUNT(*) AS c FROM wattan_news WHERE $w"); $c->execute($p); $total=(int)$c->fetch()['c']; $pages=max(1,(int)ceil($total/$pp)); if($page>$pages) $page=$pages;
-  $s=$pdo->prepare("SELECT n.id,n.title,n.category,n.published_at,n.status,n.views,n.image,GREATEST(0,(SELECT COUNT(*) FROM wattan_likes l WHERE l.nid=n.id)+n.likes_extra) AS likes FROM wattan_news n WHERE $w ORDER BY published_at DESC,id DESC LIMIT $pp OFFSET ".(($page-1)*$pp)); $s->execute($p); $rows=$s->fetchAll();
+  $s=$pdo->prepare("SELECT n.id,n.num,n.shares,n.title,n.category,n.published_at,n.status,n.views,n.image,GREATEST(0,(SELECT COUNT(*) FROM wattan_likes l WHERE l.nid=n.id)+n.likes_extra) AS likes FROM wattan_news n WHERE $w ORDER BY published_at DESC,id DESC LIMIT $pp OFFSET ".(($page-1)*$pp)); $s->execute($p); $rows=$s->fetchAll();
   a_head('الأخبار'); a_top('news',newmsgs());
   if(isset($_GET['m'])) flash($_GET['m']==='saved'?'تم حفظ الخبر':'تم حذف الخبر');
   echo '<div class="sub-head"><h2>الأخبار</h2><div class="acts"><a class="btn sm" href="index.php?a=edit">'.ic('plus').' خبر جديد</a><a class="btn ghost sm" href="index.php?a=import">'.ic('upload').' استيراد CSV</a></div></div>';
@@ -376,7 +377,7 @@ if($a==='news'){
     echo '<div class="rows">';
     foreach($rows as $r){
       echo '<div class="row'.($r['image']?'':' nothumb').'">'.($r['image']?'<img class="th" src="'.e(media_url($r['image'],'../')).'" alt="">':'');
-      echo '<div><b>'.e($r['title']).'</b><small>'.e(isset($cats[$r['category']])?$cats[$r['category']]:$r['category']).' · '.e($r['published_at']).' · <span class="pill '.($r['status']?'pub">منشور':'draft">مسودة').'</span> · '.ic('eye').' <span class="num">'.(int)$r['views'].'</span> · '.ic('heart').' <span class="num">'.(int)$r['likes'].'</span></small></div><div class="acts">';
+      echo '<div><b>'.e($r['title']).'</b><small>#'.(int)$r['num'].' · '.e(isset($cats[$r['category']])?$cats[$r['category']]:$r['category']).' · '.e($r['published_at']).' · <span class="pill '.($r['status']?'pub">منشور':'draft">مسودة').'</span> · '.ic('eye').' <span class="num">'.(int)$r['views'].'</span> · '.ic('heart').' <span class="num">'.(int)$r['likes'].'</span></small></div><div class="acts">';
       echo '<a class="btn ghost sm" href="index.php?a=edit&id='.(int)$r['id'].'">تعديل</a><a class="btn ghost sm" href="../news.php?id='.(int)$r['id'].'" target="_blank">عرض</a>';
       echo '<form method="post" action="index.php?a=delete" onsubmit="return confirm(\'حذف هذا الخبر نهائياً؟\')">'.csrf_field().'<input type="hidden" name="id" value="'.(int)$r['id'].'"><button class="btn danger sm">حذف</button></form></div></div>';
     }

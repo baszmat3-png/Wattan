@@ -167,6 +167,20 @@
         .eng .el{cursor:pointer;padding:4px 8px;border-radius:999px;transition:background .15s,color .15s}
         .eng .el:hover{background:var(--surface-2)}
         .eng .el.on{color:#d6336c}.eng .el.on svg{fill:#d6336c;stroke:#d6336c}
+        .eng .el.sh:hover{color:#0f172a}
+        .shs{position:fixed;inset:0;z-index:95;background:rgba(5,15,21,.65);display:grid;place-items:end center;padding:0}
+        .shs .box{background:#fff;color:#0f172a;width:min(100%,440px);border-radius:20px 20px 0 0;padding:20px 18px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.35);font-family:inherit}
+        @media(min-width:640px){.shs{place-items:center;padding:16px}.shs .box{border-radius:20px}}
+        .shs .sh-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+        .shs .sh-h b{font-size:17px;font-weight:800;flex:1}
+        .shs .no{background:#0f172a;color:#d4af37;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:800}
+        .shs .sx{width:34px;height:34px;border-radius:50%;border:0;background:#f1f5f9;color:#334155;font-size:20px;line-height:1;cursor:pointer}
+        .shs .sh-t{font-size:14px;color:#475569;margin-bottom:12px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .shs .sh-u{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#334155;font:inherit;font-size:13.5px;text-align:left}
+        .shs .sh-b{display:flex;gap:10px;margin-top:12px}
+        .shs .sh-b button,.shs .sh-b a{flex:1;text-align:center;padding:13px 10px;border-radius:12px;border:0;font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px}
+        .shs .sh-b button{background:#0f172a;color:#d4af37}
+        .shs .sh-b a{background:#25d366;color:#052e16}
         @media (max-width:1020px){.mn-grid{grid-template-columns:repeat(2,1fr)}.mn-grid>.ncard,.mn-grid>.ncard.w3{grid-column:span 1}.mn-grid>.ncard.w6{grid-column:1/-1}}
         @media (max-width:800px){.ncard.feat{flex-direction:column}.ncard.feat .im{min-height:0;aspect-ratio:16/10;flex:none}.ncard.feat .tx{padding:20px}}
         @media (max-width:600px){.mn-grid{grid-template-columns:1fr}.mn-grid>.ncard,.mn-grid>.ncard.w3,.mn-grid>.ncard.w6{grid-column:1/-1}}
@@ -902,6 +916,7 @@
 
     <!-- نافذة قراءة الخبر (بتصميم الوزارة) -->
     <div id="modalHost" class="mn"></div>
+    <div id="shareHost" class="mn"></div>
 
     <!-- كود JavaScript التفاعلي -->
     <script>
@@ -948,6 +963,7 @@
         let audioOK = false, soundOn = null, vidObs = null, cardsList = [], scrollBound = false;
         const I_EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
         const I_HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg>';
+        const I_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
         const I_SHIELD = '<svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 3.25v5.5c0 4.95-3.2 9.4-7.5 11.25-4.3-1.85-7.5-6.3-7.5-11.25v-5.5L12 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>';
         const I_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
         const I_VOL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
@@ -955,7 +971,7 @@
         const engHTML = n => {
             if (!n.live) return '';
             const on = LIKED.has(n.id);
-            return `<span class="eng" data-eng="${n.id}"><span class="ev" title="المشاهدات">${I_EYE}<b>${fmt(n.views)}</b></span><span class="el${on ? ' on' : ''}" role="button" tabindex="0" data-like="${n.id}" aria-pressed="${on}" aria-label="إعجاب">${I_HEART}<b>${fmt(n.likes)}</b></span></span>`;
+            return `<span class="eng" data-eng="${n.id}"><span class="ev" title="المشاهدات">${I_EYE}<b>${fmt(n.views)}</b></span><span class="el${on ? ' on' : ''}" role="button" tabindex="0" data-like="${n.id}" aria-pressed="${on}" aria-label="إعجاب">${I_HEART}<b>${fmt(n.likes)}</b></span>${n.num ? `<span class="el sh" role="button" tabindex="0" data-share="${n.id}" aria-label="مشاركة الخبر" title="مشاركة">${I_SHARE}<b>${fmt(n.shares)}</b></span>` : ''}</span>`;
         };
         const paintEng = id => { const n = NEWS.find(x => x.id === id); if (!n) return; document.querySelectorAll('[data-eng="' + id + '"]').forEach(e => e.outerHTML = engHTML(n)); };
         const CATIMG = { field: 'img/news-field.jpg', statement: 'img/news-statement.jpg', factcheck: 'img/news-factcheck.jpg' };
@@ -1032,6 +1048,35 @@
                 return await r.json();
             } catch (e) { return null; }
         }
+        // مشاركة الخبر: رابط برقمه الخاص (مثال: /554) مع زر نسخ وزر واتساب
+        const SHARE_BASE = 'https://www.watan1.online';
+        const shareHost = document.getElementById('shareHost');
+        function closeShare() { shareHost.innerHTML = ''; }
+        async function countShare(id) {
+            const n = NEWS.find(x => x.id === id); if (!n) return;
+            const r = await engage(id, 'share');
+            if (r && typeof r.shares === 'number') { n.shares = r.shares; paintEng(id); }
+        }
+        function openShare(id) {
+            const n = NEWS.find(x => x.id === id); if (!n || !n.num) return;
+            const url = SHARE_BASE + '/' + n.num;
+            const wa = 'https://wa.me/?text=' + encodeURIComponent(n.title + '\n' + url);
+            shareHost.innerHTML = `<div class="shs" data-sclose><div class="box" role="dialog" aria-modal="true" aria-label="مشاركة الخبر">
+                <div class="sh-h"><b>مشاركة الخبر</b><span class="no">رقم ${n.num}</span><button class="sx" data-sclose aria-label="إغلاق">×</button></div>
+                <div class="sh-t">${esc(n.title)}</div>
+                <input class="sh-u" id="shUrl" readonly dir="ltr" value="${esc(url)}">
+                <div class="sh-b"><button type="button" data-scopy="${n.id}">نسخ الرابط</button><a href="${esc(wa)}" target="_blank" rel="noopener" data-swa="${n.id}">واتساب</a></div></div></div>`;
+            const b = shareHost.querySelector('[data-scopy]'); if (b) b.focus();
+        }
+        async function copyShare(btn) {
+            const inp = document.getElementById('shUrl'); if (!inp) return;
+            let ok = false;
+            try { await navigator.clipboard.writeText(inp.value); ok = true; }
+            catch (e) { inp.select(); try { ok = document.execCommand('copy'); } catch (_) {} }
+            btn.textContent = ok ? 'تم النسخ ✓' : 'انسخه يدوياً';
+            setTimeout(() => { if (btn.isConnected) btn.textContent = 'نسخ الرابط'; }, 2000);
+            countShare(+btn.dataset.scopy);
+        }
         async function toggleLike(id) {
             const n = NEWS.find(x => x.id === id); if (!n || !n.live) return;
             const was = LIKED.has(id);
@@ -1042,6 +1087,13 @@
             paintEng(id);
         }
         document.addEventListener('click', e => {
+            const sc = e.target.closest('[data-scopy]');
+            if (sc) { copyShare(sc); return; }
+            const sw = e.target.closest('[data-swa]');
+            if (sw) { countShare(+sw.dataset.swa); return; }
+            if (e.target.closest('[data-sclose]') && (e.target.classList.contains('shs') || e.target.closest('.sx'))) { closeShare(); return; }
+            const sh = e.target.closest('[data-share]');
+            if (sh) { e.preventDefault(); e.stopPropagation(); openShare(+sh.dataset.share); return; }
             const lk = e.target.closest('[data-like]');
             if (lk) { e.stopPropagation(); toggleLike(+lk.dataset.like); return; }
             const vb = e.target.closest('[data-vb]');
@@ -1052,6 +1104,8 @@
         });
         document.addEventListener('keydown', e => {
             if (e.key !== 'Enter' && e.key !== ' ') return;
+            const sh = e.target.closest && e.target.closest('[data-share]');
+            if (sh) { e.preventDefault(); e.stopPropagation(); openShare(+sh.dataset.share); return; }
             const lk = e.target.closest && e.target.closest('[data-like]');
             if (lk) { e.preventDefault(); toggleLike(+lk.dataset.like); return; }
             const vb = e.target.closest && e.target.closest('[data-vb]');
@@ -1105,7 +1159,7 @@
             setTimeout(pickActive, 60);
             if (lastFocus && lastFocus.focus) lastFocus.focus();
         }
-        document.addEventListener('keydown', e => { if (e.key === 'Escape' && host.firstChild) closeModal(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (shareHost.firstChild) closeShare(); else if (host.firstChild) closeModal(); } });
 
         // فيديو الأخبار: يعمل عند الوقوف على البطاقة (حاسوب) أو عند ظهورها (هاتف)، والصوت بعد أول تفاعل
         function setBadge(c, v) {

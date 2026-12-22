@@ -68,6 +68,7 @@ function rate_ok($key,$max,$secs){
   if((int)$x['n']>=$max) return false;
   $pdo->prepare('UPDATE wattan_rl SET n=n+1 WHERE k=?')->execute([$k]); return true;
 }
+function is_bot(){ return (bool)preg_match('/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|preview|embed|curl|wget|headless/i',(string)($_SERVER['HTTP_USER_AGENT']??'')); }
 function count_view($id){
   $pdo=db(); $v=voter(); $now=time();
   $r=$pdo->prepare('SELECT at FROM wattan_seen WHERE nid=? AND vid=?'); $r->execute([$id,$v]); $x=$r->fetch();
@@ -148,6 +149,7 @@ nav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:700;colo
 nav a.cta{padding:10px 20px;border-radius:12px;background:linear-gradient(270deg,#d4af37,#c8a24a);color:#090e1a}nav a.cta:hover{color:#090e1a;filter:brightness(1.1)}
 #mb{display:none;background:none;color:#d4af37;border:1px solid rgba(200,162,74,.3);border-radius:12px;padding:10px;cursor:pointer}
 @media(max-width:1023px){#mb{display:block}nav{display:none;position:absolute;top:80px;inset-inline:0;background:#0f172a;flex-direction:column;align-items:stretch;gap:0;padding:10px 18px 16px;border-bottom:1px solid rgba(200,162,74,.3)}nav.open{display:flex}nav a{padding:12px 14px;border-radius:12px}nav a.cta{text-align:center;margin-top:8px}}
+.shr{margin:28px 0 8px;padding:16px;border:1px solid #e2e8f0;border-radius:16px;background:#fff;display:flex;flex-direction:column;gap:10px}.shr b{font-size:15px}.shr input{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:13px;background:#f8fafc;color:#334155}.shr div{display:flex;gap:10px}.shr button,.shr a{flex:1;text-align:center;padding:11px 14px;border-radius:12px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;border:0}.shr button{background:#0f172a;color:#d4af37}.shr a{background:#25d366;color:#052e16}
 .hero{background:radial-gradient(circle at 20% 50%,rgba(200,162,74,.15),transparent 50%),linear-gradient(135deg,rgba(13,23,43,.97),rgba(92,28,36,.95));color:#fff;text-align:center;padding:56px 0 64px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;opacity:.1;background-image:radial-gradient(#d4af37 1px,transparent 1px);background-size:32px 32px}.hero .w{position:relative}
 .pill{display:inline-block;padding:6px 18px;border-radius:99px;background:rgba(200,162,74,.15);border:1px solid rgba(212,175,55,.35);color:#d4af37;font-size:13px;font-weight:700;margin-bottom:16px}
@@ -171,7 +173,7 @@ CSS;
 }
 function news_card($n){
   $c=cfg('cats'); $lbl=isset($c[$n['category']])?$c[$n['category']]:$n['category'];
-  $h='<a class="c" href="news.php?id='.(int)$n['id'].'">';
+  $h='<a class="c" href="'.(isset($n['num'])?'/'.(int)$n['num']:'news.php?id='.(int)$n['id']).'">';
   if(!empty($n['image'])) $h.='<img src="uploads/'.e($n['image']).'" alt="'.e($n['title']).'" loading="lazy">';
   return $h.'<div class="cb"><div class="t"><span class="tag">'.e($lbl).'</span><span>'.ar_date($n['published_at']).'</span></div><h2>'.e($n['title']).'</h2><p>'.e(cut((string)$n['summary'],150)).'</p><span class="more">اقرأ التفاصيل ←</span></div></a>';
 }
