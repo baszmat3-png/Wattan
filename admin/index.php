@@ -131,6 +131,7 @@ if(!$hash){
   flash('',$err);
   echo csrf_field().'<div class="fld"><label>مفتاح الإعداد</label><input name="key" dir="ltr" required></div><div class="fld"><label>كلمة المرور الجديدة</label><input type="password" name="p1" dir="ltr" required></div><div class="fld"><label>تأكيد كلمة المرور</label><input type="password" name="p2" dir="ltr" required></div><button class="btn">حفظ</button></form></div></div>'; a_foot(true); exit;
 }
+if(!empty($_SESSION['ok']) && !hash_equals(hash('sha256',(string)$hash),(string)($_SESSION['ph']??''))) $_SESSION=[];
 if($a==='login' || empty($_SESSION['ok'])){
   if($_SERVER['REQUEST_METHOD']==='POST' && csrf_ok()){
     $fn=(int)getset('fail_n'); $ft=(int)getset('fail_t');
@@ -138,7 +139,7 @@ if($a==='login' || empty($_SESSION['ok'])){
     else {
       $u=isset($_POST['u'])?$_POST['u']:''; $p=isset($_POST['p'])?$_POST['p']:'';
       if(hash_equals((string)cfg('admin_user'),(string)$u) && password_verify($p,$hash)){
-        setset('fail_n',0); session_regenerate_id(true); $_SESSION['ok']=1; header('Location: index.php'); exit;
+        setset('fail_n',0); session_regenerate_id(true); $_SESSION['ok']=1; $_SESSION['ph']=hash('sha256',$hash); header('Location: index.php'); exit;
       }
       setset('fail_n',(time()-$ft<900)?$fn+1:1); setset('fail_t',time()); $err='بيانات الدخول غير صحيحة';
     }
@@ -205,7 +206,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     if(!password_verify($cur,getset('pw'))) $err='كلمة المرور الحالية غير صحيحة';
     elseif(strlen($p1)<10) $err='كلمة المرور الجديدة يجب ألا تقل عن 10 أحرف';
     elseif($p1!==$p2) $err='كلمتا المرور غير متطابقتين';
-    else { setset('pw',password_hash($p1,PASSWORD_DEFAULT)); $msg='تم تغيير كلمة المرور'; }
+    else { $nh=password_hash($p1,PASSWORD_DEFAULT); setset('pw',$nh); $_SESSION['ph']=hash('sha256',$nh); $msg='تم تغيير كلمة المرور'; }
   }
   if($a==='mstat'){
     $id=(int)$_POST['id']; $st=isset($_POST['s'])?$_POST['s']:'';

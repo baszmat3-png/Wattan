@@ -100,11 +100,21 @@ function sb_sign($bucket,$path,$secs=300){
 }
 // الصور القديمة تبقى بأسمائها المحلية (uploads/)، والجديدة تُحفظ كرابط كامل في Supabase
 function media_url($v,$pre=''){ if(!$v) return ''; return preg_match('~^https?://~',$v)?$v:$pre.'uploads/'.$v; }
+// جلسة طويلة: 400 يوم (أقصى ما تقبله المتصفحات) وتتجدد مع كل زيارة، وتُحفظ في القرص الدائم حتى لا تضيع عند كل نشر
 function start(){
-  if(session_status()===PHP_SESSION_NONE){
-    session_set_cookie_params(['lifetime'=>0,'path'=>'/','httponly'=>true,'samesite'=>'Lax','secure'=>!empty($_SERVER['HTTPS'])]);
-    session_start();
+  if(session_status()!==PHP_SESSION_NONE) return;
+  $life=400*86400;
+  $https=!empty($_SERVER['HTTPS'])||(($_SERVER['HTTP_X_FORWARDED_PROTO']??'')==='https');
+  if(is_dir('/data')){
+    if(!is_dir('/data/sessions')) @mkdir('/data/sessions',0700,true);
+    if(is_dir('/data/sessions')) session_save_path('/data/sessions');
   }
+  ini_set('session.gc_maxlifetime',(string)$life);
+  ini_set('session.use_strict_mode','1');
+  $opt=['path'=>'/','httponly'=>true,'samesite'=>'Lax','secure'=>$https];
+  session_set_cookie_params(['lifetime'=>$life]+$opt);
+  session_start();
+  if(!empty($_SESSION['ok'])){ $_SESSION['seen']=time(); setcookie(session_name(),session_id(),['expires'=>time()+$life]+$opt); }
 }
 function csrf(){ if(empty($_SESSION['t'])) $_SESSION['t']=bin2hex(random_bytes(16)); return $_SESSION['t']; }
 function csrf_field(){ return '<input type="hidden" name="_t" value="'.e(csrf()).'">'; }
