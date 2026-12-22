@@ -1095,6 +1095,7 @@
             if (n.live) engage(id, 'view').then(r => { if (r) { n.views = r.views; n.likes = r.likes; r.liked ? LIKED.add(id) : LIKED.delete(id); paintEng(id); } });
         }
         function closeModal() {
+            const mv = host.querySelector('video'); if (mv) releaseVid(mv);
             host.innerHTML = '';
             document.body.classList.remove('overflow-hidden');
             setTimeout(pickActive, 60);
@@ -1111,7 +1112,7 @@
             b.classList.toggle('on', sound);
         }
         function muteOthers(except) {
-            document.querySelectorAll('.ncard.hasvid video').forEach(o => { if (o !== except && !o.muted) { o.muted = true; setBadge(o.closest('.ncard'), o); } });
+            document.querySelectorAll('.ncard.hasvid video').forEach(o => { if (o !== except && !o.muted) { o.muted = true; releaseVid(o); o._want = false; setBadge(o.closest('.ncard'), o); } });
         }
         async function startVid(c, v, wantSound) {
             if (wantSound === undefined) wantSound = audioOK;
@@ -1119,13 +1120,20 @@
             if (wantSound) { muteOthers(v); v.muted = false; } else v.muted = true;
             try { await v.play(); }
             catch (e) { if (!v._want) return; v.muted = true; try { await v.play(); } catch (_) {} }
-            if (v._want) { if (!v.muted) soundOn = v; setBadge(c, v); }
+            if (v._want) { if (!v.muted) { soundOn = v; v.dataset.snd = '1'; } setBadge(c, v); }
         }
-        function stopVid(c, v) { v._want = false; v.pause(); v.muted = true; try { v.currentTime = 0; } catch (e) {} if (soundOn === v) soundOn = null; setBadge(c, v); }
+        // تحرير مشغّل الفيديو حتى لا يبقى إشعار الوسائط في الهاتف
+        function releaseVid(v) { const src = v.getAttribute('src'); if (!src) return; v.pause(); v.removeAttribute('src'); v.load(); v.setAttribute('src', src); delete v.dataset.snd; }
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) { setTimeout(pickActive, 60); return; }
+            document.querySelectorAll('.ncard.hasvid video').forEach(v => { if (v.dataset.snd) { v._want = false; v.muted = true; releaseVid(v); setBadge(v.closest('.ncard'), v); } });
+            const mv = document.querySelector('#modalHost video'); if (mv) releaseVid(mv);
+        });
+        function stopVid(c, v) { v._want = false; v.pause(); v.muted = true; try { v.currentTime = 0; } catch (e) {} if (soundOn === v) soundOn = null; if (v.dataset.snd) releaseVid(v); setBadge(c, v); }
         function toggleSound(badge) {
             const c = badge.closest('.ncard'), v = c && c.querySelector('video'); if (!v) return;
             audioOK = true;
-            if (!v.paused && !v.muted) { v.muted = true; setBadge(c, v); return; }
+            if (!v.paused && !v.muted) { releaseVid(v); startVid(c, v, false); return; }
             startVid(c, v, true);
         }
         function unlockAudio(e) {
