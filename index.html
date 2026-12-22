@@ -597,7 +597,9 @@
                 <div class="w-20 h-1 bg-gold-500 rounded-full mx-auto mt-4"></div>
                 <p class="text-slate-600 mt-4 leading-loose">عبّئ البيانات وأرفق المستندات المطلوبة، وستُراجَع طلبك لجنة التدقيق في المؤسسة. بياناتك ومرفقاتك سرية ولا تُعرض للعامة.</p>
             </div>
-            <form id="joinForm" class="bg-slate-50 rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-lg fade-in-up" novalidate>
+            <form id="joinForm" class="bg-slate-50 rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-lg fade-in-up" style="scroll-margin-top:90px" novalidate>
+                <p id="jStepLbl" class="text-sm font-bold text-gold-600 mb-5">الخطوة 1 من 2 — البيانات</p>
+                <div id="jStep1">
                 <div class="grid sm:grid-cols-2 gap-5">
                     <div class="sm:col-span-2"><label class="block text-sm font-bold text-navy-900 mb-2" for="j_name">الاسم الكامل <span class="text-red-600">*</span></label><input id="j_name" name="name" type="text" required autocomplete="name" maxlength="100" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none"></div>
                     <div><label class="block text-sm font-bold text-navy-900 mb-2" for="j_type">نوع المنتمي <span class="text-red-600">*</span></label><select id="j_type" name="type" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none"><option value="" disabled selected>اختر…</option><option value="media">إعلامي</option><option value="academic">أكاديمي</option><option value="student">طالب</option><option value="activist">ناشط مدني</option></select></div>
@@ -607,7 +609,10 @@
                     <div class=""><label class="block text-sm font-bold text-navy-900 mb-2" for="j_age">العمر <span class="text-red-600">*</span></label><input id="j_age" name="age" type="number" required min="15" max="90" inputmode="numeric" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none"></div>
                     <div class=""><label class="block text-sm font-bold text-navy-900 mb-2" for="j_phone">رقم الهاتف (واتساب) <span class="text-red-600">*</span></label><input id="j_phone" name="phone" type="tel" required inputmode="tel" dir="ltr" placeholder="07xxxxxxxxx" autocomplete="tel" maxlength="20" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none"></div>
                 </div>
-                <h3 class="text-lg font-extrabold text-navy-900 mt-9 mb-4 flex items-center gap-2"><span class="w-1.5 h-6 rounded bg-gold-500"></span>المرفقات</h3>
+                <button id="jNext" type="button" class="mt-8 w-full px-8 py-4 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-navy-950 font-extrabold text-base shadow-lg hover:brightness-110 transition">التالي</button>
+                </div>
+                <div id="jStep2" class="hidden">
+                <h3 class="text-lg font-extrabold text-navy-900 mb-4 flex items-center gap-2"><span class="w-1.5 h-6 rounded bg-gold-500"></span>المرفقات</h3>
                 <div class="grid sm:grid-cols-2 gap-5">
                     <div id="w_cert"><label class="block text-sm font-bold text-navy-900 mb-2" for="j_cert">الشهادة الأكاديمية <span class="text-red-600" data-req>*</span></label><input id="j_cert" name="cert" type="file" accept="image/*,application/pdf" required class="block w-full text-sm text-slate-700 file:ml-3 file:rounded-lg file:border-0 file:bg-navy-900 file:px-4 file:py-2.5 file:font-bold file:text-gold-400 hover:file:bg-navy-800 rounded-xl border border-slate-300 bg-white p-2"><p class="text-xs text-slate-500 mt-1">صورة أو ملف PDF. اختيارية للطلاب فقط.</p></div>
                     <div id="w_id_front"><label class="block text-sm font-bold text-navy-900 mb-2" for="j_id_front">الهوية الموحدة (الوجه الأمامي) <span class="text-red-600" data-req>*</span></label><input id="j_id_front" name="id_front" type="file" accept="image/*" required class="block w-full text-sm text-slate-700 file:ml-3 file:rounded-lg file:border-0 file:bg-navy-900 file:px-4 file:py-2.5 file:font-bold file:text-gold-400 hover:file:bg-navy-800 rounded-xl border border-slate-300 bg-white p-2"><p class="text-xs text-slate-500 mt-1">صورة واضحة للوجه الأمامي</p></div>
@@ -615,9 +620,13 @@
                     <div id="w_residence"><label class="block text-sm font-bold text-navy-900 mb-2" for="j_residence">بطاقة السكن <span class="text-red-600" data-req>*</span></label><input id="j_residence" name="residence" type="file" accept="image/*" required class="block w-full text-sm text-slate-700 file:ml-3 file:rounded-lg file:border-0 file:bg-navy-900 file:px-4 file:py-2.5 file:font-bold file:text-gold-400 hover:file:bg-navy-800 rounded-xl border border-slate-300 bg-white p-2"><p class="text-xs text-slate-500 mt-1">صورة واضحة لبطاقة السكن</p></div>
                     <div id="w_photo"><label class="block text-sm font-bold text-navy-900 mb-2" for="j_photo">الصورة الشخصية <span class="text-red-600" data-req>*</span></label><input id="j_photo" name="photo" type="file" accept="image/*" required class="block w-full text-sm text-slate-700 file:ml-3 file:rounded-lg file:border-0 file:bg-navy-900 file:px-4 file:py-2.5 file:font-bold file:text-gold-400 hover:file:bg-navy-800 rounded-xl border border-slate-300 bg-white p-2"><p class="text-xs text-slate-500 mt-1">خلفية بيضاء، وجه واضح ومن دون نظارة شمسية</p></div>
                 </div>
-                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
                 <div id="joinMsg" class="mt-6 hidden rounded-xl px-4 py-3 text-sm font-bold" role="alert"></div>
-                <button id="joinBtn" type="submit" class="mt-8 w-full px-8 py-4 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-navy-950 font-extrabold text-base shadow-lg hover:brightness-110 transition disabled:opacity-60 disabled:cursor-wait">إرسال الطلب</button>
+                <div class="mt-8 flex gap-3">
+                    <button id="jBack" type="button" class="px-6 py-4 rounded-xl border border-slate-300 bg-white text-navy-900 font-bold">السابق</button>
+                    <button id="joinBtn" type="submit" class="flex-1 px-8 py-4 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-navy-950 font-extrabold text-base shadow-lg hover:brightness-110 transition disabled:opacity-60 disabled:cursor-wait">إرسال الطلب</button>
+                </div>
+                </div>
+                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none">
             </form>
             <div id="joinDone" class="hidden bg-slate-50 rounded-3xl p-8 sm:p-12 border border-gold-400/50 shadow-lg text-center" role="status">
                 <div class="w-16 h-16 rounded-full bg-gold-500/15 text-gold-600 flex items-center justify-center mx-auto mb-5"><svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
@@ -638,6 +647,18 @@
             c.required = !st; document.querySelector('#w_cert [data-req]').textContent = st ? '(اختياري)' : '*';
         }
         f.elements.type.addEventListener('change', sync); sync();
+        var s1 = document.getElementById('jStep1'), s2 = document.getElementById('jStep2'), lbl = document.getElementById('jStepLbl');
+        function step(n) {
+            s1.classList.toggle('hidden', n !== 1); s2.classList.toggle('hidden', n !== 2); msg.className = 'hidden';
+            lbl.textContent = n === 1 ? 'الخطوة 1 من 2 — البيانات' : 'الخطوة 2 من 2 — المرفقات';
+            f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        document.getElementById('jNext').addEventListener('click', function () {
+            var els = s1.querySelectorAll('input,select');
+            for (var i = 0; i < els.length; i++) if (!els[i].checkValidity()) { els[i].reportValidity(); return; }
+            step(2);
+        });
+        document.getElementById('jBack').addEventListener('click', function () { step(1); });
         async function shrink(file) {
             if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
             try {
@@ -650,6 +671,7 @@
         }
         f.addEventListener('submit', async function (e) {
             e.preventDefault(); msg.className = 'hidden';
+            if (!s1.classList.contains('hidden')) { document.getElementById('jNext').click(); return; }
             if (!f.checkValidity()) { f.reportValidity(); return; }
             btn.disabled = true; btn.textContent = 'جارٍ إرسال الطلب…';
             try {
@@ -753,7 +775,7 @@
                 <div class="lg:col-span-3 bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200/80 fade-in-up">
                     <h3 class="text-2xl font-extrabold text-navy-900 mb-6">إرسال رسالة رسمية</h3>
                     <form id="contact-form" class="space-y-5">
-                        <input type="text" name="website" id="c-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+                        <input type="text" name="website" id="c-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none">
                         <div class="grid sm:grid-cols-2 gap-5">
                             <div>
                                 <label for="name" class="block text-sm font-bold text-slate-700 mb-2">الاسم الكامل</label>
