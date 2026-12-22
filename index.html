@@ -181,6 +181,22 @@
                         radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.12) 0%, transparent 40%),
                         url(img/bg-hero.jpg) center 30% / cover no-repeat;
         }
+        .sl{position:relative;border-radius:22px;overflow:hidden;background:#0d172b;aspect-ratio:4/3;box-shadow:0 10px 30px rgba(15,23,42,.18);isolation:isolate}
+        @media(min-width:700px){.sl{aspect-ratio:16/7}}
+        .sl-s{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s;cursor:pointer;color:#fff}
+        .sl-s.on{opacity:1;visibility:visible;z-index:1}
+        .sl-s img{width:100%;height:100%;object-fit:cover;display:block}
+        .sl-ov{position:absolute;inset:auto 0 0 0;padding:56px 20px 44px;background:linear-gradient(to top,rgba(8,15,29,.94) 15%,rgba(8,15,29,.6) 60%,transparent);text-align:right}
+        .sl-ov .tg{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:#d4af37;color:#0d172b;margin-bottom:8px}
+        .sl-ov h3{font-size:clamp(18px,3vw,30px);font-weight:900;line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .sl-ov p{margin:6px 0 0;font-size:14.5px;line-height:1.8;color:#e2e8f0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:760px}
+        @media(max-width:699px){.sl-ov{padding:40px 16px 38px}.sl-ov p{display:none}}
+        .sl-nav{position:absolute;top:38%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:999px;border:1px solid rgba(212,175,55,.5);background:rgba(8,15,29,.55);color:#d4af37;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+        .sl-nav:hover{background:rgba(8,15,29,.85)}
+        .sl-prev{right:10px}.sl-next{left:10px}
+        .sl-dots{position:absolute;bottom:12px;inset-inline:0;z-index:3;display:flex;justify-content:center;gap:8px}
+        .sl-dots button{width:9px;height:9px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.45);cursor:pointer;transition:all .3s}
+        .sl-dots button[aria-current="true"]{width:26px;background:#d4af37}
         .bgc{position:relative;overflow:hidden;isolation:isolate}
         .bgc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(13,23,43,.78),rgba(13,23,43,.78)),var(--bg) center/cover no-repeat}
         .bgc.bgc-red::before{background:linear-gradient(rgba(60,16,24,.76),rgba(60,16,24,.76)),var(--bg) center/cover no-repeat}
@@ -338,6 +354,18 @@
                 </div>
                 <p class="text-slate-600 font-bold text-sm sm:text-base">وزارتان (الدفاع والداخلية)</p>
                 <span class="text-[11px] text-gold-600 font-semibold block mt-0.5">كافة الصنوف والتشكيلات</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- شريط الأخبار والإعلانات المتحرك -->
+    <section id="slider" class="pt-8 lg:pt-12" hidden>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="sl" class="sl" role="region" aria-roledescription="carousel" aria-label="أحدث الأخبار والإعلانات">
+                <div id="sl-track"></div>
+                <button type="button" class="sl-nav sl-prev" id="sl-prev" aria-label="السابق">&rsaquo;</button>
+                <button type="button" class="sl-nav sl-next" id="sl-next" aria-label="التالي">&lsaquo;</button>
+                <div class="sl-dots" id="sl-dots"></div>
             </div>
         </div>
     </section>
@@ -948,7 +976,30 @@
             const list = NEWS.slice(0, 4);
             latestGrid.innerHTML = list.length ? list.map((n, i) => newsCard(n, i, list, 'all')).join('') : '';
         }
-        function renderAll() { renderLatest(); renderNews(curFilter); bindVideos(); }
+        let slI = 0, slT = null, slN = 0;
+        const slEl = document.getElementById('sl'), slSec = document.getElementById('slider');
+        function slGo(i) {
+            if (!slN) return; slI = (i + slN) % slN;
+            slEl.querySelectorAll('.sl-s').forEach((e, k) => e.classList.toggle('on', k === slI));
+            slEl.querySelectorAll('.sl-dots button').forEach((e, k) => e.setAttribute('aria-current', k === slI ? 'true' : 'false'));
+        }
+        function slPlay() { clearInterval(slT); if (slN > 1 && !matchMedia('(prefers-reduced-motion:reduce)').matches) slT = setInterval(() => { if (!document.hidden) slGo(slI + 1); }, 5000); }
+        function renderSlider() {
+            const list = NEWS.slice(0, 5); slN = list.length; slSec.hidden = !slN; if (!slN) return;
+            document.getElementById('sl-track').innerHTML = list.map((n, k) => `<div class="sl-s" data-open="${n.id}" role="group" aria-roledescription="slide" aria-label="${k + 1} / ${slN}"><img src="${esc(n.image || CATIMG[n.cat] || 'og-image.png')}" alt="" ${k ? 'loading="lazy"' : ''}><div class="sl-ov"><span class="tg">${esc(n.catLabel)}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p></div></div>`).join('');
+            document.getElementById('sl-dots').innerHTML = list.map((n, k) => `<button type="button" aria-label="${k + 1}"></button>`).join('');
+            slEl.querySelector('.sl-nav.sl-prev').style.display = slEl.querySelector('.sl-nav.sl-next').style.display = slN > 1 ? '' : 'none';
+            slGo(0); slPlay();
+        }
+        slEl.addEventListener('mouseenter', () => clearInterval(slT)); slEl.addEventListener('mouseleave', slPlay);
+        slEl.addEventListener('focusin', () => clearInterval(slT)); slEl.addEventListener('focusout', slPlay);
+        document.getElementById('sl-prev').addEventListener('click', () => { slGo(slI - 1); slPlay(); });
+        document.getElementById('sl-next').addEventListener('click', () => { slGo(slI + 1); slPlay(); });
+        document.getElementById('sl-dots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { slGo([...b.parentNode.children].indexOf(b)); slPlay(); } });
+        let slX = null;
+        slEl.addEventListener('touchstart', e => { slX = e.touches[0].clientX; clearInterval(slT); }, { passive: true });
+        slEl.addEventListener('touchend', e => { if (slX !== null) { const d = e.changedTouches[0].clientX - slX; if (Math.abs(d) > 40) slGo(slI + (d < 0 ? 1 : -1)); slX = null; } slPlay(); });
+        function renderAll() { renderLatest(); renderSlider(); renderNews(curFilter); bindVideos(); }
         renderAll();
 
         // جلب الأخبار الحقيقية (مع المشاهدات والإعجابات) من لوحة التحكم، وإلا تبقى البطاقات الثابتة
