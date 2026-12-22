@@ -270,7 +270,7 @@
                     <a href="#home" class="hover:text-gold-400 transition-colors py-2">الرئيسية</a>
                     <a href="#about" class="hover:text-gold-400 transition-colors py-2">حول المؤسسة</a>
                     <a href="#goals" class="hover:text-gold-400 transition-colors py-2">الأهداف</a>
-                    <a href="#join" class="hover:text-gold-400 transition-colors py-2">الانتماء</a>
+                    <a href="#join" data-join-open class="px-4 py-2 rounded-xl border border-gold-400/60 text-gold-400 font-bold hover:bg-gold-400 hover:text-navy-950 transition-all">طلب الانتماء</a>
                     <a href="#activities" class="hover:text-gold-400 transition-colors py-2">النشاطات</a>
                     <a href="news.php" class="hover:text-gold-400 transition-colors py-2">الأخبار</a>
                     <a href="#structure" class="hover:text-gold-400 transition-colors py-2">الهيكل التنظيمي</a>
@@ -296,7 +296,7 @@
             <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">الرئيسية</a>
             <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">حول المؤسسة</a>
             <a href="#goals" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">الأهداف</a>
-            <a href="#join" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">الانتماء</a>
+            <a href="#join" data-join-open class="mobile-link block px-4 py-3 rounded-xl text-center border border-gold-400/60 text-gold-400 font-bold">طلب الانتماء</a>
             <a href="#activities" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">النشاطات</a>
             <a href="news.php" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">الأخبار</a>
             <a href="#structure" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">الهيكل التنظيمي</a>
@@ -332,7 +332,10 @@
 
                 <!-- أزرار الإجراء -->
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-in-up visible">
-                    <a href="#about" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-navy-950 font-extrabold text-base shadow-lg shadow-gold-500/25 hover:brightness-110 hover:-translate-y-0.5 transition-all">
+                    <a href="#join" data-join-open class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-navy-950 font-extrabold text-base shadow-lg shadow-gold-500/25 hover:brightness-110 hover:-translate-y-0.5 transition-all">
+                        طلب الانتماء
+                    </a>
+                    <a href="#about" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-gold-400/40 text-white font-bold text-base backdrop-blur-sm transition-all">
                         تعرف على المؤسسة
                     </a>
                     <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-gold-400/40 text-white font-bold text-base backdrop-blur-sm transition-all">
@@ -558,6 +561,8 @@
                     <button class="chip" aria-pressed="true" data-filter="all">الكل</button>
                     <button class="chip" aria-pressed="false" data-filter="field">تغطيات ميدانية</button>
                     <button class="chip" aria-pressed="false" data-filter="statement">بيانات رسمية</button>
+                    <button class="chip" aria-pressed="false" data-filter="achievements">إنجازات</button>
+                    <button class="chip" aria-pressed="false" data-filter="congrats">تهنئة</button>
                     <button class="chip" aria-pressed="false" data-filter="factcheck">تفنيد شائعات</button>
                 </div>
             </div>
@@ -737,6 +742,14 @@
             go(2);
         }
         nx.addEventListener('click', next);
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('[data-join-open]'); if (!a) return;
+            e.preventDefault();
+            var done = document.getElementById('joinDone');
+            if (done && !done.classList.contains('hidden') && done.offsetParent !== null) { done.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+            go(1);
+            if (matchMedia('(hover: hover)').matches) setTimeout(function () { var n0 = f.elements.name; if (n0) n0.focus({ preventScroll: true }); }, 700);
+        });
         document.getElementById('joinBack').addEventListener('click', function () { go(1); });
         async function shrink(file) {
             if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type)) return file;

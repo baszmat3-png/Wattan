@@ -174,6 +174,6 @@ CSS;
 function news_card($n){
   $c=cfg('cats'); $lbl=isset($c[$n['category']])?$c[$n['category']]:$n['category'];
   $h='<a class="c" href="'.(isset($n['num'])?'/'.(int)$n['num']:'news.php?id='.(int)$n['id']).'">';
-  if(!empty($n['image'])) $h.='<img src="uploads/'.e($n['image']).'" alt="'.e($n['title']).'" loading="lazy">';
+  if(!empty($n['image'])) $h.='<img src="'.e(media_url($n['image'],'/')).'" alt="'.e($n['title']).'" loading="lazy">';
   return $h.'<div class="cb"><div class="t"><span class="tag">'.e($lbl).'</span><span>'.ar_date($n['published_at']).'</span></div><h2>'.e($n['title']).'</h2><p>'.e(cut((string)$n['summary'],150)).'</p><span class="more">اقرأ التفاصيل ←</span></div></a>';
 }

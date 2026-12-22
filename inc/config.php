@@ -12,6 +12,8 @@ return [
   'cats'      => [
     'field'     => 'تغطيات ميدانية',
     'statement' => 'بيانات رسمية',
+    'achievements' => 'إنجازات',
+    'congrats'  => 'تهنئة',
     'factcheck' => 'تفنيد شائعات',
   ],
 ];
