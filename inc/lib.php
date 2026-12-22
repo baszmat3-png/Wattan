@@ -84,7 +84,8 @@ function sb_base(){ return rtrim(getenv('SUPABASE_URL') ?: 'https://xlbgcvoldlmv
 function sb_key(){ return (string)getenv('SUPABASE_SERVICE_KEY'); }
 function sb_req($method,$path,$body=null,$ctype='application/json',$timeout=120){
   $ch=curl_init(sb_base().'/storage/v1/'.$path);
-  $h=['Authorization: Bearer '.sb_key(),'apikey: '.sb_key()]; if($ctype) $h[]='Content-Type: '.$ctype;
+  $h=['apikey: '.sb_key()]; if(strpos(sb_key(),'sb_')!==0) $h[]='Authorization: Bearer '.sb_key();   // المفاتيح الجديدة sb_secret_ تُرسل في apikey فقط
+  if($ctype) $h[]='Content-Type: '.$ctype;
   curl_setopt_array($ch,[CURLOPT_CUSTOMREQUEST=>$method,CURLOPT_RETURNTRANSFER=>true,CURLOPT_HTTPHEADER=>$h,CURLOPT_TIMEOUT=>$timeout,CURLOPT_CONNECTTIMEOUT=>10]);
   if($body!==null) curl_setopt($ch,CURLOPT_POSTFIELDS,$body);
   $out=curl_exec($ch); $code=(int)curl_getinfo($ch,CURLINFO_HTTP_CODE); curl_close($ch);
