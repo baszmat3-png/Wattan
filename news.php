@@ -13,7 +13,9 @@ if(isset($_GET['id'])){
   }
   count_view((int)$n['id']);
   $u=cfg('site_url'); $path='/news.php?id='.(int)$n['id'];
-  $img=$n['image']?media_url($n['image'],'/'):'/og-image.png';
+  $catimg=['field'=>'/img/news-field.jpg','statement'=>'/img/news-statement.jpg','factcheck'=>'/img/news-factcheck.jpg'];
+  $dimg=isset($catimg[$n['category']])?$catimg[$n['category']]:'/og-image.png';
+  $img=$n['image']?media_url($n['image'],'/'):$dimg;
   $desc=$n['summary']?$n['summary']:cut(strip_tags($n['content']),160);
   $ld=['@context'=>'https://schema.org','@type'=>'NewsArticle','headline'=>$n['title'],'datePublished'=>$n['published_at'],'inLanguage'=>'ar','mainEntityOfPage'=>$u.$path,'image'=>[$u.$img],
     'author'=>['@type'=>'Organization','name'=>'مؤسسة درع الوطن'],
@@ -25,6 +27,7 @@ if(isset($_GET['id'])){
   echo '<main class="w"><article><div class="t"><span class="tag">'.e($lbl).'</span><span>'.ar_date($n['published_at']).($n['location']?' • '.e($n['location']):'').'</span></div><h1>'.e($n['title']).'</h1>';
   if(!empty($n['video'])) echo '<video class="hero" src="'.e(media_url($n['video'])).'"'.($n['image']?' poster="'.e(media_url($n['image'])).'"':'').' controls playsinline preload="metadata" style="background:#000;object-fit:contain"></video>';
   elseif($n['image']) echo '<img class="hero" src="'.e(media_url($n['image'])).'" alt="'.e($n['title']).'">';
+  elseif($dimg!=='/og-image.png') echo '<img class="hero" src="'.e($dimg).'" alt="">';
   echo '<div class="ct">'.nl2br(e($n['content'])).'</div></article>';
   $r=$pdo->prepare('SELECT * FROM wattan_news WHERE status=1 AND published_at<=? AND category=? AND id<>? ORDER BY published_at DESC,id DESC LIMIT 3');
   $r->execute([$today,$n['category'],$n['id']]); $rel=$r->fetchAll();
