@@ -4,4 +4,4 @@ Disallow: /admin/
 Disallow: /data/
 Disallow: /inc/
 
-Sitemap: https://diraalwatan.iq/sitemap.xml
+Sitemap: https://www.watan1.online/sitemap.xml
