@@ -18,7 +18,8 @@
     <meta property="og:locale" content="ar_IQ">
 
     <link rel="canonical" href="https://diraalwatan.iq/">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="apple-touch-icon" href="/logo.png">
     <meta property="og:url" content="https://diraalwatan.iq/">
     <meta property="og:image" content="https://diraalwatan.iq/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -71,14 +72,14 @@
                     },
                     colors: {
                         navy: {
-                            950: '#090e1a',
-                            900: '#0f172a',
-                            800: '#1e293b',
+                            950: '#080f1d',
+                            900: '#0d172b',
+                            800: '#162845',
                         },
                         army: {
-                            900: '#0f201b',
-                            800: '#142b24',
-                            700: '#1e3f35',
+                            900: '#2c0f14',
+                            800: '#5c1c24',
+                            700: '#7f272e',
                         },
                         gold: {
                             400: '#d4af37',
@@ -119,12 +120,12 @@
         .ncard.hasvid .im video{object-fit:contain;background:#000}
         .ncard.hasvid:hover .im video{transform:none}
         @media (min-width:900px){.ncard.feat.hasvid .im{width:min(46%,calc(82vh * 9 / 16));margin-inline:auto}}
-        .ov{position:fixed;inset:0;background:rgba(5,15,21,.7);z-index:80;display:grid;place-items:center;padding:16px;overflow:auto}
-        .modal{background:var(--surface);color:var(--ink);border-radius:18px;max-width:820px;width:100%;max-height:calc(100vh - 32px);overflow:auto;position:relative}
+        .ov{position:fixed;inset:0;background:rgba(5,15,21,.7);z-index:80;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:16px;overflow:auto;overscroll-behavior:contain}
+        .modal{background:var(--surface);color:var(--ink);border-radius:18px;max-width:820px;width:100%;min-width:0;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-x:hidden;overflow-y:auto;position:relative;overflow-wrap:anywhere}
         .modal .mim{aspect-ratio:16/9;background:var(--surface-2)}
         .modal .mim img{width:100%;height:100%;object-fit:cover}
-        .modal .mim.vid{aspect-ratio:auto;background:#000;display:grid;place-items:center}
-        .modal .mim.vid video{width:auto;max-width:100%;height:auto;max-height:74vh;object-fit:contain}
+        .modal .mim.vid{aspect-ratio:auto;background:#000;display:grid;grid-template-columns:minmax(0,1fr);place-items:center}
+        .modal .mim.vid video{width:100%;max-width:100%;height:auto;max-height:70vh;max-height:70dvh;object-fit:contain;display:block}
         .modal .mim .ph{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#0f172a,#1e293b);color:var(--gold)}
         .modal .mb{padding:24px 28px 30px;display:grid;gap:14px}
         .modal h2{font-size:clamp(22px,3vw,30px);font-weight:900;margin:0;line-height:1.5}
@@ -133,7 +134,7 @@
         .modal .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:#0f172a;color:#d4af37}
         .modal .x{position:absolute;top:12px;inset-inline-start:12px;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);z-index:2;box-shadow:var(--shadow);display:grid;place-items:center;cursor:pointer}
         .modal .x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-        @media (max-width:600px){.modal .mb{padding:18px}}
+        @media (max-width:600px){.ov{padding:8px}.modal{border-radius:14px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}.modal .mim.vid video{max-height:52vh;max-height:52dvh}.modal .mb{padding:16px}.modal .body{font-size:16px;line-height:1.9}}
 
         .mn{--surface:#fff;--surface-2:#f1f5f9;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--primary:#0f172a;--gold:#c8a24a;--info-soft:#e2e8f0;--blue:#0f172a;--shadow:0 1px 2px rgba(15,23,42,.06),0 10px 28px rgba(15,23,42,.1)}
         .mn-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
@@ -175,7 +176,7 @@
             color: #0f172a;
         }
         .hero-pattern {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(20, 43, 36, 0.94) 100%),
+            background: linear-gradient(135deg, rgba(13, 23, 43, 0.97) 0%, rgba(92, 28, 36, 0.94) 100%),
                         radial-gradient(circle at 20% 50%, rgba(200, 162, 74, 0.15) 0%, transparent 50%),
                         radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.12) 0%, transparent 40%);
         }
@@ -229,6 +230,7 @@
                     <a href="#home" class="hover:text-gold-400 transition-colors py-2">الرئيسية</a>
                     <a href="#about" class="hover:text-gold-400 transition-colors py-2">حول المؤسسة</a>
                     <a href="#goals" class="hover:text-gold-400 transition-colors py-2">الأهداف</a>
+                    <a href="#join" class="hover:text-gold-400 transition-colors py-2">الانتماء</a>
                     <a href="#activities" class="hover:text-gold-400 transition-colors py-2">النشاطات</a>
                     <a href="news.php" class="hover:text-gold-400 transition-colors py-2">الأخبار</a>
                     <a href="#structure" class="hover:text-gold-400 transition-colors py-2">الهيكل التنظيمي</a>
@@ -254,6 +256,7 @@
             <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">الرئيسية</a>
             <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">حول المؤسسة</a>
             <a href="#goals" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">الأهداف</a>
+            <a href="#join" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">الانتماء</a>
             <a href="#activities" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">النشاطات</a>
             <a href="news.php" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">الأخبار</a>
             <a href="#structure" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">الهيكل التنظيمي</a>
@@ -269,6 +272,7 @@
 
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-4xl mx-auto text-center">
+                <img src="logo.png" alt="شعار مؤسسة درع الوطن" width="120" height="152" class="mx-auto mb-6 h-28 sm:h-36 w-auto drop-shadow-2xl" style="height:112px;width:auto">
                 <!-- شارة رسمية -->
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-500/15 border border-gold-400/35 text-gold-400 text-xs sm:text-sm font-bold mb-6 fade-in-up visible">
                     <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
@@ -498,6 +502,7 @@
 
             <!-- شبكة بطاقات الأخبار (تُعرض عبر JavaScript لسهولة التعديل والتصفية) -->
             <div id="news-grid" class="mn mn-grid"></div>
+            <div id="news-more" class="mn" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px"></div>
         </div>
     </section>
 
@@ -583,6 +588,89 @@
     </section>
 
     <!-- قسم الموقع الجغرافي والتواصل (Contact Us) -->
+    <!-- قسم الانتماء -->
+    <section id="join" class="py-20 lg:py-28 bg-white border-y border-slate-200/80">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 fade-in-up">
+                <span class="text-gold-600 font-bold text-sm tracking-wide">انضم إلى المؤسسة</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-navy-900 mt-2">طلب الانتماء</h2>
+                <div class="w-20 h-1 bg-gold-500 rounded-full mx-auto mt-4"></div>
+                <p class="text-slate-600 mt-4 leading-loose">عبّئ البيانات وأرفق المستندات المطلوبة، وستُراجَع طلبك لجنة التدقيق في المؤسسة. بياناتك ومرفقاتك سرية ولا تُعرض للعامة.</p>
+            </div>
+            <form id="joinForm" class="bg-slate-50 rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-lg fade-in-up" novalidate>
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div class="sm:col-span-2"><label class="block text-sm font-bold text-navy-900 mb-2" for="j_name">الاسم الكامل <span class="text-red-600">*</span></label><input id="j_name" name="name" type="text" required autocomplete="name" maxlength="100" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none"></div>
+                    <div><label class="block text-sm font-bold text-navy-900 mb-2" for="j_type">نوع المنتمي <span class="text-red-600">*</span></label><select id="j_type" name="type" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none"><option value="" disabled selected>اختر…</option><option value="media">إعلامي</option><option value="academic">أكاديمي</option><option value="student">طالب</option><option value="activist">ناشط مدني</option></select></div>
+                    <div><label class="block text-sm font-bold text-navy-900 mb-2" for="j_governorate">المحافظة <span class="text-red-600">*</span></label><select id="j_governorate" name="governorate" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none"><option value="" disabled selected>اختر المحافظة…</option><option value="بغداد">بغداد</option><option value="نينوى">نينوى</option><option value="البصرة">البصرة</option><option value="ذي قار">ذي قار</option><option value="الأنبار">الأنبار</option><option value="ديالى">ديالى</option><option value="صلاح الدين">صلاح الدين</option><option value="كركوك">كركوك</option><option value="واسط">واسط</option><option value="ميسان">ميسان</option><option value="بابل">بابل</option><option value="كربلاء">كربلاء</option><option value="النجف">النجف</option><option value="القادسية">القادسية</option><option value="المثنى">المثنى</option><option value="دهوك">دهوك</option><option value="أربيل">أربيل</option><option value="السليمانية">السليمانية</option><option value="حلبجة">حلبجة</option></select></div>
+                    <div class=""><label class="block text-sm font-bold text-navy-900 mb-2" for="j_job">العمل الحالي <span class="text-red-600">*</span></label><input id="j_job" name="job" type="text" required maxlength="120" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none"></div>
+                    <div class=""><label class="block text-sm font-bold text-navy-900 mb-2" for="j_job_title">المسمى الوظيفي <span class="text-red-600">*</span></label><input id="j_job_title" name="job_title" type="text" required maxlength="120" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none"></div>
+                    <div class=""><label class="block text-sm font-bold text-navy-900 mb-2" for="j_age">العمر <span class="text-red-600">*</span></label><input id="j_age" name="age" type="number" required min="15" max="90" inputmode="numeric" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none"></div>
+                    <div class=""><label class="block text-sm font-bold text-navy-900 mb-2" for="j_phone">رقم الهاتف (واتساب) <span class="text-red-600">*</span></label><input id="j_phone" name="phone" type="tel" required inputmode="tel" dir="ltr" placeholder="07xxxxxxxxx" autocomplete="tel" maxlength="20" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none"></div>
+                </div>
+                <h3 class="text-lg font-extrabold text-navy-900 mt-9 mb-4 flex items-center gap-2"><span class="w-1.5 h-6 rounded bg-gold-500"></span>المرفقات</h3>
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div id="w_cert"><label class="block text-sm font-bold text-navy-900 mb-2" for="j_cert">الشهادة الأكاديمية <span class="text-red-600" data-req>*</span></label><input id="j_cert" name="cert" type="file" accept="image/*,application/pdf" required class="block w-full text-sm text-slate-700 file:ml-3 file:rounded-lg file:border-0 file:bg-navy-900 file:px-4 file:py-2.5 file:font-bold file:text-gold-400 hover:file:bg-navy-800 rounded-xl border border-slate-300 bg-white p-2"><p class="text-xs text-slate-500 mt-1">صورة أو ملف PDF. اختيارية للطلاب فقط.</p></div>
+                    <div id="w_id_front"><label class="block text-sm font-bold text-navy-900 mb-2" for="j_id_front">الهوية الموحدة (الوجه الأمامي) <span class="text-red-600" data-req>*</span></label><input id="j_id_front" name="id_front" type="file" accept="image/*" required class="block w-full text-sm text-slate-700 file:ml-3 file:rounded-lg file:border-0 file:bg-navy-900 file:px-4 file:py-2.5 file:font-bold file:text-gold-400 hover:file:bg-navy-800 rounded-xl border border-slate-300 bg-white p-2"><p class="text-xs text-slate-500 mt-1">صورة واضحة للوجه الأمامي</p></div>
+                    <div id="w_id_back"><label class="block text-sm font-bold text-navy-900 mb-2" for="j_id_back">الهوية الموحدة (الوجه الخلفي) <span class="text-red-600" data-req>*</span></label><input id="j_id_back" name="id_back" type="file" accept="image/*" required class="block w-full text-sm text-slate-700 file:ml-3 file:rounded-lg file:border-0 file:bg-navy-900 file:px-4 file:py-2.5 file:font-bold file:text-gold-400 hover:file:bg-navy-800 rounded-xl border border-slate-300 bg-white p-2"><p class="text-xs text-slate-500 mt-1">صورة واضحة للوجه الخلفي</p></div>
+                    <div id="w_residence"><label class="block text-sm font-bold text-navy-900 mb-2" for="j_residence">بطاقة السكن <span class="text-red-600" data-req>*</span></label><input id="j_residence" name="residence" type="file" accept="image/*" required class="block w-full text-sm text-slate-700 file:ml-3 file:rounded-lg file:border-0 file:bg-navy-900 file:px-4 file:py-2.5 file:font-bold file:text-gold-400 hover:file:bg-navy-800 rounded-xl border border-slate-300 bg-white p-2"><p class="text-xs text-slate-500 mt-1">صورة واضحة لبطاقة السكن</p></div>
+                    <div id="w_photo"><label class="block text-sm font-bold text-navy-900 mb-2" for="j_photo">الصورة الشخصية <span class="text-red-600" data-req>*</span></label><input id="j_photo" name="photo" type="file" accept="image/*" required class="block w-full text-sm text-slate-700 file:ml-3 file:rounded-lg file:border-0 file:bg-navy-900 file:px-4 file:py-2.5 file:font-bold file:text-gold-400 hover:file:bg-navy-800 rounded-xl border border-slate-300 bg-white p-2"><p class="text-xs text-slate-500 mt-1">خلفية بيضاء، وجه واضح ومن دون نظارة شمسية</p></div>
+                </div>
+                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+                <div id="joinMsg" class="mt-6 hidden rounded-xl px-4 py-3 text-sm font-bold" role="alert"></div>
+                <button id="joinBtn" type="submit" class="mt-8 w-full px-8 py-4 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-navy-950 font-extrabold text-base shadow-lg hover:brightness-110 transition disabled:opacity-60 disabled:cursor-wait">إرسال الطلب</button>
+            </form>
+            <div id="joinDone" class="hidden bg-slate-50 rounded-3xl p-8 sm:p-12 border border-gold-400/50 shadow-lg text-center" role="status">
+                <div class="w-16 h-16 rounded-full bg-gold-500/15 text-gold-600 flex items-center justify-center mx-auto mb-5"><svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+                <h3 class="text-2xl font-black text-navy-900 mb-4">تم استلام طلبك</h3>
+                <p class="text-slate-700 text-lg leading-loose">طلبك قيد المعالجة والتدقيق، وسيتم التواصل معكم عبر واتساب بعد إكمال التدقيق والموافقة. وفي حال الرفض لن يتم التواصل معكم.</p>
+                <p class="text-navy-900 font-extrabold mt-5">تحياتنا</p>
+            </div>
+        </div>
+    </section>
+    <script>
+    (function () {
+        var f = document.getElementById('joinForm'); if (!f) return;
+        var msg = document.getElementById('joinMsg'), btn = document.getElementById('joinBtn');
+        var names = { cert: 'الشهادة الأكاديمية', id_front: 'الوجه الأمامي للهوية', id_back: 'الوجه الخلفي للهوية', residence: 'بطاقة السكن', photo: 'الصورة الشخصية' };
+        function say(t, ok) { msg.textContent = t; msg.className = 'mt-6 rounded-xl px-4 py-3 text-sm font-bold ' + (ok ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-700'); }
+        function sync() {
+            var st = f.elements.type.value === 'student', c = f.elements.cert;
+            c.required = !st; document.querySelector('#w_cert [data-req]').textContent = st ? '(اختياري)' : '*';
+        }
+        f.elements.type.addEventListener('change', sync); sync();
+        async function shrink(file) {
+            if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
+            try {
+                var bmp = await createImageBitmap(file), sc = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+                var c = document.createElement('canvas'); c.width = Math.round(bmp.width * sc); c.height = Math.round(bmp.height * sc);
+                c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+                var b = await new Promise(function (r) { c.toBlob(r, 'image/jpeg', 0.85); });
+                return b && b.size < file.size ? new File([b], 'img.jpg', { type: 'image/jpeg' }) : file;
+            } catch (e) { return file; }
+        }
+        f.addEventListener('submit', async function (e) {
+            e.preventDefault(); msg.className = 'hidden';
+            if (!f.checkValidity()) { f.reportValidity(); return; }
+            btn.disabled = true; btn.textContent = 'جارٍ إرسال الطلب…';
+            try {
+                var fd = new FormData(f);
+                for (var k in names) { var file = f.elements[k].files[0]; if (file) fd.set(k, await shrink(file), file.name); }
+                var r = await fetch('api.php?a=join', { method: 'POST', body: fd });
+                var d = await r.json().catch(function () { return {}; });
+                if (r.ok && d.ok) { f.classList.add('hidden'); var done = document.getElementById('joinDone'); done.classList.remove('hidden'); done.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+                var er = d.error || '', m = 'تعذر إرسال الطلب، حاول مرة أخرى.';
+                if (r.status === 429) m = 'تجاوزت عدد المحاولات المسموح بها، أعد المحاولة بعد ساعة.';
+                else if (r.status === 413 || er === 'too_large') m = 'حجم المرفقات كبير، استخدم صوراً أصغر.';
+                else if (er === 'invalid') m = 'تحقق من الاسم ورقم الهاتف والعمر وبقية الحقول.';
+                else if (/^(missing|bad|type)_/.test(er)) m = 'تحقق من مرفق: ' + (names[er.split('_').slice(1).join('_')] || '') + ' (صورة JPG/PNG/WEBP، وحتى 8MB).';
+                else if (r.status >= 500) m = 'الخدمة غير متاحة مؤقتاً، حاول لاحقاً.';
+                say(m, false);
+            } catch (x) { say('تعذر الاتصال بالخادم، تحقق من الإنترنت وحاول مرة أخرى.', false); }
+            finally { btn.disabled = false; btn.textContent = 'إرسال الطلب'; }
+        });
+    })();
+    </script>
+
     <section id="contact" class="py-20 lg:py-28 bg-slate-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-14 fade-in-up">
@@ -717,11 +805,7 @@
             <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
                 <div>
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-400/40 flex items-center justify-center">
-                            <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 3.25v5.5c0 4.95-3.2 9.4-7.5 11.25-4.3-1.85-7.5-6.3-7.5-11.25v-5.5L12 3z"/>
-                            </svg>
-                        </div>
+                        <img src="logo.png" alt="" width="40" height="51" class="h-12 w-auto flex-shrink-0" style="height:48px;width:auto">
                         <span class="text-white font-extrabold text-lg">مؤسسة درع الوطن</span>
                     </div>
                     <p class="text-sm text-slate-400 leading-relaxed">
@@ -798,7 +882,7 @@
         const fmt = n => Number(n || 0).toLocaleString('en-US');
         let NEWS = newsData.map(n => ({ id: n.id, cat: n.category, catLabel: n.categoryLabel, title: n.title, summary: n.summary, content: n.content, image: '', video: '', location: n.location, date: n.date, views: 0, likes: 0, live: false }));
         let LIKED = new Set();
-        let curFilter = 'all';
+        let curFilter = 'all', newsLimit = 12;
         let audioOK = false, soundOn = null, vidObs = null;
         const I_EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
         const I_HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg>';
@@ -828,8 +912,11 @@
         const newsGrid = document.getElementById('news-grid');
         function renderNews(filter = 'all') {
             curFilter = filter;
-            const list = filter === 'all' ? NEWS : NEWS.filter(n => n.cat === filter);
+            const full = filter === 'all' ? NEWS : NEWS.filter(n => n.cat === filter);
+            const list = full.slice(0, newsLimit);   // الأحدث أولاً، والباقي تحته بلا سقف عبر «عرض المزيد/الكل»
             newsGrid.innerHTML = list.length ? list.map((n, i) => newsCard(n, i, list, filter)).join('') : '<div class="mn-empty">لا توجد أخبار في هذا التصنيف.</div>';
+            const more = document.getElementById('news-more'), left = full.length - list.length;
+            more.innerHTML = left > 0 ? `<button type="button" class="chip" data-more="12">عرض المزيد (${left} متبقٍ)</button><button type="button" class="chip" data-more="all" aria-pressed="true">عرض الكل (${full.length})</button>` : '';
             if (typeof bindVideos === 'function') bindVideos();
         }
         function renderLatest() {
@@ -886,8 +973,14 @@
         document.querySelectorAll('.chip[data-filter]').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.chip[data-filter]').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+                newsLimit = 12;
                 renderNews(btn.dataset.filter);
             });
+        });
+        document.getElementById('news-more').addEventListener('click', e => {
+            const b = e.target.closest('[data-more]'); if (!b) return;
+            newsLimit = b.dataset.more === 'all' ? Infinity : newsLimit + 12;
+            renderNews(curFilter);
         });
 
         // 3. نافذة قراءة الخبر بتصميم الوزارة (تسجّل مشاهدة واحدة لكل زائر كل 6 ساعات)

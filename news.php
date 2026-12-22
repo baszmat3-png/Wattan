@@ -3,7 +3,7 @@ require __DIR__ . '/inc/lib.php';
 $pdo=db(); $cats=cfg('cats'); $today=date('Y-m-d');
 
 if(isset($_GET['id'])){
-  $s=$pdo->prepare('SELECT * FROM news WHERE id=? AND status=1 AND published_at<=?');
+  $s=$pdo->prepare('SELECT * FROM wattan_news WHERE id=? AND status=1 AND published_at<=?');
   $s->execute([(int)$_GET['id'],$today]); $n=$s->fetch();
   if(!$n){
     http_response_code(404);
@@ -13,7 +13,7 @@ if(isset($_GET['id'])){
   }
   count_view((int)$n['id']);
   $u=cfg('site_url'); $path='/news.php?id='.(int)$n['id'];
-  $img=$n['image']?'/uploads/'.$n['image']:'/og-image.png';
+  $img=$n['image']?media_url($n['image'],'/'):'/og-image.png';
   $desc=$n['summary']?$n['summary']:cut(strip_tags($n['content']),160);
   $ld=['@context'=>'https://schema.org','@type'=>'NewsArticle','headline'=>$n['title'],'datePublished'=>$n['published_at'],'inLanguage'=>'ar','mainEntityOfPage'=>$u.$path,'image'=>[$u.$img],
     'author'=>['@type'=>'Organization','name'=>'مؤسسة درع الوطن'],
@@ -23,10 +23,10 @@ if(isset($_GET['id'])){
   $lbl=isset($cats[$n['category']])?$cats[$n['category']]:$n['category'];
   pub_hero('أرشيف الأخبار والنشاطات','تغطيات وبيانات وتوضيحات مؤسسة درع الوطن',false);
   echo '<main class="w"><article><div class="t"><span class="tag">'.e($lbl).'</span><span>'.ar_date($n['published_at']).($n['location']?' • '.e($n['location']):'').'</span></div><h1>'.e($n['title']).'</h1>';
-  if(!empty($n['video'])) echo '<video class="hero" src="uploads/'.e($n['video']).'"'.($n['image']?' poster="uploads/'.e($n['image']).'"':'').' controls playsinline preload="metadata" style="background:#000;object-fit:contain"></video>';
-  elseif($n['image']) echo '<img class="hero" src="uploads/'.e($n['image']).'" alt="'.e($n['title']).'">';
+  if(!empty($n['video'])) echo '<video class="hero" src="'.e(media_url($n['video'])).'"'.($n['image']?' poster="'.e(media_url($n['image'])).'"':'').' controls playsinline preload="metadata" style="background:#000;object-fit:contain"></video>';
+  elseif($n['image']) echo '<img class="hero" src="'.e(media_url($n['image'])).'" alt="'.e($n['title']).'">';
   echo '<div class="ct">'.nl2br(e($n['content'])).'</div></article>';
-  $r=$pdo->prepare('SELECT * FROM news WHERE status=1 AND published_at<=? AND category=? AND id<>? ORDER BY published_at DESC,id DESC LIMIT 3');
+  $r=$pdo->prepare('SELECT * FROM wattan_news WHERE status=1 AND published_at<=? AND category=? AND id<>? ORDER BY published_at DESC,id DESC LIMIT 3');
   $r->execute([$today,$n['category'],$n['id']]); $rel=$r->fetchAll();
   if($rel){ echo '<div class="rel"><h2>أخبار ذات صلة</h2><div class="g">'; foreach($rel as $x) echo news_card($x); echo '</div></div>'; }
   echo '<p><a class="more" href="news.php">← جميع الأخبار</a></p></main>';
@@ -38,10 +38,10 @@ $q=trim((string)(isset($_GET['q'])?$_GET['q']:'')); $cat=isset($_GET['cat'])?(st
 $page=max(1,(int)(isset($_GET['page'])?$_GET['page']:1)); $pp=(int)cfg('per_page');
 $w='status=1 AND published_at<=?'; $p=[$today];
 if($cat!=='' && isset($cats[$cat])){ $w.=' AND category=?'; $p[]=$cat; } else { $cat=''; }
-if($q!==''){ $w.=' AND (title LIKE ? OR summary LIKE ? OR content LIKE ?)'; $like='%'.$q.'%'; array_push($p,$like,$like,$like); }
-$c=$pdo->prepare("SELECT COUNT(*) AS c FROM news WHERE $w"); $c->execute($p); $total=(int)$c->fetch()['c'];
+if($q!==''){ $w.=' AND (title ILIKE ? OR summary ILIKE ? OR content ILIKE ?)'; $like='%'.$q.'%'; array_push($p,$like,$like,$like); }
+$c=$pdo->prepare("SELECT COUNT(*) AS c FROM wattan_news WHERE $w"); $c->execute($p); $total=(int)$c->fetch()['c'];
 $pages=max(1,(int)ceil($total/$pp)); if($page>$pages) $page=$pages;
-$s=$pdo->prepare("SELECT * FROM news WHERE $w ORDER BY published_at DESC,id DESC LIMIT $pp OFFSET ".(($page-1)*$pp)); $s->execute($p); $rows=$s->fetchAll();
+$s=$pdo->prepare("SELECT * FROM wattan_news WHERE $w ORDER BY published_at DESC,id DESC LIMIT $pp OFFSET ".(($page-1)*$pp)); $s->execute($p); $rows=$s->fetchAll();
 $base=array_filter(['q'=>$q,'cat'=>$cat]);
 $path='/news.php'.($page>1?'?page='.$page:'');
 pub_head('الأخبار والنشاطات'.($page>1?' - صفحة '.$page:'').' | مؤسسة درع الوطن','آخر أخبار ونشاطات وبيانات مؤسسة درع الوطن في العراق لدعم القوات المسلحة العراقية.',$path);

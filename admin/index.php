@@ -5,6 +5,7 @@ date_default_timezone_set('Asia/Baghdad');
 header('X-Robots-Tag: noindex, nofollow');
 $pdo=db(); $cats=cfg('cats'); $a=isset($_GET['a'])?$_GET['a']:'ov'; $msg=''; $err='';
 $ST=['new'=>'جديدة','review'=>'قيد المعالجة','done'=>'منتهية'];
+$MS=['new'=>'جديد','review'=>'قيد التدقيق','approved'=>'مقبول','rejected'=>'مرفوض']; $MSC=['new'=>'new','review'=>'review','approved'=>'done','rejected'=>'draft'];
 
 function ic($n){
   $p=['home'=>'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>','news'=>'<path d="M4 5h13a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2zM19 9h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1M8 9h7M8 13h7"/>','inbox'=>'<path d="M3 13l3-8h12l3 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 13h5l1 3h6l1-3h5"/>','link'=>'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>','key'=>'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>','plus'=>'<path d="M12 5v14M5 12h14"/>','upload'=>'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>','eye'=>'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>','heart'=>'<path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/>','out'=>'<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l-5-5 5-5M5 12h11"/>','globe'=>'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'];
@@ -72,24 +73,29 @@ function a_head($t,$bare=false){
 function a_top($cur,$badge=0){
   echo '<header class="hdr"><div class="wrap hdr-in"><a class="brand" href="index.php"><b>لوحة التحكم</b><small>مؤسسة درع الوطن في العراق</small></a><div class="actions"><a class="btn ghost sm" href="../index.html" target="_blank">'.ic('globe').' عرض الموقع</a>';
   echo '<form method="post" action="index.php?a=logout" style="margin:0">'.csrf_field().'<button class="btn ghost sm">'.ic('out').' خروج</button></form></div></div></header>';
-  $tabs=[['ov','home','نظرة عامة'],['news','news','الأخبار'],['inbox','inbox','الوارد'],['links','link','الروابط والتواصل'],['pw','key','كلمة المرور']];
-  $map=['edit'=>'news','import'=>'news'];
+  $tabs=[['ov','home','نظرة عامة'],['news','news','الأخبار'],['inbox','inbox','الوارد'],['members','inbox','طلبات الانتماء'],['links','link','الروابط والتواصل'],['pw','key','كلمة المرور']];
+  $map=['edit'=>'news','import'=>'news','member'=>'members'];
   $c=isset($map[$cur])?$map[$cur]:$cur;
   echo '<main class="wrap dash"><div class="dash-g"><nav class="side" aria-label="أقسام لوحة التحكم">';
-  foreach($tabs as $t) echo '<a href="index.php?a='.$t[0].'"'.($c===$t[0]?' aria-current="true"':'').'>'.ic($t[1]).$t[2].($t[0]==='inbox'&&$badge?'<span class="badge">'.(int)$badge.'</span>':'').'</a>';
+  foreach($tabs as $t) echo '<a href="index.php?a='.$t[0].'"'.($c===$t[0]?' aria-current="true"':'').'>'.ic($t[1]).$t[2].($t[0]==='inbox'&&$badge?'<span class="badge">'.(int)$badge.'</span>':'').($t[0]==='members'&&($nm=newmem())?'<span class="badge">'.$nm.'</span>':'').'</a>';
   echo '</nav><section>';
 }
 function a_foot($bare=false){ echo $bare?'</body></html>':'</section></div></main></body></html>'; }
 function flash($m,$e=''){ if($m) echo '<div class="flash ok" role="status">'.e($m).'</div>'; if($e) echo '<div class="flash er" role="alert">'.e($e).'</div>'; }
+// حفظ ملف الأخبار: في Supabase Storage عند توفر المفتاح (دائم)، وإلا محلياً كما كان
+function store_media($tmp,$n,$mime,&$er){
+  if(sb_key()){ if(!sb_put('wattan-media',$n,$tmp,$mime)){ $er='تعذر حفظ الملف في التخزين الدائم'; return false; } return sb_media_url($n); }
+  $dir=dirname(__DIR__).'/uploads'; if(!is_dir($dir)) mkdir($dir,0755,true);
+  if(!move_uploaded_file($tmp,$dir.'/'.$n)){ $er='تعذر حفظ الملف على الخادم'; return false; }
+  return $n;
+}
 function save_image($f,&$er){
   if(empty($f)||$f['error']===UPLOAD_ERR_NO_FILE) return null;
   if($f['error']!==UPLOAD_ERR_OK||$f['size']>3*1024*1024){ $er='تعذر رفع الصورة أو حجمها أكبر من 3MB'; return false; }
   $i=@getimagesize($f['tmp_name']); $map=[IMAGETYPE_JPEG=>'jpg',IMAGETYPE_PNG=>'png',IMAGETYPE_WEBP=>'webp'];
   if(!$i||!isset($map[$i[2]])){ $er='صيغة الصورة غير مدعومة (JPG/PNG/WEBP فقط)'; return false; }
-  $dir=dirname(__DIR__).'/uploads'; if(!is_dir($dir)) mkdir($dir,0755,true);
   $n=bin2hex(random_bytes(8)).'.'.$map[$i[2]];
-  if(!move_uploaded_file($f['tmp_name'],$dir.'/'.$n)){ $er='تعذر حفظ الصورة على الخادم'; return false; }
-  return $n;
+  return store_media($f['tmp_name'],$n,image_type_to_mime_type($i[2]),$er);
 }
 function save_video($f,&$er){
   if(empty($f)||$f['error']===UPLOAD_ERR_NO_FILE) return null;
@@ -97,13 +103,16 @@ function save_video($f,&$er){
   $mime=function_exists('finfo_open')?finfo_file(finfo_open(FILEINFO_MIME_TYPE),$f['tmp_name']):'';
   $map=['video/mp4'=>'mp4','video/webm'=>'webm'];
   if(!isset($map[$mime])){ $er='صيغة الفيديو غير مدعومة (MP4 أو WebM فقط)'; return false; }
-  $dir=dirname(__DIR__).'/uploads'; if(!is_dir($dir)) mkdir($dir,0755,true);
   $n=bin2hex(random_bytes(8)).'.'.$map[$mime];
-  if(!move_uploaded_file($f['tmp_name'],$dir.'/'.$n)){ $er='تعذر حفظ الفيديو على الخادم'; return false; }
-  return $n;
+  return store_media($f['tmp_name'],$n,$mime,$er);
 }
-function del_image($n){ if($n && preg_match('/^[a-f0-9]{16}\.(jpg|png|webp|mp4|webm)$/',$n)){ $p=dirname(__DIR__).'/uploads/'.$n; if(is_file($p)) @unlink($p); } }
-function newmsgs(){ return (int)db()->query("SELECT COUNT(*) AS c FROM messages WHERE status='new'")->fetch()['c']; }
+function del_image($n){
+  $pre=sb_media_url('');
+  if($n && strpos($n,$pre)===0){ if(sb_key()) sb_del('wattan-media',substr($n,strlen($pre))); return; }
+  if($n && preg_match('/^[a-f0-9]{16}\.(jpg|png|webp|mp4|webm)$/',$n)){ $p=dirname(__DIR__).'/uploads/'.$n; if(is_file($p)) @unlink($p); } }
+function newmem(){ return (int)db()->query("SELECT COUNT(*) AS c FROM wattan_members WHERE status='new'")->fetch()['c']; }
+function wa_num($p){ $d=preg_replace('/\D/','',$p); if(strpos($p,'+')===0) return $d; if(strpos($d,'00')===0) return substr($d,2); if($d!==''&&$d[0]==='0') return '964'.substr($d,1); return $d; }
+function newmsgs(){ return (int)db()->query("SELECT COUNT(*) AS c FROM wattan_messages WHERE status='new'")->fetch()['c']; }
 
 // ---------- الإعداد الأول وتسجيل الدخول ----------
 // تعيين كلمة المرور الأولى من متغير البيئة ADMIN_PASSWORD (يُستعمل فقط إذا لم تُعيَّن كلمة مرور بعد)
@@ -144,15 +153,15 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   if(!csrf_ok()){ http_response_code(400); exit('طلب غير صالح'); }
   if($a==='logout'){ $_SESSION=[]; session_destroy(); header('Location: index.php'); exit; }
   if($a==='delete'){
-    $id=(int)$_POST['id']; $r=$pdo->prepare('SELECT image,video FROM news WHERE id=?'); $r->execute([$id]); $row=$r->fetch();
+    $id=(int)$_POST['id']; $r=$pdo->prepare('SELECT image,video FROM wattan_news WHERE id=?'); $r->execute([$id]); $row=$r->fetch();
     if($row){ del_image($row['image']); del_image($row['video']); }
-    $pdo->prepare('DELETE FROM news WHERE id=?')->execute([$id]); $pdo->prepare('DELETE FROM likes WHERE nid=?')->execute([$id]); $pdo->prepare('DELETE FROM seen WHERE nid=?')->execute([$id]);
+    $pdo->prepare('DELETE FROM wattan_news WHERE id=?')->execute([$id]); $pdo->prepare('DELETE FROM wattan_likes WHERE nid=?')->execute([$id]); $pdo->prepare('DELETE FROM wattan_seen WHERE nid=?')->execute([$id]);
     header('Location: index.php?a=news&m=deleted'); exit;
   }
   if($a==='save'){
     $id=(int)$_POST['id']; $title=trim($_POST['title']); $cat=$_POST['category']; $date=$_POST['published_at'];
     $sum=trim($_POST['summary']); $con=trim($_POST['content']); $loc=trim($_POST['location']); $st=(int)(!empty($_POST['status']));
-    $old=null; $oldv=null; if($id){ $r=$pdo->prepare('SELECT image,video FROM news WHERE id=?'); $r->execute([$id]); $o=$r->fetch(); $old=$o?$o['image']:null; $oldv=$o?$o['video']:null; }
+    $old=null; $oldv=null; if($id){ $r=$pdo->prepare('SELECT image,video FROM wattan_news WHERE id=?'); $r->execute([$id]); $o=$r->fetch(); $old=$o?$o['image']:null; $oldv=$o?$o['video']:null; }
     if($title===''||$con==='') $err='العنوان والنص مطلوبان';
     elseif(!isset($cats[$cat])) $err='القسم غير صحيح';
     elseif(!preg_match('/^\d{4}-\d{2}-\d{2}$/',$date)) $err='التاريخ غير صحيح';
@@ -163,8 +172,11 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
       if($img!==false && $vid!==false){
         $keep=$old; if($img){ del_image($old); $keep=$img; } elseif(!empty($_POST['rm_img'])){ del_image($old); $keep=null; }
         $keepv=$oldv; if($vid){ del_image($oldv); $keepv=$vid; } elseif(!empty($_POST['rm_vid'])){ del_image($oldv); $keepv=null; }
-        if($id) $pdo->prepare('UPDATE news SET title=?,category=?,summary=?,content=?,image=?,video=?,location=?,published_at=?,status=? WHERE id=?')->execute([$title,$cat,$sum,$con,$keep,$keepv,$loc,$date,$st,$id]);
-        else $pdo->prepare('INSERT INTO news(title,category,summary,content,image,video,location,published_at,status) VALUES(?,?,?,?,?,?,?,?,?)')->execute([$title,$cat,$sum,$con,$keep,$keepv,$loc,$date,$st]);
+        $views=max(0,min(999999999,(int)(isset($_POST['views'])?$_POST['views']:0))); $likes=max(0,min(999999999,(int)(isset($_POST['likes'])?$_POST['likes']:0)));
+        if($id){
+          $rc=$pdo->prepare('SELECT COUNT(*) AS c FROM wattan_likes WHERE nid=?'); $rc->execute([$id]); $extra=$likes-(int)$rc->fetch()['c'];
+          $pdo->prepare('UPDATE wattan_news SET title=?,category=?,summary=?,content=?,image=?,video=?,location=?,published_at=?,status=?,views=?,likes_extra=? WHERE id=?')->execute([$title,$cat,$sum,$con,$keep,$keepv,$loc,$date,$st,$views,$extra,$id]);
+        } else $pdo->prepare('INSERT INTO wattan_news(title,category,summary,content,image,video,location,published_at,status,views,likes_extra) VALUES(?,?,?,?,?,?,?,?,?,?,?)')->execute([$title,$cat,$sum,$con,$keep,$keepv,$loc,$date,$st,$views,$likes]);
         header('Location: index.php?a=news&m=saved'); exit;
       }
     }
@@ -175,7 +187,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     if(!$f||$f['error']!==UPLOAD_ERR_OK) $err='اختر ملف CSV صالحاً';
     else {
       $h=fopen($f['tmp_name'],'r'); $first=true; $n=0; $bad=0;
-      $ins=$pdo->prepare('INSERT INTO news(title,category,summary,content,location,published_at,status) VALUES(?,?,?,?,?,?,1)');
+      $ins=$pdo->prepare('INSERT INTO wattan_news(title,category,summary,content,location,published_at,status) VALUES(?,?,?,?,?,?,1)');
       $pdo->beginTransaction();
       while(($r=fgetcsv($h,0,',','"','\\'))!==false && $n<2000){
         if($first){ $first=false; $r[0]=preg_replace('/^\xEF\xBB\xBF/','',(string)$r[0]); if(trim($r[0])==='title') continue; }
@@ -195,13 +207,23 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     elseif($p1!==$p2) $err='كلمتا المرور غير متطابقتين';
     else { setset('pw',password_hash($p1,PASSWORD_DEFAULT)); $msg='تم تغيير كلمة المرور'; }
   }
+  if($a==='mstat'){
+    $id=(int)$_POST['id']; $st=isset($_POST['s'])?$_POST['s']:'';
+    if(isset($MS[$st])) $pdo->prepare('UPDATE wattan_members SET status=? WHERE id=?')->execute([$st,$id]);
+    header('Location: index.php?a=member&id='.$id); exit;
+  }
+  if($a==='mdel'){
+    $id=(int)$_POST['id']; $r=$pdo->prepare('SELECT files FROM wattan_members WHERE id=?'); $r->execute([$id]); $row=$r->fetch();
+    if($row){ foreach((array)json_decode($row['files'],true) as $pp) if(sb_key()) sb_del('wattan-members',$pp); $pdo->prepare('DELETE FROM wattan_members WHERE id=?')->execute([$id]); }
+    header('Location: index.php?a=members'); exit;
+  }
   if($a==='msgstat'){
     $id=(int)$_POST['id']; $s=isset($_POST['s'])?$_POST['s']:'';
-    if(isset($ST[$s])) $pdo->prepare('UPDATE messages SET status=? WHERE id=?')->execute([$s,$id]);
+    if(isset($ST[$s])) $pdo->prepare('UPDATE wattan_messages SET status=? WHERE id=?')->execute([$s,$id]);
     header('Location: index.php?a=inbox&f='.urlencode(isset($_POST['f'])?$_POST['f']:'')); exit;
   }
   if($a==='msgdel'){
-    $pdo->prepare('DELETE FROM messages WHERE id=?')->execute([(int)$_POST['id']]);
+    $pdo->prepare('DELETE FROM wattan_messages WHERE id=?')->execute([(int)$_POST['id']]);
     header('Location: index.php?a=inbox&f='.urlencode(isset($_POST['f'])?$_POST['f']:'')); exit;
   }
   if($a==='links'){
@@ -223,7 +245,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 if($a==='edit'){
   $id=isset($_GET['id'])?(int)$_GET['id']:0; $n=['title'=>'','category'=>'field','summary'=>'','content'=>'','image'=>'','location'=>'','published_at'=>date('Y-m-d'),'status'=>1];
   if($_SERVER['REQUEST_METHOD']==='POST' && $err){ $n=array_merge($n,['title'=>$_POST['title'],'category'=>$_POST['category'],'summary'=>$_POST['summary'],'content'=>$_POST['content'],'location'=>$_POST['location'],'published_at'=>$_POST['published_at'],'status'=>!empty($_POST['status'])?1:0]); }
-  elseif($id){ $r=$pdo->prepare('SELECT * FROM news WHERE id=?'); $r->execute([$id]); $x=$r->fetch(); if($x) $n=$x; else $id=0; }
+  elseif($id){ $r=$pdo->prepare('SELECT * FROM wattan_news WHERE id=?'); $r->execute([$id]); $x=$r->fetch(); if($x) $n=$x; else $id=0; }
   a_head($id?'تعديل خبر':'خبر جديد'); a_top('edit',newmsgs()); flash('',$err);
   echo '<div class="formp"><h3>'.($id?'تعديل الخبر':'خبر جديد').'</h3><form method="post" action="index.php?a=save" enctype="multipart/form-data">'.csrf_field().'<input type="hidden" name="id" value="'.$id.'"><div class="fgrid">';
   echo '<div class="fld w2"><label for="t">العنوان</label><input id="t" name="title" value="'.e($n['title']).'" required></div>';
@@ -231,13 +253,18 @@ if($a==='edit'){
   echo '</select></div><div class="fld"><label for="d">تاريخ النشر</label><input id="d" type="date" name="published_at" value="'.e($n['published_at']).'" required></div>';
   echo '<div class="fld"><label for="l">المكان</label><input id="l" name="location" value="'.e($n['location']).'"></div>';
   echo '<div class="fld"><label for="s">الحالة</label><select id="s" name="status"><option value="1"'.($n['status']?' selected':'').'>منشور</option><option value="0"'.($n['status']?'':' selected').'>مسودة</option></select></div>';
+  $lk0=(int)(isset($n['id'])?(function($i){ $q=db()->prepare('SELECT GREATEST(0,(SELECT COUNT(*) FROM wattan_likes WHERE nid=?)+likes_extra) AS c FROM wattan_news WHERE id=?'); $q->execute([$i,$i]); $r=$q->fetch(); return $r?$r['c']:0; })($n['id']):0);
+  $vw0=(int)(isset($n['views'])?$n['views']:0); if($_SERVER['REQUEST_METHOD']==='POST' && $err){ $vw0=max(0,(int)$_POST['views']); $lk0=max(0,(int)$_POST['likes']); }
+  echo '<div class="fld"><label for="vw">عدد المشاهدات</label><input id="vw" type="number" min="0" max="999999999" name="views" value="'.$vw0.'"></div>';
+  echo '<div class="fld"><label for="lk">عدد الإعجابات</label><input id="lk" type="number" min="0" max="999999999" name="likes" value="'.$lk0.'"></div>';
+  echo '<div class="fld w2"><div class="note" style="margin-top:0">يمكنك تحديد الرقم الذي يظهر للزوار؛ وتستمر مشاهدات وإعجابات الزوار الجدد بالإضافة فوقه.</div></div>';
   echo '<div class="fld w2"><label for="su">ملخص قصير (يظهر في البطاقات وجوجل)</label><textarea id="su" name="summary" style="min-height:80px">'.e($n['summary']).'</textarea></div>';
   echo '<div class="fld w2"><label for="co">نص الخبر</label><textarea id="co" name="content" style="min-height:220px" required>'.e($n['content']).'</textarea></div>';
   echo '<div class="fld w2"><label for="im">صورة الخبر (JPG/PNG/WEBP حتى 3MB)</label>';
-  if(!empty($n['image'])) echo '<div><img src="../uploads/'.e($n['image']).'" alt="" style="max-width:220px;border-radius:10px"><br><label style="font-weight:400"><input type="checkbox" name="rm_img" value="1" style="width:auto;min-height:0"> حذف الصورة الحالية</label></div>';
+  if(!empty($n['image'])) echo '<div><img src="'.e(media_url($n['image'],'../')).'" alt="" style="max-width:220px;border-radius:10px"><br><label style="font-weight:400"><input type="checkbox" name="rm_img" value="1" style="width:auto;min-height:0"> حذف الصورة الحالية</label></div>';
   echo '<input id="im" type="file" name="image" accept="image/jpeg,image/png,image/webp"></div>';
   echo '<div class="fld w2"><label for="vd">فيديو الخبر (اختياري، MP4 أو WebM حتى 25MB)</label>';
-  if(!empty($n['video'])) echo '<div><video src="../uploads/'.e($n['video']).'" controls preload="metadata" style="max-width:260px;border-radius:10px"></video><br><label style="font-weight:400"><input type="checkbox" name="rm_vid" value="1" style="width:auto;min-height:0"> حذف الفيديو الحالي</label></div>';
+  if(!empty($n['video'])) echo '<div><video src="'.e(media_url($n['video'],'../')).'" controls preload="metadata" style="max-width:260px;border-radius:10px"></video><br><label style="font-weight:400"><input type="checkbox" name="rm_vid" value="1" style="width:auto;min-height:0"> حذف الفيديو الحالي</label></div>';
   echo '<input id="vd" type="file" name="video" accept="video/mp4,video/webm"><div class="note">يعمل الفيديو تلقائياً وبلا صوت عند الوقوف على بطاقة الخبر، ويتوقف عند الابتعاد.</div></div></div><div class="acts" style="margin-top:16px"><button class="btn">حفظ</button><a class="btn ghost" href="index.php?a=news">إلغاء</a></div></form></div>';
   a_foot(); exit;
 }
@@ -262,10 +289,58 @@ if($a==='links'){
   for($i=0;$i<8;$i++){ $t=isset($L[$i][0])?$L[$i][0]:''; $u=isset($L[$i][1])?$L[$i][1]:''; echo '<div class="tr"><input name="lt[]" value="'.e($t).'" placeholder="عنوان الرابط"><input name="lu[]" value="'.e($u).'" dir="ltr" placeholder="https://"></div>'; }
   echo '</div></div><button class="btn">حفظ</button></form>'; a_foot(); exit;
 }
+if($a==='mfile'){
+  $id=(int)(isset($_GET['id'])?$_GET['id']:0); $k=isset($_GET['k'])?$_GET['k']:'';
+  $r=$pdo->prepare('SELECT files FROM wattan_members WHERE id=?'); $r->execute([$id]); $row=$r->fetch(); $fs=$row?(array)json_decode($row['files'],true):[];
+  $u=(isset($fs[$k])&&sb_key())?sb_sign('wattan-members',$fs[$k],300):'';
+  if(!$u){ http_response_code(404); exit('الملف غير متوفر'); }
+  header('Cache-Control: no-store'); header('Referrer-Policy: no-referrer'); header('Location: '.$u); exit;
+}
+if($a==='members'){
+  $f=isset($_GET['f'])?$_GET['f']:''; if(!isset($MS[$f])) $f='';
+  $cn=[]; foreach($pdo->query('SELECT status,COUNT(*) AS c FROM wattan_members GROUP BY status')->fetchAll() as $r) $cn[$r['status']]=(int)$r['c'];
+  $q=$pdo->prepare('SELECT id,mtype,name,phone,governorate,status,created_at FROM wattan_members'.($f?' WHERE status=?':'').' ORDER BY id DESC LIMIT 500'); $q->execute($f?[$f]:[]); $ms=$q->fetchAll();
+  $types=cfg('member_types');
+  a_head('طلبات الانتماء'); a_top('members',newmsgs());
+  echo '<div class="sub-head"><h2>طلبات الانتماء</h2></div><div class="seg"><a href="index.php?a=members"'.($f===''?' aria-current="true"':'').'>الكل ('.array_sum($cn).')</a>';
+  foreach($MS as $k=>$lb) echo '<a href="index.php?a=members&f='.$k.'"'.($f===$k?' aria-current="true"':'').'>'.$lb.' ('.(isset($cn[$k])?$cn[$k]:0).')</a>';
+  echo '</div>';
+  if(!$ms) echo '<div class="empty">لا توجد طلبات.</div>'; else {
+    echo '<div class="rows">';
+    foreach($ms as $m) echo '<div class="row nothumb"><div><b>'.e($m['name']).'</b><small>'.e(isset($types[$m['mtype']])?$types[$m['mtype']]:$m['mtype']).' · '.e($m['governorate']).' · <span dir="ltr">'.e($m['phone']).'</span> · '.date('Y-m-d H:i',(int)$m['created_at']).' · <span class="pill '.e($MSC[$m['status']]).'">'.e($MS[$m['status']]).'</span></small></div><div class="acts"><a class="btn ghost sm" href="index.php?a=member&id='.(int)$m['id'].'">فتح الطلب</a></div></div>';
+    echo '</div>';
+  }
+  a_foot(); exit;
+}
+if($a==='member'){
+  $id=(int)(isset($_GET['id'])?$_GET['id']:0); $r=$pdo->prepare('SELECT * FROM wattan_members WHERE id=?'); $r->execute([$id]); $m=$r->fetch();
+  if(!$m){ header('Location: index.php?a=members'); exit; }
+  $types=cfg('member_types'); $labels=cfg('member_files'); $fs=(array)json_decode($m['files'],true);
+  a_head('طلب انتماء'); a_top('member',newmsgs());
+  echo '<div class="sub-head"><h2>'.e($m['name']).'</h2><a class="btn ghost sm" href="index.php?a=members">رجوع للقائمة</a></div>';
+  echo '<div class="panel"><div class="kv" style="flex-wrap:wrap;gap:8px 22px">';
+  $rows=['نوع المنتمي'=>isset($types[$m['mtype']])?$types[$m['mtype']]:$m['mtype'],'المحافظة'=>$m['governorate'],'العمل الحالي'=>$m['job'],'المسمى الوظيفي'=>$m['job_title'],'العمر'=>$m['age'],'تاريخ الطلب'=>date('Y-m-d H:i',(int)$m['created_at'])];
+  foreach($rows as $k=>$v) echo '<span><b>'.e($k).':</b> '.e($v).'</span>';
+  echo '<span><b>واتساب:</b> <a dir="ltr" href="https://wa.me/'.e(wa_num($m['phone'])).'" target="_blank" rel="noopener">'.e($m['phone']).'</a></span></div>';
+  echo '<div class="acts" style="margin-top:14px"><span class="pill '.e($MSC[$m['status']]).'">'.e($MS[$m['status']]).'</span>';
+  foreach($MS as $k=>$lb) if($k!==$m['status']) echo '<form method="post" action="index.php?a=mstat">'.csrf_field().'<input type="hidden" name="id" value="'.$id.'"><input type="hidden" name="s" value="'.$k.'"><button class="btn ghost sm">'.e($lb).'</button></form>';
+  echo '<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/'.e(wa_num($m['phone'])).'">مراسلة عبر واتساب</a>';
+  echo '<form method="post" action="index.php?a=mdel" onsubmit="return confirm(\'حذف الطلب ومرفقاته نهائياً؟\')">'.csrf_field().'<input type="hidden" name="id" value="'.$id.'"><button class="btn danger sm">حذف</button></form></div></div>';
+  echo '<div class="sub-head" style="margin-top:22px"><h2>المرفقات</h2></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px">';
+  foreach($labels as $k=>$lb){
+    echo '<div class="panel" style="padding:12px"><div style="font-weight:800;margin-bottom:8px">'.e($lb).'</div>';
+    if(empty($fs[$k])) echo '<div class="note">لم يُرفق</div>';
+    else { $u='index.php?a=mfile&id='.$id.'&k='.e($k);
+      if(substr($fs[$k],-4)==='.pdf') echo '<a class="btn sm" target="_blank" rel="noopener" href="'.$u.'">فتح ملف PDF</a>';
+      else echo '<a target="_blank" rel="noopener" href="'.$u.'"><img src="'.$u.'" alt="'.e($lb).'" style="width:100%;border-radius:10px;border:1px solid #e2e8f0"></a>'; }
+    echo '</div>';
+  }
+  echo '</div>'; a_foot(); exit;
+}
 if($a==='inbox'){
   $f=isset($_GET['f'])?$_GET['f']:''; if(!isset($ST[$f])) $f='';
-  $c=['']; $cn=[]; foreach($pdo->query('SELECT status,COUNT(*) AS c FROM messages GROUP BY status')->fetchAll() as $r) $cn[$r['status']]=(int)$r['c'];
-  $q=$pdo->prepare('SELECT * FROM messages'.($f?' WHERE status=?':'').' ORDER BY id DESC LIMIT 200'); $q->execute($f?[$f]:[]); $ms=$q->fetchAll();
+  $c=['']; $cn=[]; foreach($pdo->query('SELECT status,COUNT(*) AS c FROM wattan_messages GROUP BY status')->fetchAll() as $r) $cn[$r['status']]=(int)$r['c'];
+  $q=$pdo->prepare('SELECT * FROM wattan_messages'.($f?' WHERE status=?':'').' ORDER BY id DESC LIMIT 200'); $q->execute($f?[$f]:[]); $ms=$q->fetchAll();
   a_head('الوارد'); a_top('inbox',newmsgs());
   echo '<div class="sub-head"><h2>الوارد</h2></div><div class="seg"><a href="index.php?a=inbox"'.($f===''?' aria-current="true"':'').'>الكل ('.array_sum($cn).')</a>';
   foreach($ST as $k=>$lb) echo '<a href="index.php?a=inbox&f='.$k.'"'.($f===$k?' aria-current="true"':'').'>'.$lb.' ('.(isset($cn[$k])?$cn[$k]:0).')</a>';
@@ -287,9 +362,9 @@ if($a==='news'){
   $page=max(1,(int)(isset($_GET['page'])?$_GET['page']:1)); $pp=25; $w='1=1'; $p=[];
   if(isset($cats[$fc])){ $w.=' AND category=?'; $p[]=$fc; } else { $fc=''; }
   if($fs==='1'||$fs==='0'){ $w.=' AND status=?'; $p[]=(int)$fs; } else { $fs=''; }
-  if($q!==''){ $w.=' AND title LIKE ?'; $p[]='%'.$q.'%'; }
-  $c=$pdo->prepare("SELECT COUNT(*) AS c FROM news WHERE $w"); $c->execute($p); $total=(int)$c->fetch()['c']; $pages=max(1,(int)ceil($total/$pp)); if($page>$pages) $page=$pages;
-  $s=$pdo->prepare("SELECT n.id,n.title,n.category,n.published_at,n.status,n.views,n.image,(SELECT COUNT(*) FROM likes l WHERE l.nid=n.id) AS likes FROM news n WHERE $w ORDER BY published_at DESC,id DESC LIMIT $pp OFFSET ".(($page-1)*$pp)); $s->execute($p); $rows=$s->fetchAll();
+  if($q!==''){ $w.=' AND title ILIKE ?'; $p[]='%'.$q.'%'; }
+  $c=$pdo->prepare("SELECT COUNT(*) AS c FROM wattan_news WHERE $w"); $c->execute($p); $total=(int)$c->fetch()['c']; $pages=max(1,(int)ceil($total/$pp)); if($page>$pages) $page=$pages;
+  $s=$pdo->prepare("SELECT n.id,n.title,n.category,n.published_at,n.status,n.views,n.image,GREATEST(0,(SELECT COUNT(*) FROM wattan_likes l WHERE l.nid=n.id)+n.likes_extra) AS likes FROM wattan_news n WHERE $w ORDER BY published_at DESC,id DESC LIMIT $pp OFFSET ".(($page-1)*$pp)); $s->execute($p); $rows=$s->fetchAll();
   a_head('الأخبار'); a_top('news',newmsgs());
   if(isset($_GET['m'])) flash($_GET['m']==='saved'?'تم حفظ الخبر':'تم حذف الخبر');
   echo '<div class="sub-head"><h2>الأخبار</h2><div class="acts"><a class="btn sm" href="index.php?a=edit">'.ic('plus').' خبر جديد</a><a class="btn ghost sm" href="index.php?a=import">'.ic('upload').' استيراد CSV</a></div></div>';
@@ -299,7 +374,7 @@ if($a==='news'){
   if(!$rows) echo '<div class="empty">لا توجد أخبار.</div>'; else {
     echo '<div class="rows">';
     foreach($rows as $r){
-      echo '<div class="row'.($r['image']?'':' nothumb').'">'.($r['image']?'<img class="th" src="../uploads/'.e($r['image']).'" alt="">':'');
+      echo '<div class="row'.($r['image']?'':' nothumb').'">'.($r['image']?'<img class="th" src="'.e(media_url($r['image'],'../')).'" alt="">':'');
       echo '<div><b>'.e($r['title']).'</b><small>'.e(isset($cats[$r['category']])?$cats[$r['category']]:$r['category']).' · '.e($r['published_at']).' · <span class="pill '.($r['status']?'pub">منشور':'draft">مسودة').'</span> · '.ic('eye').' <span class="num">'.(int)$r['views'].'</span> · '.ic('heart').' <span class="num">'.(int)$r['likes'].'</span></small></div><div class="acts">';
       echo '<a class="btn ghost sm" href="index.php?a=edit&id='.(int)$r['id'].'">تعديل</a><a class="btn ghost sm" href="../news.php?id='.(int)$r['id'].'" target="_blank">عرض</a>';
       echo '<form method="post" action="index.php?a=delete" onsubmit="return confirm(\'حذف هذا الخبر نهائياً؟\')">'.csrf_field().'<input type="hidden" name="id" value="'.(int)$r['id'].'"><button class="btn danger sm">حذف</button></form></div></div>';
@@ -316,12 +391,12 @@ if($a==='news'){
 
 // ---------- نظرة عامة ----------
 $one=function($sql){ return (int)db()->query($sql)->fetch()['c']; };
-$pubn=$one('SELECT COUNT(*) AS c FROM news WHERE status=1'); $draft=$one('SELECT COUNT(*) AS c FROM news WHERE status=0');
-$vw=$one('SELECT COALESCE(SUM(views),0) AS c FROM news'); $lk=$one('SELECT COUNT(*) AS c FROM likes');
-$mn=$one("SELECT COUNT(*) AS c FROM messages WHERE status='new'"); $mr=$one("SELECT COUNT(*) AS c FROM messages WHERE status='review'");
+$pubn=$one('SELECT COUNT(*) AS c FROM wattan_news WHERE status=1'); $draft=$one('SELECT COUNT(*) AS c FROM wattan_news WHERE status=0');
+$vw=$one('SELECT COALESCE(SUM(views),0) AS c FROM wattan_news'); $lk=$one('SELECT (SELECT COUNT(*) FROM wattan_likes)+COALESCE((SELECT SUM(likes_extra) FROM wattan_news),0) AS c');
+$mn=$one("SELECT COUNT(*) AS c FROM wattan_messages WHERE status='new'"); $mr=$one("SELECT COUNT(*) AS c FROM wattan_messages WHERE status='review'");
 $nl=count(official_links());
-$top=$pdo->query('SELECT id,title,views,(SELECT COUNT(*) FROM likes l WHERE l.nid=news.id) AS likes FROM news WHERE status=1 ORDER BY views DESC LIMIT 5')->fetchAll();
-$lm=$pdo->query('SELECT * FROM messages ORDER BY id DESC LIMIT 4')->fetchAll();
+$top=$pdo->query('SELECT n.id,n.title,n.views,GREATEST(0,(SELECT COUNT(*) FROM wattan_likes l WHERE l.nid=n.id)+n.likes_extra) AS likes FROM wattan_news n WHERE n.status=1 ORDER BY n.views DESC LIMIT 5')->fetchAll();
+$lm=$pdo->query('SELECT * FROM wattan_messages ORDER BY id DESC LIMIT 4')->fetchAll();
 a_head('نظرة عامة'); a_top('ov',$mn);
 echo '<div class="kpis"><div class="kpi"><b class="num">'.$pubn.'</b><span>خبراً منشوراً</span></div><div class="kpi"><b class="num">'.$draft.'</b><span>مسودات</span></div><div class="kpi"><b class="num">'.$vw.'</b><span>إجمالي المشاهدات</span></div><div class="kpi"><b class="num">'.$lk.'</b><span>إجمالي الإعجابات</span></div><div class="kpi"><b class="num">'.$mn.'</b><span>رسالة جديدة</span></div><div class="kpi"><b class="num">'.$mr.'</b><span>قيد المعالجة</span></div><div class="kpi"><b class="num">'.$nl.'</b><span>روابط رسمية مضافة</span></div></div>';
 echo '<div class="sub-head"><h2>أحدث الرسائل</h2><a class="btn ghost sm" href="index.php?a=inbox">فتح الوارد</a></div>';

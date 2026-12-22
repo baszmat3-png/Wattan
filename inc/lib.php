@@ -10,33 +10,49 @@ function ar_date($d){
 }
 function db(){
   static $pdo=null; if($pdo) return $pdo;
-  $path=cfg('db'); $new=!file_exists($path);
-  $dd=dirname($path);
-  if(!is_dir($dd) && !@mkdir($dd,0755,true) && !is_dir($dd)){
-    error_log('wattan: data dir problem '.$dd.' link='.var_export(@readlink($dd),true).' exists='.var_export(file_exists($dd),true));
-  }
-  $pdo=new PDO('sqlite:'.$path);
-  $pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
-  $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE,PDO::FETCH_ASSOC);
-  $pdo->exec("CREATE TABLE IF NOT EXISTS news(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT NOT NULL,category TEXT NOT NULL,summary TEXT,content TEXT,image TEXT,location TEXT,published_at TEXT NOT NULL,status INTEGER NOT NULL DEFAULT 1,views INTEGER NOT NULL DEFAULT 0)");
-  $cols=array_column($pdo->query('PRAGMA table_info(news)')->fetchAll(),'name');
-  if(!in_array('video',$cols)) $pdo->exec('ALTER TABLE news ADD COLUMN video TEXT');
-  $pdo->exec("CREATE INDEX IF NOT EXISTS i_news ON news(status,published_at,id)");
-  $pdo->exec("CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY,v TEXT)");
-  $pdo->exec("CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL,contact TEXT NOT NULL,subject TEXT,body TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'new',created_at INTEGER NOT NULL)");
-  $pdo->exec("CREATE TABLE IF NOT EXISTS likes(nid INTEGER NOT NULL,vid TEXT NOT NULL,PRIMARY KEY(nid,vid))");
-  $pdo->exec("CREATE TABLE IF NOT EXISTS seen(nid INTEGER NOT NULL,vid TEXT NOT NULL,at INTEGER NOT NULL,PRIMARY KEY(nid,vid))");
-  $pdo->exec("CREATE TABLE IF NOT EXISTS rl(k TEXT PRIMARY KEY,n INTEGER NOT NULL,t INTEGER NOT NULL)");
-  if($new){
-    $st=$pdo->prepare("INSERT INTO news(title,category,summary,content,location,published_at,status) VALUES(?,?,?,?,?,?,1)");
-    $st->execute(['تغطية إعلامية موسعة للجهود الأمنية لقيادات وزارتي الدفاع والداخلية','field','شاركت فرق اللجنة الإعلامية لمؤسسة درع الوطن في تغطية الفعاليات والمؤتمرات الأمنية المشتركة لتعزيز الأمن والاستقرار.',"نفذت فرق اللجنة الإعلامية في مؤسسة درع الوطن في العراق تغطية ميدانية موسعة لنشاطات قيادات وزارتي الدفاع والداخلية، مؤكدة الالتزام التام بالبيانات الرسمية الصادرة عن الجهات الأمنية المختصة.\n\nوتأتي هذه التغطية ضمن رسالة المؤسسة الهادفة إلى نقل الصورة الحقيقية لبطولات وتضحيات قادة ومنتسبي الجيش والشرطة بكافة صنوفها وتشكيلاتها.",'بغداد','2026-12-18']);
-    $st->execute(['بيان رسمي حول الالتزام بالتصريحات الأمنية ورفض الإساءة لقياداتنا العسكرية','statement','تؤكد مؤسسة درع الوطن في العراق أن هيبة القوات المسلحة العراقية خط أحمر، ولن تسمح بأي تطاول يطال عناصرها وقادتها.',"أصدرت الإدارة العليا لمؤسسة درع الوطن في العراق بياناً رسمياً جددت فيه موقفها الثابت الداعم لقادة الجيش والشرطة العراقية بكافة صنوفهم.\n\nودعت المؤسسة جميع المنصات الإعلامية والناشطين إلى الاعتماد الحصري على البيانات الصادرة عن وزارتي الدفاع والداخلية.",'بغداد','2026-12-12']);
-    $st->execute(['توضيح للرأي العام وتفنيد أخبار زائفة تداولتها صفحات مغرضة','factcheck','رصدت لجنة الرصد وتفنيد الشائعات حملة إعلامية مضللة استهدفت تشويه منجزات الأجهزة الأمنية وقدمت التوضيح الموثق.',"في إطار عملها المستمر رصدت لجنة الرصد وتفنيد الشائعات منشورات زائفة جرى تداولها عبر منصات التواصل الاجتماعي.\n\nوتهيب المؤسسة بالمواطنين الكرام استقاء المعلومات من القنوات الرسمية فقط.",'عموم العراق','2026-12-05']);
-  }
+  $u=getenv('SUPABASE_DB_URL');
+  if(!$u){ http_response_code(503); header('Content-Type: text/plain; charset=utf-8'); exit('SUPABASE_DB_URL is not set'); }
+  $c=parse_url($u); parse_str(isset($c['query'])?$c['query']:'',$q); $ssl=preg_match('/^(require|disable|prefer)$/',isset($q['sslmode'])?$q['sslmode']:'')?$q['sslmode']:'require';
+  $dsn='pgsql:host='.$c['host'].';port='.(isset($c['port'])?$c['port']:5432).';dbname='.ltrim(isset($c['path'])?$c['path']:'/postgres','/').';sslmode='.$ssl.';connect_timeout=10';
+  $pdo=new PDO($dsn,rawurldecode(isset($c['user'])?$c['user']:''),rawurldecode(isset($c['pass'])?$c['pass']:''),[
+    PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES=>true,   // متوافق مع Supavisor (pooler)
+    PDO::ATTR_PERSISTENT=>true,         // يتجنب كلفة إعادة الاتصال بكل طلب
+  ]);
+  legacy_import($pdo);
   return $pdo;
 }
-function getset($k){ $s=db()->prepare('SELECT v FROM settings WHERE k=?'); $s->execute([$k]); $r=$s->fetch(); return $r?$r['v']:null; }
-function setset($k,$v){ db()->prepare('REPLACE INTO settings(k,v) VALUES(?,?)')->execute([$k,(string)$v]); }
+// نقل لمرة واحدة من قاعدة SQLite القديمة (إن وُجدت) إلى Supabase: الأخبار والإعدادات وكلمة المرور والرسائل والإعجابات
+function legacy_import($pdo){
+  $file=null; foreach([dirname(__DIR__).'/data/news.sqlite','/data/data/news.sqlite'] as $f){ if(@is_file($f)){ $file=$f; break; } }
+  if(!$file) return;   // لا ملف قديم: لا استعلام إضافي
+  try{
+    $pdo->beginTransaction();
+    $lk=$pdo->query("SELECT pg_try_advisory_xact_lock(7742001) AS l")->fetch();
+    if(empty($lk['l']) || $pdo->query("SELECT 1 FROM wattan_settings WHERE k='legacy_done'")->fetch()){ $pdo->rollBack(); return; }
+    $old=new PDO('sqlite:'.$file,null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
+    $n=0;
+    if(!(int)$pdo->query('SELECT COUNT(*) AS c FROM wattan_news')->fetch()['c']){
+      $ins=$pdo->prepare('INSERT INTO wattan_news(id,title,category,summary,content,image,video,location,published_at,status,views) VALUES(?,?,?,?,?,?,?,?,?,?,?)');
+      $cols=array_column($old->query('PRAGMA table_info(news)')->fetchAll(),'name');
+      foreach($old->query('SELECT * FROM news ORDER BY id')->fetchAll() as $r){
+        $ins->execute([$r['id'],$r['title'],$r['category'],$r['summary'],$r['content'],$r['image'],in_array('video',$cols)?$r['video']:null,$r['location'],$r['published_at'],$r['status'],$r['views']]); $n++;
+      }
+      $pdo->exec("SELECT setval(pg_get_serial_sequence('wattan_news','id'), GREATEST((SELECT COALESCE(MAX(id),0) FROM wattan_news),1))");
+      foreach($old->query('SELECT nid,vid FROM likes')->fetchAll() as $r) $pdo->prepare('INSERT INTO wattan_likes(nid,vid) VALUES(?,?) ON CONFLICT DO NOTHING')->execute([$r['nid'],$r['vid']]);
+      foreach($old->query('SELECT nid,vid,at FROM seen')->fetchAll() as $r) $pdo->prepare('INSERT INTO wattan_seen(nid,vid,at) VALUES(?,?,?) ON CONFLICT DO NOTHING')->execute([$r['nid'],$r['vid'],$r['at']]);
+      foreach($old->query('SELECT k,v FROM settings')->fetchAll() as $r) $pdo->prepare('INSERT INTO wattan_settings(k,v) VALUES(?,?) ON CONFLICT(k) DO NOTHING')->execute([$r['k'],$r['v']]);
+      foreach($old->query('SELECT name,contact,subject,body,status,created_at FROM messages ORDER BY id')->fetchAll() as $r) $pdo->prepare('INSERT INTO wattan_messages(name,contact,subject,body,status,created_at) VALUES(?,?,?,?,?,?)')->execute([$r['name'],$r['contact'],$r['subject'],$r['body'],$r['status'],$r['created_at']]);
+    }
+    $pdo->prepare("INSERT INTO wattan_settings(k,v) VALUES('legacy_done',?) ON CONFLICT(k) DO NOTHING")->execute(["imported $n news"]);
+    $pdo->commit();
+    unset($old); @rename($file,$file.'.imported');   // لا يُعاد الاستيراد ولا تُفحص القاعدة كل طلب
+    error_log("wattan: legacy sqlite imported ($n news)");
+  }catch(Throwable $e){ if($pdo->inTransaction()) $pdo->rollBack(); error_log('wattan: legacy import skipped: '.$e->getMessage()); }
+}
+function getset($k){ $s=db()->prepare('SELECT v FROM wattan_settings WHERE k=?'); $s->execute([$k]); $r=$s->fetch(); return $r?$r['v']:null; }
+function setset($k,$v){ db()->prepare('INSERT INTO wattan_settings(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=EXCLUDED.v')->execute([$k,(string)$v]); }
 // ---- زوار الموقع: معرّف مجهول في كوكي، مشاهدة واحدة لكل زائر كل 6 ساعات، إعجاب واحد لكل زائر ----
 function voter(){
   if(!empty($_COOKIE['vid']) && preg_match('/^[a-f0-9]{32}$/',$_COOKIE['vid'])) return $_COOKIE['vid'];
@@ -47,22 +63,42 @@ function voter(){
 function client_ip(){ $f=isset($_SERVER['HTTP_X_FORWARDED_FOR'])?trim(explode(',',$_SERVER['HTTP_X_FORWARDED_FOR'])[0]):''; return $f!==''?$f:(isset($_SERVER['REMOTE_ADDR'])?$_SERVER['REMOTE_ADDR']:'0'); }
 function rate_ok($key,$max,$secs){
   $pdo=db(); $now=time(); $k=hash('sha256',$key.'|'.client_ip());
-  $r=$pdo->prepare('SELECT n,t FROM rl WHERE k=?'); $r->execute([$k]); $x=$r->fetch();
-  if(!$x || $now-(int)$x['t']>$secs){ $pdo->prepare('REPLACE INTO rl(k,n,t) VALUES(?,1,?)')->execute([$k,$now]); return true; }
+  $r=$pdo->prepare('SELECT n,t FROM wattan_rl WHERE k=?'); $r->execute([$k]); $x=$r->fetch();
+  if(!$x || $now-(int)$x['t']>$secs){ $pdo->prepare('INSERT INTO wattan_rl(k,n,t) VALUES(?,1,?) ON CONFLICT(k) DO UPDATE SET n=1,t=EXCLUDED.t')->execute([$k,$now]); return true; }
   if((int)$x['n']>=$max) return false;
-  $pdo->prepare('UPDATE rl SET n=n+1 WHERE k=?')->execute([$k]); return true;
+  $pdo->prepare('UPDATE wattan_rl SET n=n+1 WHERE k=?')->execute([$k]); return true;
 }
 function count_view($id){
   $pdo=db(); $v=voter(); $now=time();
-  $r=$pdo->prepare('SELECT at FROM seen WHERE nid=? AND vid=?'); $r->execute([$id,$v]); $x=$r->fetch();
+  $r=$pdo->prepare('SELECT at FROM wattan_seen WHERE nid=? AND vid=?'); $r->execute([$id,$v]); $x=$r->fetch();
   if($x && $now-(int)$x['at']<21600) return false;
-  $pdo->prepare('REPLACE INTO seen(nid,vid,at) VALUES(?,?,?)')->execute([$id,$v,$now]);
-  $pdo->prepare('UPDATE news SET views=views+1 WHERE id=?')->execute([$id]); return true;
+  $pdo->prepare('INSERT INTO wattan_seen(nid,vid,at) VALUES(?,?,?) ON CONFLICT(nid,vid) DO UPDATE SET at=EXCLUDED.at')->execute([$id,$v,$now]);
+  $pdo->prepare('UPDATE wattan_news SET views=views+1 WHERE id=?')->execute([$id]); return true;
 }
 // ---- إعدادات التواصل والروابط (تُعدَّل من لوحة التحكم) ----
 function contact_keys(){ return ['addr'=>'العنوان','email'=>'البريد الإلكتروني','phone'=>'الهاتف','hours'=>'أوقات الدوام','fb'=>'فيسبوك','x'=>'إكس (تويتر)','ig'=>'إنستغرام','tg'=>'تيليغرام']; }
 function safe_url($u){ $u=trim((string)$u); return preg_match('~^https?://[^\s<>"\']+$~i',$u)?$u:''; }
 function official_links(){ $j=json_decode((string)getset('links'),true); return is_array($j)?$j:[]; }
+// ---- التخزين الدائم: Supabase Storage (يتطلب المتغير SUPABASE_SERVICE_KEY) ----
+function sb_base(){ return rtrim(getenv('SUPABASE_URL') ?: 'https://xlbgcvoldlmvkjlnqjun.supabase.co','/'); }
+function sb_key(){ return (string)getenv('SUPABASE_SERVICE_KEY'); }
+function sb_req($method,$path,$body=null,$ctype='application/json',$timeout=120){
+  $ch=curl_init(sb_base().'/storage/v1/'.$path);
+  $h=['Authorization: Bearer '.sb_key(),'apikey: '.sb_key()]; if($ctype) $h[]='Content-Type: '.$ctype;
+  curl_setopt_array($ch,[CURLOPT_CUSTOMREQUEST=>$method,CURLOPT_RETURNTRANSFER=>true,CURLOPT_HTTPHEADER=>$h,CURLOPT_TIMEOUT=>$timeout,CURLOPT_CONNECTTIMEOUT=>10]);
+  if($body!==null) curl_setopt($ch,CURLOPT_POSTFIELDS,$body);
+  $out=curl_exec($ch); $code=(int)curl_getinfo($ch,CURLINFO_HTTP_CODE); curl_close($ch);
+  return [$code,$out];
+}
+function sb_put($bucket,$path,$tmp,$mime){ list($c,$o)=sb_req('POST','object/'.$bucket.'/'.$path,file_get_contents($tmp),$mime); if($c<200||$c>=300) error_log("wattan: storage upload failed $c ".substr((string)$o,0,200)); return $c>=200&&$c<300; }
+function sb_del($bucket,$path){ sb_req('DELETE','object/'.$bucket.'/'.$path); }
+function sb_media_url($path){ return sb_base().'/storage/v1/object/public/wattan-media/'.$path; }
+function sb_sign($bucket,$path,$secs=300){
+  list($c,$o)=sb_req('POST','object/sign/'.$bucket.'/'.$path,json_encode(['expiresIn'=>$secs])); if($c!==200) return '';
+  $j=json_decode((string)$o,true); return isset($j['signedURL'])?sb_base().'/storage/v1'.$j['signedURL']:'';
+}
+// الصور القديمة تبقى بأسمائها المحلية (uploads/)، والجديدة تُحفظ كرابط كامل في Supabase
+function media_url($v,$pre=''){ if(!$v) return ''; return preg_match('~^https?://~',$v)?$v:$pre.'uploads/'.$v; }
 function start(){
   if(session_status()===PHP_SESSION_NONE){
     session_set_cookie_params(['lifetime'=>0,'path'=>'/','httponly'=>true,'samesite'=>'Lax','secure'=>!empty($_SERVER['HTTPS'])]);
@@ -78,10 +114,10 @@ function pub_head($title,$desc,$path,$img='/og-image.png',$extra='',$type='websi
   echo '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">';
   echo '<title>'.e($title).'</title><meta name="description" content="'.e($desc).'">';
   echo '<link rel="canonical" href="'.e($u.$path).'">';
-  echo '<meta property="og:title" content="'.e($title).'"><meta property="og:description" content="'.e($desc).'"><meta property="og:type" content="'.e($type).'"><meta property="og:locale" content="ar_IQ"><meta property="og:url" content="'.e($u.$path).'"><meta property="og:image" content="'.e($u.$img).'"><meta name="twitter:card" content="summary_large_image">';
+  echo '<meta property="og:title" content="'.e($title).'"><meta property="og:description" content="'.e($desc).'"><meta property="og:type" content="'.e($type).'"><meta property="og:locale" content="ar_IQ"><meta property="og:url" content="'.e($u.$path).'"><meta property="og:image" content="'.e(preg_match('~^https?://~',$img)?$img:$u.$img).'"><meta name="twitter:card" content="summary_large_image">';
   echo $extra;
   echo '<link rel="icon" type="image/svg+xml" href="favicon.svg"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"><style>'.pub_css().'</style></head><body>';
-  echo '<header><div class="w bar"><a class="brand" href="index.html"><span class="lg"><span><svg width="24" height="24" fill="none" stroke="#d4af37" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 3.25v5.5c0 4.95-3.2 9.4-7.5 11.25-4.3-1.85-7.5-6.3-7.5-11.25v-5.5L12 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg></span></span><span class="bt"><b>مؤسسة درع الوطن</b><small>لدعم القوات المسلحة العراقية</small></span></a><nav id="nv"><a href="index.html#home">الرئيسية</a><a href="index.html#about">حول المؤسسة</a><a href="index.html#goals">الأهداف</a><a href="news.php" class="on">الأخبار</a><a href="index.html#structure">الهيكل التنظيمي</a><a href="index.html#contact" class="cta">تواصل معنا</a></nav><button id="mb" aria-label="القائمة" onclick="document.getElementById(\'nv\').classList.toggle(\'open\')"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></header>';
+  echo '<header><div class="w bar"><a class="brand" href="index.html"><img src="logo.png" alt="" width="40" height="51" style="height:50px;width:auto;flex-shrink:0"><span class="bt"><b>مؤسسة درع الوطن</b><small>لدعم القوات المسلحة العراقية</small></span></a><nav id="nv"><a href="index.html#home">الرئيسية</a><a href="index.html#about">حول المؤسسة</a><a href="index.html#goals">الأهداف</a><a href="news.php" class="on">الأخبار</a><a href="index.html#structure">الهيكل التنظيمي</a><a href="index.html#contact" class="cta">تواصل معنا</a></nav><button id="mb" aria-label="القائمة" onclick="document.getElementById(\'nv\').classList.toggle(\'open\')"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></header>';
 }
 function pub_hero($title,$sub,$h1=true){
   $t=$h1?'h1':'p';
@@ -101,7 +137,7 @@ nav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:700;colo
 nav a.cta{padding:10px 20px;border-radius:12px;background:linear-gradient(270deg,#d4af37,#c8a24a);color:#090e1a}nav a.cta:hover{color:#090e1a;filter:brightness(1.1)}
 #mb{display:none;background:none;color:#d4af37;border:1px solid rgba(200,162,74,.3);border-radius:12px;padding:10px;cursor:pointer}
 @media(max-width:1023px){#mb{display:block}nav{display:none;position:absolute;top:80px;inset-inline:0;background:#0f172a;flex-direction:column;align-items:stretch;gap:0;padding:10px 18px 16px;border-bottom:1px solid rgba(200,162,74,.3)}nav.open{display:flex}nav a{padding:12px 14px;border-radius:12px}nav a.cta{text-align:center;margin-top:8px}}
-.hero{background:radial-gradient(circle at 20% 50%,rgba(200,162,74,.15),transparent 50%),linear-gradient(135deg,rgba(15,23,42,.97),rgba(20,43,36,.95));color:#fff;text-align:center;padding:56px 0 64px;position:relative;overflow:hidden}
+.hero{background:radial-gradient(circle at 20% 50%,rgba(200,162,74,.15),transparent 50%),linear-gradient(135deg,rgba(13,23,43,.97),rgba(92,28,36,.95));color:#fff;text-align:center;padding:56px 0 64px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;opacity:.1;background-image:radial-gradient(#d4af37 1px,transparent 1px);background-size:32px 32px}.hero .w{position:relative}
 .pill{display:inline-block;padding:6px 18px;border-radius:99px;background:rgba(200,162,74,.15);border:1px solid rgba(212,175,55,.35);color:#d4af37;font-size:13px;font-weight:700;margin-bottom:16px}
 .ht{font-size:clamp(26px,5vw,44px);font-weight:900;line-height:1.5;margin:0 0 8px;background:linear-gradient(90deg,#d4af37,#f3e5ab,#c8a24a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
