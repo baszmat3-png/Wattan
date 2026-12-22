@@ -201,6 +201,7 @@
         .bgc{position:relative;overflow:hidden;isolation:isolate}
         .bgc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(13,23,43,.78),rgba(13,23,43,.78)),var(--bg) center/cover no-repeat}
         .bgc.bgc-red::before{background:linear-gradient(rgba(60,16,24,.76),rgba(60,16,24,.76)),var(--bg) center/cover no-repeat}
+        .bgc.bgc-pr::before{background:linear-gradient(rgba(13,23,43,.72),rgba(13,23,43,.72)),var(--bg) center / min(78%,300px) auto no-repeat}
         .js-reveal .fade-in-up {
             opacity: 0;
             transform: translateY(24px);
@@ -597,7 +598,7 @@
                 </div>
 
                 <!-- لجنة 5 -->
-                <div class="bg-navy-800/80 border border-gold-500/25 rounded-2xl p-7 hover:border-gold-400 transition-all sm:col-span-2 lg:col-span-2 bgc fade-in-up" style="--bg:url(img/bg-pr.jpg)">
+                <div class="bg-navy-800/80 border border-gold-500/25 rounded-2xl p-7 hover:border-gold-400 transition-all sm:col-span-2 lg:col-span-2 bgc bgc-pr fade-in-up" style="--bg:url(img/bg-pr.webp)">
                     <img src="img/ic-pr.webp" alt="" width="96" height="96" loading="lazy" class="w-24 h-24 mb-4 drop-shadow-lg">
                     <h3 class="text-xl font-extrabold text-gold-400 mb-2">لجنة العلاقات العامة والتنسيق</h3>
                     <p class="text-slate-300 text-sm leading-relaxed">
