@@ -375,6 +375,12 @@
                 <p class="text-slate-600 font-bold text-sm sm:text-base">وزارتان (الدفاع والداخلية)</p>
                 <span class="text-[11px] text-gold-600 font-semibold block mt-0.5">كافة الصنوف والتشكيلات</span>
             </div>
+            <!-- بطاقة 5: عدد الزائرين = مجموع مشاهدات كل المنشورات -->
+            <div id="viewsTile" hidden class="col-span-2 lg:col-span-4 bg-white rounded-2xl p-5 shadow-xl shadow-slate-900/5 border border-slate-200/80 border-b-4 border-b-gold-500 text-center">
+                <div class="text-3xl sm:text-4xl font-black text-navy-900 mb-1" dir="ltr"><span id="totalViews">0</span></div>
+                <p class="text-slate-600 font-bold text-sm sm:text-base">عدد الزائرين</p>
+                <span class="text-[11px] text-gold-600 font-semibold block mt-0.5">مجموع مشاهدات المنشورات</span>
+            </div>
         </div>
     </section>
 
@@ -623,6 +629,26 @@
                         تنسيق الجهود والزيارات والتغطيات الرسمية مع الدوائر الإعلامية في وزارتي الدفاع والداخلية، ومختلف القيادات الأمنية والعسكرية في بغداد والمحافظات.
                     </p>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الجهات -->
+    <section id="entities" class="py-16 lg:py-24 bg-navy-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl sm:text-4xl font-black mb-4">الجهات</h2>
+                <div class="w-20 h-1 bg-gold-500 mx-auto rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="bg-navy-800/80 border border-gold-500/25 rounded-2xl p-5 text-center hover:border-gold-400 transition-all flex flex-col items-center justify-center gap-3 min-h-[120px]"><span class="text-gold-400"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6l8-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg></span><h3 class="font-extrabold text-white text-sm sm:text-base leading-relaxed">مكتب رئيس الوزراء</h3></div>
+                <div class="bg-navy-800/80 border border-gold-500/25 rounded-2xl p-5 text-center hover:border-gold-400 transition-all flex flex-col items-center justify-center gap-3 min-h-[120px]"><span class="text-gold-400"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6l8-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg></span><h3 class="font-extrabold text-white text-sm sm:text-base leading-relaxed">مجلس القضاء الأعلى</h3></div>
+                <div class="bg-navy-800/80 border border-gold-500/25 rounded-2xl p-5 text-center hover:border-gold-400 transition-all flex flex-col items-center justify-center gap-3 min-h-[120px]"><span class="text-gold-400"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6l8-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg></span><h3 class="font-extrabold text-white text-sm sm:text-base leading-relaxed">جهاز مكافحة الإرهاب</h3></div>
+                <div class="bg-navy-800/80 border border-gold-500/25 rounded-2xl p-5 text-center hover:border-gold-400 transition-all flex flex-col items-center justify-center gap-3 min-h-[120px]"><span class="text-gold-400"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6l8-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg></span><h3 class="font-extrabold text-white text-sm sm:text-base leading-relaxed">جهاز المخابرات الوطني</h3></div>
+                <div class="bg-navy-800/80 border border-gold-500/25 rounded-2xl p-5 text-center hover:border-gold-400 transition-all flex flex-col items-center justify-center gap-3 min-h-[120px]"><span class="text-gold-400"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6l8-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg></span><h3 class="font-extrabold text-white text-sm sm:text-base leading-relaxed">الأمن الوطني</h3></div>
+                <div class="bg-navy-800/80 border border-gold-500/25 rounded-2xl p-5 text-center hover:border-gold-400 transition-all flex flex-col items-center justify-center gap-3 min-h-[120px]"><span class="text-gold-400"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6l8-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg></span><h3 class="font-extrabold text-white text-sm sm:text-base leading-relaxed">الأمن السيبراني</h3></div>
+                <div class="bg-navy-800/80 border border-gold-500/25 rounded-2xl p-5 text-center hover:border-gold-400 transition-all flex flex-col items-center justify-center gap-3 min-h-[120px]"><span class="text-gold-400"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6l8-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg></span><h3 class="font-extrabold text-white text-sm sm:text-base leading-relaxed">هيئة الإعلام الأمني</h3></div>
+                <div class="bg-navy-800/80 border border-gold-500/25 rounded-2xl p-5 text-center hover:border-gold-400 transition-all flex flex-col items-center justify-center gap-3 min-h-[120px]"><span class="text-gold-400"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6l8-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg></span><h3 class="font-extrabold text-white text-sm sm:text-base leading-relaxed">هيئة الإعلام والاتصالات</h3></div>
             </div>
         </div>
     </section>
@@ -973,7 +999,7 @@
             const on = LIKED.has(n.id);
             return `<span class="eng" data-eng="${n.id}"><span class="ev" title="المشاهدات">${I_EYE}<b>${fmt(n.views)}</b></span><span class="el${on ? ' on' : ''}" role="button" tabindex="0" data-like="${n.id}" aria-pressed="${on}" aria-label="إعجاب">${I_HEART}<b>${fmt(n.likes)}</b></span>${n.num ? `<span class="el sh" role="button" tabindex="0" data-share="${n.id}" aria-label="مشاركة الخبر" title="مشاركة">${I_SHARE}<b>${fmt(n.shares)}</b></span>` : ''}</span>`;
         };
-        const paintEng = id => { const n = NEWS.find(x => x.id === id); if (!n) return; document.querySelectorAll('[data-eng="' + id + '"]').forEach(e => e.outerHTML = engHTML(n)); };
+        const paintEng = id => { const n = NEWS.find(x => x.id === id); if (!n) return; document.querySelectorAll('[data-eng="' + id + '"]').forEach(e => e.outerHTML = engHTML(n)); paintTotal(); };
         const CATIMG = { field: 'img/news-field.jpg', statement: 'img/news-statement.jpg', factcheck: 'img/news-factcheck.jpg' };
         const noImg = n => CATIMG[n.cat] ? `<img src="${CATIMG[n.cat]}" alt="" loading="lazy">` : `<div class="ph">${I_SHIELD}</div>`;
         function newsCard(n, i, list, filt) {
@@ -1003,7 +1029,7 @@
             const list = NEWS.slice(0, 4);
             latestGrid.innerHTML = list.length ? list.map((n, i) => newsCard(n, i, list, 'all')).join('') : '';
         }
-        let slI = 0, slT = null, slN = 0;
+        let slI = 0, slT = null, slN = 0, slSig = '';
         const SL_MAX = 20;
         const slEl = document.getElementById('sl'), slSec = document.getElementById('slider');
         function slGo(i) {
@@ -1016,11 +1042,12 @@
         }
         function slPlay() { clearInterval(slT); if (slN > 1 && !matchMedia('(prefers-reduced-motion:reduce)').matches) slT = setInterval(() => { if (!document.hidden) slGo(slI + 1); }, 5000); }
         function renderSlider() {
-            const list = NEWS.slice(0, SL_MAX); slN = list.length; slSec.hidden = !slN; if (!slN) return;
-            document.getElementById('sl-track').innerHTML = list.map((n, k) => `<div class="sl-s" data-open="${n.id}" role="group" aria-roledescription="slide" aria-label="${k + 1} / ${slN}"><img data-src="${esc(n.image || CATIMG[n.cat] || 'og-image.png')}" alt=""><div class="sl-ov"><span class="tg">${esc(n.catLabel)}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p></div></div>`).join('');
-            document.getElementById('sl-dots').innerHTML = slN > 10 ? '<span id="sl-count" class="sl-count"></span>' : list.map((n, k) => `<button type="button" aria-label="${k + 1}"></button>`).join('');
+            const list = NEWS.filter(n => n.image && !n.video).slice(0, SL_MAX); slN = list.length; slSec.hidden = !slN; if (!slN) return;
+            const sig = list.map(n => n.id).join(), keep = sig === slSig ? slI : 0; slSig = sig;
+            document.getElementById('sl-track').innerHTML = list.map((n, k) => `<div class="sl-s" data-open="${n.id}" role="group" aria-roledescription="slide" aria-label="${k + 1} / ${slN}"><img data-src="${esc(n.image)}" alt=""><div class="sl-ov"><span class="tg">${esc(n.catLabel)}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p></div></div>`).join('');
+            document.getElementById('sl-dots').innerHTML = slN > 10 ? '<span id="sl-count" class="sl-count" dir="ltr"></span>' : list.map((n, k) => `<button type="button" aria-label="${k + 1}"></button>`).join('');
             slEl.querySelector('.sl-nav.sl-prev').style.display = slEl.querySelector('.sl-nav.sl-next').style.display = slN > 1 ? '' : 'none';
-            slGo(0); slPlay();
+            slGo(keep); slPlay();
         }
         slEl.addEventListener('mouseenter', () => clearInterval(slT)); slEl.addEventListener('mouseleave', slPlay);
         slEl.addEventListener('focusin', () => clearInterval(slT)); slEl.addEventListener('focusout', slPlay);
@@ -1034,12 +1061,25 @@
         renderAll();
 
         // جلب الأخبار الحقيقية (مع المشاهدات والإعجابات) من لوحة التحكم، وإلا تبقى البطاقات الثابتة
-        fetch('api.php?a=list').then(r => r.ok ? r.json() : Promise.reject()).then(d => {
-            if (!d || !Array.isArray(d.items) || !d.items.length) return;
-            NEWS = d.items.map(n => Object.assign({}, n, { live: true }));
+        let newsSig = null;
+        const sigOf = a => a.map(n => [n.id, n.title, n.summary, n.image, n.video, n.cat].join('|')).join('~');
+        function paintTotal() {
+            if (newsSig === null) return;
+            document.getElementById('totalViews').textContent = NEWS.reduce((t, n) => t + (+n.views || 0), 0).toLocaleString('en-US');
+            document.getElementById('viewsTile').hidden = false;
+        }
+        function applyNews(d) {
+            if (!d || !Array.isArray(d.items) || (!d.items.length && newsSig === null)) return;
+            const items = d.items.map(n => Object.assign({}, n, { live: true })), sig = sigOf(items);
             LIKED = new Set(d.mine || []);
-            renderAll();
-        }).catch(() => {});
+            if (sig !== newsSig) { NEWS = items; newsSig = sig; renderAll(); }
+            else items.forEach(n => { const o = NEWS.find(x => x.id === n.id); if (o && (o.views !== n.views || o.likes !== n.likes || o.shares !== n.shares)) { o.views = n.views; o.likes = n.likes; o.shares = n.shares; paintEng(n.id); } });
+            paintTotal();
+        }
+        const loadNews = () => fetch('api.php?a=list').then(r => r.ok ? r.json() : Promise.reject()).then(applyNews).catch(() => {});
+        loadNews();
+        setInterval(() => { if (!document.hidden) loadNews(); }, 20000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) loadNews(); });
 
         async function engage(id, kind) {
             try {
