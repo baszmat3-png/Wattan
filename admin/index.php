@@ -268,6 +268,11 @@ if($a==='edit'){
   echo '<div class="fld w2"><label for="vd">فيديو الخبر (اختياري، MP4 أو WebM حتى 25MB)</label>';
   if(!empty($n['video'])) echo '<div><video src="'.e(media_url($n['video'],'../')).'" controls preload="metadata" style="max-width:260px;border-radius:10px"></video><br><label style="font-weight:400"><input type="checkbox" name="rm_vid" value="1" style="width:auto;min-height:0"> حذف الفيديو الحالي</label></div>';
   echo '<input id="vd" type="file" name="video" accept="video/mp4,video/webm"><div class="note">يعمل الفيديو تلقائياً وبلا صوت عند الوقوف على بطاقة الخبر، ويتوقف عند الابتعاد.</div></div></div><div class="acts" style="margin-top:16px"><button class="btn">حفظ</button><a class="btn ghost" href="index.php?a=news">إلغاء</a></div></form></div>';
+  echo '<script>(function(){var vd=document.getElementById("vd"),im=document.getElementById("im"),has='.(empty($n['image'])?'false':'true').';
+vd.addEventListener("change",function(){var f=vd.files[0];if(!f||has||im.files.length)return;var v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";v.src=URL.createObjectURL(f);
+v.addEventListener("loadeddata",function(){v.currentTime=Math.min(1,(v.duration||1)/2)});
+v.addEventListener("seeked",function(){var w=v.videoWidth,h=v.videoHeight;if(!w)return;var m=1280,k=Math.min(1,m/w),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+c.toBlob(function(b){if(!b||im.files.length)return;var d=new DataTransfer();d.items.add(new File([b],"video-frame.jpg",{type:"image/jpeg"}));im.files=d.files;has=true;URL.revokeObjectURL(v.src)},"image/jpeg",.85)},{once:true})})})();</script>';
   a_foot(); exit;
 }
 if($a==='import'){
