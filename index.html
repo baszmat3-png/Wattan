@@ -707,8 +707,12 @@
                 .jst.on{color:#0f172a}.jst.on i{background:#d4af37;color:#0b1220}
                 .jst.done i{background:#0b1220;color:#d4af37}
                 .jbar{flex:none;width:28px;height:2px;background:#e2e8f0;border-radius:2px}
+                #joinStart{display:none}
+                .jcollapsed>*{display:none!important}
+                .jcollapsed>#joinStart{display:block!important}
             </style>
-            <form id="joinForm" class="bg-slate-50 rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-lg fade-in-up" style="scroll-margin-top:100px" novalidate>
+            <form id="joinForm" class="jcollapsed bg-slate-50 rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-lg fade-in-up" style="scroll-margin-top:100px" novalidate>
+                <button id="joinStart" type="button" class="w-full px-8 py-5 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-navy-950 font-extrabold text-lg shadow-lg hover:brightness-110 transition">تقديم طلب</button>
                 <div class="jsteps" aria-hidden="true"><div class="jst on" id="jst1"><i>1</i><span>البيانات</span></div><span class="jbar"></span><div class="jst" id="jst2"><i>2</i><span>المرفقات</span></div></div>
                 <div id="jStep1">
                 <div class="grid sm:grid-cols-2 gap-5">
@@ -774,12 +778,14 @@
             go(2);
         }
         nx.addEventListener('click', next);
+        function openForm() { f.classList.remove('jcollapsed'); }
+        document.getElementById('joinStart').addEventListener('click', function () { openForm(); go(1); });
         document.addEventListener('click', function (e) {
             var a = e.target.closest && e.target.closest('[data-join-open]'); if (!a) return;
             e.preventDefault();
             var done = document.getElementById('joinDone');
             if (done && !done.classList.contains('hidden') && done.offsetParent !== null) { done.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-            go(1);
+            openForm(); go(1);
             if (matchMedia('(hover: hover)').matches) setTimeout(function () { var n0 = f.elements.name; if (n0) n0.focus({ preventScroll: true }); }, 700);
         });
         document.getElementById('joinBack').addEventListener('click', function () { go(1); });
