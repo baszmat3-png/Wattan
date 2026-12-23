@@ -14,6 +14,9 @@ if(isset($_GET['id'])||isset($_GET['num'])){
   }
   if(!$byNum){ header('Location: /'.(int)$n['num'],true,301); exit; }   // الرابط القديم يتحول إلى الرابط الرقمي
   if(!is_bot()) count_view((int)$n['id']);
+  $vv=voter();
+  $q=$pdo->prepare('SELECT views,shares,GREATEST(0,(SELECT COUNT(*) FROM wattan_likes WHERE nid=?)+likes_extra) AS likes,(SELECT COUNT(*) FROM wattan_likes WHERE nid=? AND vid=?) AS liked FROM wattan_news WHERE id=?');
+  $q->execute([(int)$n['id'],(int)$n['id'],$vv,(int)$n['id']]); $cn=$q->fetch();
   $u=cfg('site_url'); $path='/'.(int)$n['num'];
   $catimg=['field'=>'/img/news-field.jpg','statement'=>'/img/news-statement.jpg','factcheck'=>'/img/news-factcheck.jpg'];
   $dimg=isset($catimg[$n['category']])?$catimg[$n['category']]:'/og-image.png';
@@ -26,14 +29,17 @@ if(isset($_GET['id'])||isset($_GET['num'])){
   pub_head($n['title'].' | مؤسسة درع الوطن',$desc,$path,$img,$extra,'article');
   $lbl=isset($cats[$n['category']])?$cats[$n['category']]:$n['category'];
   pub_hero('أرشيف الأخبار والنشاطات','تغطيات وبيانات وتوضيحات مؤسسة درع الوطن',false);
-  echo '<main class="w"><article><div class="t"><span class="tag">'.e($lbl).'</span><span>'.ar_date($n['published_at']).($n['location']?' • '.e($n['location']):'').'</span><span>• خبر رقم '.(int)$n['num'].'</span></div><h1>'.e($n['title']).'</h1>';
+  echo '<main class="w"><article><div class="t"><span class="tag">'.e($lbl).'</span><span>'.ar_date($n['published_at']).($n['location']?' • '.e($n['location']):'').'</span><span>• خبر رقم '.(int)$n['num'].'</span></div><h1>'.e($n['title']).'</h1>'
+    .'<div class="eng"><span class="el" title="المشاهدات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b id="nvw">'.number_format((int)$cn['views']).'</b></span>'
+    .'<button type="button" class="el'.($cn['liked']?' on':'').'" id="nlk" aria-label="إعجاب" title="إعجاب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg><b id="nlc">'.number_format((int)$cn['likes']).'</b></button>'
+    .'<a class="el" href="#shr" title="المشاركات"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><b id="nsh">'.number_format((int)$cn['shares']).'</b></a></div>';
   if(!empty($n['video'])) echo '<video class="hero" src="'.e(media_url($n['video'])).'"'.($n['image']?' poster="'.e(media_url($n['image'])).'"':'').' controls playsinline preload="metadata" style="background:#000;object-fit:contain"></video>';
   elseif($n['image']) echo '<img class="hero" src="'.e(media_url($n['image'])).'" alt="'.e($n['title']).'">';
   elseif($dimg!=='/og-image.png') echo '<img class="hero" src="'.e($dimg).'" alt="">';
   echo '<div class="ct">'.nl2br(e($n['content'])).'</div>';
   $shareUrl=$u.$path; $waUrl='https://wa.me/?text='.rawurlencode($n['title']."\n".$shareUrl);
-  echo '<div class="shr"><b>مشاركة الخبر رقم '.(int)$n['num'].'</b><input id="shu" readonly dir="ltr" value="'.e($shareUrl).'"><div><button type="button" id="shc">نسخ الرابط</button><a id="shw" href="'.e($waUrl).'" target="_blank" rel="noopener">واتساب</a></div></div></article>';
-  echo '<script>(function(){var id='.(int)$n['id'].',u=document.getElementById("shu"),c=document.getElementById("shc");function cnt(){try{fetch("/api.php?a=share&id="+id,{method:"POST"})}catch(e){}}c.onclick=function(){u.select();var ok=false;try{ok=navigator.clipboard?(navigator.clipboard.writeText(u.value),true):document.execCommand("copy")}catch(e){try{ok=document.execCommand("copy")}catch(_){}}c.textContent=ok?"تم النسخ ✓":"انسخه يدوياً";setTimeout(function(){c.textContent="نسخ الرابط"},2000);cnt()};document.getElementById("shw").onclick=cnt})()</script>';
+  echo '<div class="shr" id="shr"><b>مشاركة الخبر رقم '.(int)$n['num'].'</b><input id="shu" readonly dir="ltr" value="'.e($shareUrl).'"><div><button type="button" id="shc">نسخ الرابط</button><a id="shw" href="'.e($waUrl).'" target="_blank" rel="noopener">واتساب</a></div></div></article>';
+  echo '<script>(function(){var id='.(int)$n['id'].',u=document.getElementById("shu"),c=document.getElementById("shc");function fm(x){return Number(x||0).toLocaleString("en-US")}function cnt(){try{fetch("/api.php?a=share&id="+id,{method:"POST"}).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.shares==="number")document.getElementById("nsh").textContent=fm(d.shares)}).catch(function(){})}catch(e){}}var lk=document.getElementById("nlk");lk.onclick=function(){try{fetch("/api.php?a=like&id="+id,{method:"POST"}).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.likes==="number"){document.getElementById("nlc").textContent=fm(d.likes);lk.classList.toggle("on",!!d.liked)}}).catch(function(){})}catch(e){}};c.onclick=function(){u.select();var ok=false;try{ok=navigator.clipboard?(navigator.clipboard.writeText(u.value),true):document.execCommand("copy")}catch(e){try{ok=document.execCommand("copy")}catch(_){}}c.textContent=ok?"تم النسخ ✓":"انسخه يدوياً";setTimeout(function(){c.textContent="نسخ الرابط"},2000);cnt()};document.getElementById("shw").onclick=cnt})()</script>';
   $r=$pdo->prepare('SELECT * FROM wattan_news WHERE status=1 AND published_at<=? AND category=? AND id<>? ORDER BY published_at DESC,id DESC LIMIT 3');
   $r->execute([$today,$n['category'],$n['id']]); $rel=$r->fetchAll();
   if($rel){ echo '<div class="rel"><h2>أخبار ذات صلة</h2><div class="g">'; foreach($rel as $x) echo news_card($x); echo '</div></div>'; }
