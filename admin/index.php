@@ -267,13 +267,14 @@ if($a==='edit'){
   if(!empty($n['image'])) echo '<div><img src="'.e(media_url($n['image'],'../')).'" alt="" style="max-width:220px;border-radius:10px"><br><label style="font-weight:400"><input type="checkbox" name="rm_img" value="1" style="width:auto;min-height:0"> حذف الصورة الحالية</label></div>';
   echo '<input id="im" type="file" name="image" accept="image/jpeg,image/png,image/webp"></div>';
   echo '<div class="fld w2"><label for="vd">فيديو الخبر (اختياري، MP4 أو WebM حتى 25MB)</label>';
-  if(!empty($n['video'])) echo '<div><video src="'.e(media_url($n['video'],'../')).'" controls preload="metadata" style="max-width:260px;border-radius:10px"></video><br><label style="font-weight:400"><input type="checkbox" name="rm_vid" value="1" style="width:auto;min-height:0"> حذف الفيديو الحالي</label></div>';
+  if(!empty($n['video'])) echo '<div><video id="vcur" crossorigin="anonymous" src="'.e(media_url($n['video'],'../')).'" controls preload="metadata" style="max-width:260px;border-radius:10px"></video><br><label style="font-weight:400"><input type="checkbox" name="rm_vid" value="1" style="width:auto;min-height:0"> حذف الفيديو الحالي</label></div>';
   echo '<input id="vd" type="file" name="video" accept="video/mp4,video/webm"><div class="note">يعمل الفيديو تلقائياً وبلا صوت عند الوقوف على بطاقة الخبر، ويتوقف عند الابتعاد.</div></div></div><div class="acts" style="margin-top:16px"><button class="btn">حفظ</button><a class="btn ghost" href="index.php?a=news">إلغاء</a></div></form></div>';
   echo '<script>(function(){var vd=document.getElementById("vd"),im=document.getElementById("im"),has='.(empty($n['image'])?'false':'true').';
-vd.addEventListener("change",function(){var f=vd.files[0];if(!f||has||im.files.length)return;var v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";v.src=URL.createObjectURL(f);
-v.addEventListener("loadeddata",function(){v.currentTime=Math.min(1,(v.duration||1)/2)});
-v.addEventListener("seeked",function(){var w=v.videoWidth,h=v.videoHeight;if(!w)return;var m=1280,k=Math.min(1,m/w),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext("2d").drawImage(v,0,0,c.width,c.height);
-c.toBlob(function(b){if(!b||im.files.length)return;var d=new DataTransfer();d.items.add(new File([b],"video-frame.jpg",{type:"image/jpeg"}));im.files=d.files;has=true;URL.revokeObjectURL(v.src)},"image/jpeg",.85)},{once:true})})})();</script>';
+function grab(v){function go(){var w=v.videoWidth,h=v.videoHeight;if(!w||has||im.files.length)return;var k=Math.min(1,1280/w),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);
+try{c.getContext("2d").drawImage(v,0,0,c.width,c.height);c.toBlob(function(b){if(!b||im.files.length)return;var d=new DataTransfer();d.items.add(new File([b],"video-frame.jpg",{type:"image/jpeg"}));im.files=d.files;has=true},"image/jpeg",.85)}catch(e){}}
+v.addEventListener("seeked",go,{once:true});function seek(){v.currentTime=Math.min(1,(v.duration||1)/2)}if(v.readyState>=2)seek();else v.addEventListener("loadeddata",seek,{once:true})}
+vd.addEventListener("change",function(){var f=vd.files[0];if(!f||has||im.files.length)return;var v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";v.src=URL.createObjectURL(f);grab(v)});
+var cur=document.getElementById("vcur");if(cur&&!has){cur.preload="auto";grab(cur)}})();</script>';
   a_foot(); exit;
 }
 if($a==='import'){
