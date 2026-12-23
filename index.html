@@ -216,6 +216,19 @@
         .sl-count{font-size:12.5px;font-weight:700;color:#0d172b;background:#d4af37;border-radius:999px;padding:1px 12px}
         .sl-dots button{width:9px;height:9px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.45);cursor:pointer;transition:all .3s}
         .sl-dots button[aria-current="true"]{width:26px;background:#d4af37}
+        #srch{position:fixed;inset:0;z-index:120;background:rgba(8,15,29,.94);padding:84px 14px 14px;overflow:auto}
+        #srch[hidden]{display:none}
+        .srw{max-width:720px;margin:0 auto}
+        .srf{display:flex;gap:8px}
+        #srchIn{flex:1;min-width:0;font:inherit;font-size:16px;padding:13px 16px;border-radius:14px;border:1px solid rgba(212,175,55,.5);background:#fff;color:#0d172b}
+        #srchX{flex:none;width:48px;border-radius:14px;border:1px solid rgba(212,175,55,.5);background:transparent;color:#d4af37;font-size:20px;cursor:pointer}
+        .srn{color:#cbd5e1;font-size:13.5px;margin:14px 4px 8px}
+        .sr{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:rgba(22,40,69,.9);border:1px solid rgba(212,175,55,.2);margin-bottom:10px;cursor:pointer;color:#fff;text-align:right}
+        .sr:hover,.sr:focus{border-color:#d4af37;outline:none}
+        .sr .th{flex:none;width:84px;height:62px;border-radius:10px;overflow:hidden;background:#162845;display:grid;place-items:center}
+        .sr .th img,.sr .th video{width:100%;height:100%;object-fit:cover}
+        .sr b{display:block;font-size:15px;line-height:1.6}
+        .sr small{color:#d4af37;font-size:12.5px}
         .bgc{position:relative;overflow:hidden;isolation:isolate}
         .bgc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(13,23,43,.78),rgba(13,23,43,.78)),var(--bg) center/cover no-repeat}
         .bgc.bgc-red::before{background:linear-gradient(rgba(60,16,24,.76),rgba(60,16,24,.76)),var(--bg) center/cover no-repeat}
@@ -279,6 +292,11 @@
                     </a>
                 </nav>
 
+                <div class="flex items-center gap-2">
+                <!-- زر البحث -->
+                <button id="searchBtn" type="button" aria-label="بحث" class="p-2.5 rounded-xl text-gold-400 hover:bg-navy-800 border border-gold-500/20 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+                </button>
                 <!-- زر القائمة للجوال -->
                 <button id="mobile-menu-btn" aria-label="فتح القائمة" class="lg:hidden p-2.5 rounded-xl text-gold-400 hover:bg-navy-800 border border-gold-500/20 transition-colors">
                     <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -288,6 +306,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
                 </button>
+                </div>
             </div>
         </div>
 
@@ -300,6 +319,7 @@
             <a href="#activities" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">النشاطات</a>
             <a href="news.php" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">الأخبار</a>
             <a href="#structure" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">الهيكل التنظيمي</a>
+            <a href="#entities" class="mobile-link block px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 hover:text-gold-400">الجهات</a>
             <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-center bg-gold-500 text-navy-950 font-bold mt-2">تواصل معنا</a>
         </div>
     </header>
@@ -465,6 +485,18 @@
                     </p>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- قسم الفيديوهات (الأخبار التي تحتوي فيديو فقط) -->
+    <section id="videos" class="py-16 lg:py-24 bg-white" hidden>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl sm:text-4xl font-black text-navy-900 mb-4">الفيديوهات</h2>
+                <div class="w-20 h-1 bg-gold-500 mx-auto rounded-full"></div>
+            </div>
+            <div id="vid-grid" class="mn mn-grid"></div>
+            <div id="vid-more" class="mn" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px"></div>
         </div>
     </section>
 
@@ -954,6 +986,12 @@
     </footer>
 
     <!-- نافذة قراءة الخبر (بتصميم الوزارة) -->
+    <div id="srch" hidden role="dialog" aria-label="بحث في الأخبار">
+        <div class="srw">
+            <div class="srf"><input id="srchIn" type="search" placeholder="ابحث في الأخبار..." autocomplete="off" enterkeyhint="search"><button id="srchX" type="button" aria-label="إغلاق البحث">&#10005;</button></div>
+            <div id="srchOut"></div>
+        </div>
+    </div>
     <div id="modalHost" class="mn"></div>
     <div id="shareHost" class="mn"></div>
 
@@ -1070,7 +1108,32 @@
         let slX = null;
         slEl.addEventListener('touchstart', e => { slX = e.touches[0].clientX; clearInterval(slT); }, { passive: true });
         slEl.addEventListener('touchend', e => { if (slX !== null) { const d = e.changedTouches[0].clientX - slX; if (Math.abs(d) > 40) slGo(slI + (d < 0 ? 1 : -1)); slX = null; } slPlay(); });
-        function renderAll() { renderLatest(); renderSlider(); renderNews(curFilter); bindVideos(); }
+        let vidLimit = 20;
+        function renderVideos() {
+            const full = NEWS.filter(n => n.video), list = full.slice(0, vidLimit), left = full.length - list.length;
+            document.getElementById('videos').hidden = !full.length;
+            document.getElementById('vid-grid').innerHTML = list.map((n, i) => newsCard(n, i, list, 'video')).join('');
+            document.getElementById('vid-more').innerHTML = left > 0 ? `<button type="button" class="chip" data-vmore>عرض المزيد (${left} متبقٍ)</button>` : '';
+        }
+        document.getElementById('vid-more').addEventListener('click', e => { if (e.target.closest('[data-vmore]')) { vidLimit += 20; renderVideos(); bindVideos(); } });
+        function renderAll() { renderLatest(); renderSlider(); renderVideos(); renderNews(curFilter); bindVideos(); }
+
+        // البحث في الأخبار
+        const srch = document.getElementById('srch'), srchIn = document.getElementById('srchIn'), srchOut = document.getElementById('srchOut');
+        const norm = t => String(t || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+        function doSearch() {
+            const q = norm(srchIn.value).trim();
+            if (!q) { srchOut.innerHTML = '<div class="srn">اكتب كلمة للبحث في العنوان والنص ورقم الخبر.</div>'; return; }
+            const words = q.split(/\s+/), hit = NEWS.filter(n => { const h = norm([n.title, n.summary, n.content, n.catLabel, n.num].join(' ')); return words.every(w => h.includes(w)); });
+            srchOut.innerHTML = `<div class="srn">${hit.length ? hit.length + ' نتيجة' : 'لا توجد نتائج'}</div>` + hit.slice(0, 40).map(n => `<div class="sr" data-open="${n.id}" role="button" tabindex="0"><span class="th">${n.image ? `<img src="${esc(n.image)}" alt="" loading="lazy">` : (n.video ? `<video src="${esc(n.video)}#t=0.1" muted playsinline preload="metadata"></video>` : `<span style="color:#d4af37">${I_SHIELD}</span>`)}</span><span><small>${esc(n.catLabel)} · ${esc(n.date)}</small><b>${esc(n.title)}</b></span></div>`).join('');
+        }
+        const srchOpen = () => { srch.hidden = false; srchIn.focus(); doSearch(); }, srchClose = () => { srch.hidden = true; };
+        document.getElementById('searchBtn').addEventListener('click', srchOpen);
+        document.getElementById('srchX').addEventListener('click', srchClose);
+        srchIn.addEventListener('input', doSearch);
+        srchOut.addEventListener('click', e => { if (e.target.closest('[data-open]')) srchClose(); });
+        srchOut.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('[data-open]')) { srchClose(); } });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !srch.hidden) srchClose(); });
         renderAll();
 
         // جلب الأخبار الحقيقية (مع المشاهدات والإعجابات) من لوحة التحكم، وإلا تبقى البطاقات الثابتة
