@@ -20,12 +20,14 @@ if(isset($_GET['id'])||isset($_GET['num'])){
   $u=cfg('site_url'); $path='/'.(int)$n['num'];
   $catimg=['field'=>'/img/news-field.jpg','statement'=>'/img/news-statement.jpg','factcheck'=>'/img/news-factcheck.jpg'];
   $dimg=isset($catimg[$n['category']])?$catimg[$n['category']]:'/og-image.png';
-  $img=$n['image']?media_url($n['image'],'/'):$dimg;
+  $img=$n['image']?media_url($n['image'],'/'):($n['video']?'/poster.php?num='.(int)$n['num']:$dimg);
   $desc=$n['summary']?$n['summary']:cut(strip_tags($n['content']),160);
   $ld=['@context'=>'https://schema.org','@type'=>'NewsArticle','headline'=>$n['title'],'datePublished'=>$n['published_at'],'inLanguage'=>'ar','mainEntityOfPage'=>$u.$path,'image'=>[$u.$img],
     'author'=>['@type'=>'Organization','name'=>'مؤسسة درع الوطن'],
     'publisher'=>['@type'=>'Organization','name'=>'مؤسسة درع الوطن في العراق لدعم القوات المسلحة العراقية','logo'=>['@type'=>'ImageObject','url'=>$u.'/og-image.png']]];
   $extra='<script type="application/ld+json">'.json_encode($ld,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG).'</script>';
+  if(!empty($n['video'])){ $vu=media_url($n['video'],$u.'/'); $vu=preg_match('~^https?://~',$vu)?$vu:$u.'/'.ltrim($vu,'/');
+    $extra.='<meta property="og:video" content="'.e($vu).'"><meta property="og:video:secure_url" content="'.e($vu).'"><meta property="og:video:type" content="'.(preg_match('~\.webm($|\?)~i',$vu)?'video/webm':'video/mp4').'"><meta property="og:video:width" content="720"><meta property="og:video:height" content="1280">'; }
   pub_head($n['title'].' | مؤسسة درع الوطن',$desc,$path,$img,$extra,'article');
   $lbl=isset($cats[$n['category']])?$cats[$n['category']]:$n['category'];
   pub_hero('أرشيف الأخبار والنشاطات','تغطيات وبيانات وتوضيحات مؤسسة درع الوطن',false);
