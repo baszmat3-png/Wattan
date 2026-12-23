@@ -66,7 +66,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);outline:2px 
 CSS;
 }
 function a_head($t,$bare=false){
-  echo '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>'.e($t).' | لوحة التحكم</title>';
+  echo '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="/admin/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="theme-color" content="#0d172b"><title>'.e($t).' | لوحة التحكم</title><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/admin/sw.js").catch(function(){})})</script>';
   echo '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap"><style>'.a_css().'</style></head><body>';
   if($bare) echo '<header class="hdr"><div class="wrap hdr-in"><span class="brand"><b>لوحة التحكم</b><small>مؤسسة درع الوطن</small></span></div></header>';
 }
