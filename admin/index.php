@@ -173,11 +173,11 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
       if($img!==false && $vid!==false){
         $keep=$old; if($img){ del_image($old); $keep=$img; } elseif(!empty($_POST['rm_img'])){ del_image($old); $keep=null; }
         $keepv=$oldv; if($vid){ del_image($oldv); $keepv=$vid; } elseif(!empty($_POST['rm_vid'])){ del_image($oldv); $keepv=null; }
-        $views=max(0,min(999999999,(int)(isset($_POST['views'])?$_POST['views']:0))); $likes=max(0,min(999999999,(int)(isset($_POST['likes'])?$_POST['likes']:0)));
+        $views=max(0,min(999999999,(int)(isset($_POST['views'])?$_POST['views']:0))); $likes=max(0,min(999999999,(int)(isset($_POST['likes'])?$_POST['likes']:0))); $shares=max(0,min(999999999,(int)(isset($_POST['shares'])?$_POST['shares']:0)));
         if($id){
           $rc=$pdo->prepare('SELECT COUNT(*) AS c FROM wattan_likes WHERE nid=?'); $rc->execute([$id]); $extra=$likes-(int)$rc->fetch()['c'];
-          $pdo->prepare('UPDATE wattan_news SET title=?,category=?,summary=?,content=?,image=?,video=?,location=?,published_at=?,status=?,views=?,likes_extra=? WHERE id=?')->execute([$title,$cat,$sum,$con,$keep,$keepv,$loc,$date,$st,$views,$extra,$id]);
-        } else $pdo->prepare('INSERT INTO wattan_news(title,category,summary,content,image,video,location,published_at,status,views,likes_extra) VALUES(?,?,?,?,?,?,?,?,?,?,?)')->execute([$title,$cat,$sum,$con,$keep,$keepv,$loc,$date,$st,$views,$likes]);
+          $pdo->prepare('UPDATE wattan_news SET title=?,category=?,summary=?,content=?,image=?,video=?,location=?,published_at=?,status=?,views=?,likes_extra=?,shares=? WHERE id=?')->execute([$title,$cat,$sum,$con,$keep,$keepv,$loc,$date,$st,$views,$extra,$shares,$id]);
+        } else $pdo->prepare('INSERT INTO wattan_news(title,category,summary,content,image,video,location,published_at,status,views,likes_extra,shares) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)')->execute([$title,$cat,$sum,$con,$keep,$keepv,$loc,$date,$st,$views,$likes,$shares]);
         header('Location: index.php?a=news&m=saved'); exit;
       }
     }
@@ -256,9 +256,10 @@ if($a==='edit'){
   echo '<div class="fld"><label for="l">المكان</label><input id="l" name="location" value="'.e($n['location']).'"></div>';
   echo '<div class="fld"><label for="s">الحالة</label><select id="s" name="status"><option value="1"'.($n['status']?' selected':'').'>منشور</option><option value="0"'.($n['status']?'':' selected').'>مسودة</option></select></div>';
   $lk0=(int)(isset($n['id'])?(function($i){ $q=db()->prepare('SELECT GREATEST(0,(SELECT COUNT(*) FROM wattan_likes WHERE nid=?)+likes_extra) AS c FROM wattan_news WHERE id=?'); $q->execute([$i,$i]); $r=$q->fetch(); return $r?$r['c']:0; })($n['id']):0);
-  $vw0=(int)(isset($n['views'])?$n['views']:0); if($_SERVER['REQUEST_METHOD']==='POST' && $err){ $vw0=max(0,(int)$_POST['views']); $lk0=max(0,(int)$_POST['likes']); }
+  $vw0=(int)(isset($n['views'])?$n['views']:0); $sh0=(int)(isset($n['shares'])?$n['shares']:0); if($_SERVER['REQUEST_METHOD']==='POST' && $err){ $vw0=max(0,(int)$_POST['views']); $lk0=max(0,(int)$_POST['likes']); $sh0=max(0,(int)(isset($_POST['shares'])?$_POST['shares']:0)); }
   echo '<div class="fld"><label for="vw">عدد المشاهدات</label><input id="vw" type="number" min="0" max="999999999" name="views" value="'.$vw0.'"></div>';
   echo '<div class="fld"><label for="lk">عدد الإعجابات</label><input id="lk" type="number" min="0" max="999999999" name="likes" value="'.$lk0.'"></div>';
+  echo '<div class="fld"><label for="sh">عدد المشاركات</label><input id="sh" type="number" min="0" max="999999999" name="shares" value="'.$sh0.'"></div>';
   echo '<div class="fld w2"><div class="note" style="margin-top:0">يمكنك تحديد الرقم الذي يظهر للزوار؛ وتستمر مشاهدات وإعجابات الزوار الجدد بالإضافة فوقه.</div></div>';
   echo '<div class="fld w2"><label for="su">ملخص قصير (يظهر في البطاقات وجوجل)</label><textarea id="su" name="summary" style="min-height:80px">'.e($n['summary']).'</textarea></div>';
   echo '<div class="fld w2"><label for="co">نص الخبر</label><textarea id="co" name="content" style="min-height:220px" required>'.e($n['content']).'</textarea></div>';
