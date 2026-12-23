@@ -196,7 +196,8 @@
                         url(img/bg-hero.jpg) center 30% / cover no-repeat;
         }
         @media (max-width:700px){
-            .hero-pattern{background:linear-gradient(180deg,rgba(13,23,43,.12) 0%,rgba(13,23,43,.05) 30%,rgba(13,23,43,.7) 70%,#0d172b 100%) center top / 100% 133.4vw no-repeat,url(img/bg-hero-m2.jpg) center top / 100% auto no-repeat #0d172b}
+            .hero-pattern{background:url(img/bg-hero-m2.jpg) center 78px / 100% auto no-repeat #0d172b;padding-top:calc(94px + 133.4vw)}
+            #home .hero-logo{position:absolute;left:50%;top:calc(12px - 133.4vw);transform:translateX(-50%);height:30vw!important;margin:0!important}
             #home h1,#home p{text-shadow:0 2px 8px rgba(0,0,0,.85)}
         }
         .sl{position:relative;border-radius:22px;overflow:hidden;background:#0d172b;aspect-ratio:4/3;box-shadow:0 10px 30px rgba(15,23,42,.18);isolation:isolate}
@@ -333,7 +334,7 @@
 
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-4xl mx-auto text-center">
-                <img src="logo.png" alt="شعار مؤسسة درع الوطن" width="120" height="152" class="mx-auto mb-6 h-28 sm:h-36 w-auto drop-shadow-2xl" style="height:112px;width:auto">
+                <img src="logo.png" alt="شعار مؤسسة درع الوطن" width="120" height="152" class="hero-logo mx-auto mb-6 h-28 sm:h-36 w-auto drop-shadow-2xl" style="height:112px;width:auto">
                 <!-- شارة رسمية -->
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-500/15 border border-gold-400/35 text-gold-400 text-xs sm:text-sm font-bold mb-6 fade-in-up visible">
                     <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
