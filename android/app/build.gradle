@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+
+def ksFile = System.getenv('KEYSTORE_FILE')
+def hasKs = ksFile && file(ksFile).exists()
+
+android {
+    namespace 'iq.watan1.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'iq.watan1.app'
+        minSdk 24
+        targetSdk 34
+        versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+        versionName '1.0.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '1')
+    }
+    signingConfigs {
+        if (hasKs) {
+            release {
+                storeFile file(ksFile)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            // بدون أسرار التوقيع يُبنى APK بتوقيع debug ليكون قابلاً للتثبيت للتجربة فقط
+            signingConfig hasKs ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { }
