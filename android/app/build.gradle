@@ -2,6 +2,7 @@ plugins { id 'com.android.application' }
 
 def ksFile = System.getenv('KEYSTORE_FILE')
 def hasKs = ksFile && file(ksFile).exists()
+def runNo = ((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer)
 
 android {
     namespace 'iq.watan1.app'
@@ -10,8 +11,8 @@ android {
         applicationId 'iq.watan1.app'
         minSdk 24
         targetSdk 34
-        versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
-        versionName '1.0.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '1')
+        versionCode = runNo
+        versionName = "1.0.${runNo}"
     }
     signingConfigs {
         if (hasKs) {
@@ -27,7 +28,7 @@ android {
         release {
             minifyEnabled false
             // بدون أسرار التوقيع يُبنى APK بتوقيع debug ليكون قابلاً للتثبيت للتجربة فقط
-            signingConfig hasKs ? signingConfigs.release : signingConfigs.debug
+            signingConfig = hasKs ? signingConfigs.release : signingConfigs.debug
         }
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
