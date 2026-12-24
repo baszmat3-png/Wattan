@@ -14,6 +14,11 @@ android {
         versionCode = runNo
         versionName = "1.0.${runNo}"
     }
+    flavorDimensions 'target'
+    productFlavors {
+        site  { dimension 'target' }
+        admin { dimension 'target'; applicationId 'iq.watan1.admin'; versionNameSuffix '-admin' }
+    }
     signingConfigs {
         if (hasKs) {
             release {

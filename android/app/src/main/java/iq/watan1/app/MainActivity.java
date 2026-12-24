@@ -11,7 +11,6 @@ import android.webkit.*;
 import android.widget.FrameLayout;
 
 public class MainActivity extends Activity {
-    private static final String HOME = "https://www.watan1.online/";
     private static final int FILE_REQ = 1;
     private WebView web;
     private ValueCallback<Uri[]> fileCb;
@@ -71,7 +70,7 @@ public class MainActivity extends Activity {
         if (b != null) web.restoreState(b);
         else {
             Uri d = getIntent().getData();
-            web.loadUrl(d != null ? d.toString() : HOME);
+            web.loadUrl(d != null ? d.toString() : getString(R.string.start_url));
         }
     }
 

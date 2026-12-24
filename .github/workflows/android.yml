@@ -36,12 +36,13 @@ jobs:
         with:
           name: dir-alwatan-android
           path: |
-            android/app/build/outputs/apk/release/*.apk
-            android/app/build/outputs/bundle/release/*.aab
+            android/app/build/outputs/apk/*/release/*.apk
+            android/app/build/outputs/bundle/*/release/*.aab
       - name: Publish direct download link (GitHub Release apk-latest)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/release/*.apk dir-alwatan.apk
+          cp android/app/build/outputs/apk/site/release/*.apk dir-alwatan.apk
+          cp android/app/build/outputs/apk/admin/release/*.apk dir-alwatan-admin.apk
           gh release delete apk-latest --cleanup-tag -y || true
-          gh release create apk-latest dir-alwatan.apk --title "Dir Al-Watan APK (latest)" --notes "Build #${{ github.run_number }}" --target "${{ github.sha }}"
+          gh release create apk-latest dir-alwatan.apk dir-alwatan-admin.apk --title "Dir Al-Watan APK (latest)" --notes "Build #${{ github.run_number }}" --target "${{ github.sha }}"
