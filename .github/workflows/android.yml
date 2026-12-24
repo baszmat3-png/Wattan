@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     paths: ['android/**', '.github/workflows/android.yml']
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -36,3 +38,10 @@ jobs:
           path: |
             android/app/build/outputs/apk/release/*.apk
             android/app/build/outputs/bundle/release/*.aab
+      - name: Publish direct download link (GitHub Release apk-latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/*.apk dir-alwatan.apk
+          gh release delete apk-latest --cleanup-tag -y || true
+          gh release create apk-latest dir-alwatan.apk --title "Dir Al-Watan APK (latest)" --notes "Build #${{ github.run_number }}" --target "${{ github.sha }}"
